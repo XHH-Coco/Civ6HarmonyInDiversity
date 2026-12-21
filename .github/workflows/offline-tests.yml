@@ -1,0 +1,25 @@
+# 离线测试：不需要游戏，只用 Python + lupa（内嵌 Lua）。
+# 说明见 tools/syntaxcheck/README.md、tools/maptest/README.md、tools/perftest/README.md。
+name: offline-tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "lupa>=2,<3"
+      - name: Lua 5.1 语法检查
+        run: python tools/syntaxcheck/check.py --selfcheck
+      - name: 地图脚本差分测试（maptest）
+        working-directory: tools/maptest
+        run: python drive.py
+      - name: 性能改动等价性测试（perftest）
+        run: python tools/perftest/drive.py --selfcheck

@@ -16,13 +16,25 @@ function BinaryCompress(amount, plot, key)
 
   local num = math.min(amount, math.pow(2, BINARY_COMPRESS_MAX_EXP + 1) - 1)
   print('BinaryCompress start', num)
+  -- perf: write a bit only when its stored value differs from the new one. The old code
+  -- wrote every bit to 0 and then the set bits back to 1. Each plot SetProperty fires
+  -- PlotPropertyChanged and re-evaluates the REQUIREMENT_PLOT_PROPERTY_MATCHES modifiers on
+  -- these keys, so a bit that stayed 1 had its effect removed and re-applied (about
+  -- 140 ms per changed call in a turn-80 profile). The final property values are identical; a bit
+  -- that was never written (nil) is still written once (nil ~= 0).
   for i=BINARY_COMPRESS_MAX_EXP, 0, -1 do
-    plot:SetProperty(key .. '_' .. i, 0)
+    local bitKey = key .. '_' .. i
     local divisor = math.pow(2, i)
+    local bit = 0
     if num >= divisor then
       num = num % divisor
-      plot:SetProperty(key .. '_' .. i, 1)
-      print('BinaryCompress', divisor, plot:GetProperty(key .. '_' .. i))
+      bit = 1
+    end
+    if plot:GetProperty(bitKey) ~= bit then
+      plot:SetProperty(bitKey, bit)
+    end
+    if bit == 1 then
+      print('BinaryCompress', divisor, plot:GetProperty(bitKey))
     end
   end
 end

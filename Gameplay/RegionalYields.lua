@@ -39,6 +39,33 @@ Utils.RegionalBuildingList = RegionalBuildingList;
 
 local CITY_CENTER_INDEX = GameInfo.Districts['DISTRICT_CITY_CENTER'].Index;
 
+-- perf: the diagnostic print() calls below write ~1-2k lines to Lua.log per refresh on a
+-- large empire (each also does 1-4 Locale.Lookup). They have no gameplay effect.
+-- Set to true to restore the old logging.
+local REGIONAL_YIELDS_DEBUG_PRINT = false;
+local function dprint(...)
+	if REGIONAL_YIELDS_DEBUG_PRINT then print(...); end
+end
+
+-- perf: same result as Utils.IsDistrictType(t, 'DISTRICT_NEIGHBORHOOD') (base type or any
+-- DistrictReplaces unique replacement of it), computed once from static GameInfo instead of
+-- scanning DistrictReplaces for every (city x regional building x district) triple.
+local NEIGHBORHOOD_DISTRICT_INDEX_SET = {};
+do
+	local base = GameInfo.Districts['DISTRICT_NEIGHBORHOOD'];
+	if base then
+		NEIGHBORHOOD_DISTRICT_INDEX_SET[base.Index] = true;
+		for tRow in GameInfo.DistrictReplaces() do
+			if tRow.ReplacesDistrictType == 'DISTRICT_NEIGHBORHOOD' then
+				local uRow = GameInfo.Districts[tRow.CivUniqueDistrictType];
+				if uRow then
+					NEIGHBORHOOD_DISTRICT_INDEX_SET[uRow.Index] = true;
+				end
+			end
+		end
+	end
+end
+
 local SINGLE_BUILDING_EXTRA_REGIONAL_RANGE_TAG = 'HD_SINGLE_BUILDING_EXTRA_REGIONAL_RANGE_';
 local SINGLE_DISTRICT_EXTRA_REGIONAL_RANGE_TAG = 'HD_SINGLE_DISTRICT_EXTRA_REGIONAL_RANGE_';
 
@@ -56,7 +83,7 @@ local CITY_REGIONAL_YIELDS_RECORD_TAG = 'HD_CITY_REGIONAL_YIELDS_RECORD';
 function RefreshRegionalYield(playerId)
 	local player = Players[playerId];
 
-	print("================================================================")
+	dprint("================================================================")
 	-- 遍历记录所有辐射建筑位置
 	local buildingList = {};
 	for _, city in player:GetCities():Members() do
@@ -102,6 +129,7 @@ function RefreshRegionalYield(playerId)
 						-- 产出计算
 						yieldChange = math.max(((yieldChange + add1 + add2) * factor1 * factor2), 0);
 
+						if REGIONAL_YIELDS_DEBUG_PRINT then
 						print("----------------------------------")
 						print(Locale.Lookup(city:GetName()) .. " " .. Locale.Lookup(GameInfo.Buildings[buildingType].Name))
 						if rangeAdd1 ~= 0 then print("范围区域加区：" .. rangeAdd1); end
@@ -112,6 +140,7 @@ function RefreshRegionalYield(playerId)
 						if factor1 ~= 1 then print("产出玩家乘区：" .. factor1); end
 						if factor2 ~= 1 then print("产出单城乘区：" .. factor2); end
 						print(yieldChange .. Locale.Lookup('LOC_' .. yieldData.YieldType .. '_NAME'))
+						end
 
 						if yieldChange > 0 then
 							table.insert(yieldList, {
@@ -138,7 +167,7 @@ function RefreshRegionalYield(playerId)
 		end
 	end
 
-	print("================================================================")
+	dprint("================================================================")
 	-- 遍历所有城市
 	for _, city in player:GetCities():Members() do
 		local yields = {};
@@ -146,22 +175,32 @@ function RefreshRegionalYield(playerId)
 			yields[row.YieldType] = 0;
 		end
 		local recordList = {};
+
+		-- 市中心和社区位置
+		-- perf: collected once per city (same filter as before) instead of once per
+		-- (city x regional building). Nothing in this loop changes districts.
+		local receiverXY = {};
+		local districtsNum = city:GetDistricts():GetNumDistricts();
+		for index = 0, districtsNum - 1 do
+			local district = city:GetDistricts():GetDistrictByIndex(index);
+			if district then
+				local districtType = district:GetType();
+				if districtType == CITY_CENTER_INDEX or
+				(NEIGHBORHOOD_DISTRICT_INDEX_SET[districtType] and district:IsComplete() and not district:IsPillaged()) then
+					table.insert(receiverXY, { district:GetX(), district:GetY() });
+				end
+			end
+		end
 		
 		-- 依次判断各个辐射建筑 统计产出
 		for _, buildingData in ipairs(buildingList) do
 			local inRange = false;
 
-			-- 市中心和社区位置
-			local districtsNum = city:GetDistricts():GetNumDistricts();
-			for index = 0, districtsNum - 1 do
-				local district = city:GetDistricts():GetDistrictByIndex(index);
-				if district and (district:GetType() == CITY_CENTER_INDEX or
-				(Utils.IsDistrictType(district:GetType(), 'DISTRICT_NEIGHBORHOOD') and district:IsComplete() and not district:IsPillaged())) then
-					local distance = Map.GetPlotDistance(district:GetX(), district:GetY(), buildingData.X, buildingData.Y);
-					if distance <= buildingData.RegionalRange then
-						inRange = true;
-						break;
-					end
+			for _, xy in ipairs(receiverXY) do
+				local distance = Map.GetPlotDistance(xy[1], xy[2], buildingData.X, buildingData.Y);
+				if distance <= buildingData.RegionalRange then
+					inRange = true;
+					break;
 				end
 			end
 
@@ -194,7 +233,9 @@ function RefreshRegionalYield(playerId)
 						yields[yieldData.YieldType] = yields[yieldData.YieldType] + (yieldChange - amount);
 						
 						-- 记录产出来源
-						if amount == 0 then
+						if not REGIONAL_YIELDS_DEBUG_PRINT then
+							-- logging disabled (perf)
+						elseif amount == 0 then
 							print(
 								Locale.Lookup(city:GetName()) .. " 收到辐射 来自 " .. 
 								Locale.Lookup(buildingData.CityName) .. " " .. 
