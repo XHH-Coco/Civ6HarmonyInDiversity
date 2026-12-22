@@ -574,8 +574,6 @@
     <UpdateText id="SukOceans_mod_support_text">
       <Properties><LoadOrder>17000</LoadOrder></Properties>
       <File>ModSupport/SukOceans/HD_Texts.sql</File>
-    <File>ModSupport/SukOceans/Suk_MapConvolution.lua</File>
-    <File>ModSupport/SukOceans/Suk_ResourceGenerator.lua</File>
     </UpdateText>
     <UpdateText id="Savannah_mod_support_text">
       <Properties><LoadOrder>30000</LoadOrder></Properties>
@@ -1173,14 +1171,12 @@
       <Properties><LoadOrder>17000</LoadOrder></Properties>
       <File>ModSupport/SukOceans/HD_Texts.sql</File>
     </UpdateText>
-    <!-- 顶掉上游两个会崩的 Lua。include 按文件名解析，同名文件后加载的赢，
-         所以 LoadOrder 要压过创意工坊那份。生成方式见 tools/vendor_suk_oceans.py，
-         等价性由 tools/maptest/suk.lua 逐格证明。 -->
-    <ImportFiles id="SukOceans_lua_override" criteria="Suk_Oceans_Rework_Expansion2">
-      <Properties><LoadOrder>10000000</LoadOrder></Properties>
-      <File>ModSupport/SukOceans/Suk_MapConvolution.lua</File>
-      <File>ModSupport/SukOceans/Suk_ResourceGenerator.lua</File>
-    </ImportFiles>
+    <!-- 海藻森林和海洋资源由 HD 的地图生成负责，停用 Suk 自己的脚本。
+         它的 AddGameplayScripts 没写 LoadOrder（按 0 算），这里必须更小才能先执行。 -->
+    <AddGameplayScripts id="SukOceans_skip_map_scripts" criteria="Suk_Oceans_Rework_Expansion2">
+      <Properties><LoadOrder>-1000</LoadOrder></Properties>
+      <File>ModSupport/SukOceans/HD_SkipSukMapGen.lua</File>
+    </AddGameplayScripts>
     <!-- JNR Savannah -->
     <UpdateDatabase id="Savannah_mod_support" criteria="JNR_Savannah_Expansion2">
       <Properties><LoadOrder>17000</LoadOrder></Properties>
@@ -1548,6 +1544,7 @@
       <File>Maps/Utility/MapUtilities.lua</File>
       <File>Maps/Utility/MountainsCliffs.lua</File>
       <File>Maps/Utility/NaturalWonderGenerator.lua</File>
+      <File>Maps/Utility/OceanUtilities.lua</File>
       <File>Maps/Utility/PlotFiltering.lua</File>
       <File>Maps/Utility/ResourceGenerator.lua</File>
       <File>Maps/Utility/RiversLakes.lua</File>
@@ -2540,6 +2537,7 @@
     <File>ModSupport/JNR/dojo.sql</File>
     <File>ModSupport/SukOceans/DL_Adaptation.sql</File>
     <File>ModSupport/SukOceans/HD_Monopoly_Texts.sql</File>
+    <File>ModSupport/SukOceans/HD_SkipSukMapGen.lua</File>
     <File>ModSupport/SukOceans/HD_Texts.sql</File>
     <File>ModSupport/Savannah/DL_Adaptation.sql</File>
     <File>ModSupport/Savannah/vietnam.sql</File>
@@ -2630,6 +2628,7 @@
     <File>Maps/Utility/MapUtilities.lua</File>
     <File>Maps/Utility/MountainsCliffs.lua</File>
     <File>Maps/Utility/NaturalWonderGenerator.lua</File>
+    <File>Maps/Utility/OceanUtilities.lua</File>
     <File>Maps/Utility/PlotFiltering.lua</File>
     <File>Maps/Utility/ResourceGenerator.lua</File>
     <File>Maps/Utility/RiversLakes.lua</File>

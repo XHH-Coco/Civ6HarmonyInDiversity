@@ -8,6 +8,7 @@
 
 include "MapEnums"
 include "MapUtilities"
+include "OceanUtilities"
 
 ------------------------------------------------------------------------------
 ResourceGenerator = {};
@@ -29,8 +30,9 @@ function ResourceGenerator.Create(args)
 		__PlaceLuxuryResources		= ResourceGenerator.__PlaceLuxuryResources,
 		__ScoreLuxuryPlots			= ResourceGenerator.__ScoreLuxuryPlots,
 		__GetWaterLuxuryResources			= ResourceGenerator.__GetWaterLuxuryResources,
-		__SetWaterLuxury			= ResourceGenerator.__SetWaterLuxury,
-		__PlaceWaterLuxury			= ResourceGenerator.__PlaceWaterLuxury,
+		__PickWeighted				= ResourceGenerator.__PickWeighted, -- HD
+		__PlaceSeaLuxuries			= ResourceGenerator.__PlaceSeaLuxuries, -- HD
+		__SeaLuxurySpacing			= ResourceGenerator.__SeaLuxurySpacing, -- HD
 		__GetStrategicResources	= ResourceGenerator.__GetStrategicResources,
 		__ValidStrategicPlots		= ResourceGenerator.__ValidStrategicPlots,
 		__ScoreStrategicPlots			= ResourceGenerator.__ScoreStrategicPlots,
@@ -47,6 +49,9 @@ function ResourceGenerator.Create(args)
 		__CheckResources		= ResourceGenerator.__CheckResources,
 		__ScorePlots			= ResourceGenerator.__ScorePlots,
 		__ScoreWaterPlots			= ResourceGenerator.__ScoreWaterPlots,
+		__PlaceOtherResourcesPooled	= ResourceGenerator.__PlaceOtherResourcesPooled, -- HD 加成资源池
+		__BonusPoolWeights			= ResourceGenerator.__BonusPoolWeights, -- HD 加成资源池
+		__BonusPoolMultiplier		= ResourceGenerator.__BonusPoolMultiplier, -- HD 加成资源池
 
 		-- data
 		iWaterLux = args.iWaterLux or 3;
@@ -112,6 +117,9 @@ function ResourceGenerator.Create(args)
 		aWaterResourcePlacementOrder = {},
 		aPeakEra = {},
 	};
+
+	-- HD：海藻森林。地貌到这里已经定稿，资源还没放
+	HD_AddKelpForests();
 
 	-- initialize instance data
 	instance:__InitResourceData()
@@ -559,183 +567,250 @@ end
 -- end
 
 ------------------------------------------------------------------------------
+-- HD 海洋奢侈 begin
+--
+-- 海洋奢侈按海域（游戏里显示的海名）分布：每片海有自己的几种奢侈，优先用别的海还没用过的种类，
+-- 同一片海里同种成组出现。海域怎么划分见 OceanUtilities.lua 的 HD_GetSeaRegions。
+HD_SEA_LUXURIES = {
+	-- 一片海的奢侈数量 = 底数 + 近岸格（TERRAIN_COAST，不挨着冰）* 密度，再按资源丰度设置增减。
+	-- 近岸格不到 MinCoast 的小海没有底数；湖泊只算密度。数值按改动前各地图的实际数量拟合，总量大致不变
+	PerSea = 0.5,
+	Density = 0.04,
+	LakeDensity = 0.015,
+	-- 开了 Sukritact's Oceans 的海洋模式时用这一组（海洋奢侈的种类更多）
+	OceansPerSea = 1,
+	OceansDensity = 0.065,
+	OceansLakeDensity = 0.025,
+	MinCoast = 8,
+	-- 海洋模式下全图的海洋奢侈种类 = 大洲数 * 这个数；不开海洋模式时仍由 Resource_SeaLuxuries（iWaterLux）决定
+	OceansTypesPerContinent = 2,
+	-- 一片海里的奢侈种类：1 种，近岸格每多这么多加 1 种，不超过上限
+	CoastPerType = 100,
+	MaxTypesPerSea = 3,
+	-- 一片海里每种至少这么多个；太小的海攒不够就不放，数量让给下一片海
+	MinPerSea = 2,
+};
+
 function ResourceGenerator:__GetWaterLuxuryResources()
+	local cfg = HD_SEA_LUXURIES;
+	local bOceans = GameInfo.Features["FEATURE_SUK_KELP"] ~= nil;
 	self.aLuxuryTypeCoast = {};
 
-	-- Find the Luxury Resources
-	for row = 0, self.iResourcesInDB do
-		local index = self.aIndex[row]
-		if (self.eResourceClassType[row] == "RESOURCECLASS_LUXURY" and self.iSeaFrequency[index] > 0) then
-			table.insert(self.aLuxuryTypeCoast, index);
-		end
-	end
-	
-	-- Shuffle the table
-	self.aLuxuryTypeCoast = GetShuffledCopyOfTable(self.aLuxuryTypeCoast);
-
-	-- Find the Map Size
-	local iW, iH;
-	iW, iH = Map.GetGridSize();
-	local iSize = Map.GetMapSize() + 1;
-
-	-- Use the Map Size to Determine the number of Water Luxuries
-	for row in GameInfo.Resource_SeaLuxuries() do
-		if (row.MapArgument == self.iWaterLux ) then
-			if(iSize <= 1) then
-				self.iNumWaterLuxuries = row.Duel;
-			elseif(iSize == 2) then
-				self.iNumWaterLuxuries = row.Tiny;
-			elseif(iSize == 3) then
-				self.iNumWaterLuxuries = row.Small;
-			elseif(iSize == 4) then
-				self.iNumWaterLuxuries = row.Standard;
-			elseif(iSize == 5) then
-				self.iNumWaterLuxuries = row.Large;
-			else
-				self.iNumWaterLuxuries = row.Huge;
+	-- 全图放几种海洋奢侈
+	self.iNumWaterLuxuries = 0;
+	if bOceans then
+		self.iNumWaterLuxuries = #Map.GetContinentsInUse() * cfg.OceansTypesPerContinent;
+	else
+		local iSize = Map.GetMapSize() + 1;
+		for row in GameInfo.Resource_SeaLuxuries() do
+			if (row.MapArgument == self.iWaterLux ) then
+				if(iSize <= 1) then
+					self.iNumWaterLuxuries = row.Duel;
+				elseif(iSize == 2) then
+					self.iNumWaterLuxuries = row.Tiny;
+				elseif(iSize == 3) then
+					self.iNumWaterLuxuries = row.Small;
+				elseif(iSize == 4) then
+					self.iNumWaterLuxuries = row.Standard;
+				elseif(iSize == 5) then
+					self.iNumWaterLuxuries = row.Large;
+				else
+					self.iNumWaterLuxuries = row.Huge;
+				end
 			end
 		end
 	end
-
 	if (self.iNumWaterLuxuries == 0) then
 		return
 	end
 
-	local iNumLuxuries = math.floor(self.iNumWaterLuxuries / 2);
-	self.bOdd = false;
-
-	-- Determine if the number of water luxuries is odd
-	if(self.iNumWaterLuxuries % 2 == 1) then
-		self.bOdd = true;
-		iNumLuxuries = iNumLuxuries + 1
+	-- 陆地上已经有的奢侈（海陆两用的几种），和只能放在湖里的奢侈
+	local onLand = {};
+	for i = 0, Map.GetPlotCount() - 1 do
+		local pPlot = Map.GetPlotByIndex(i);
+		if not pPlot:IsWater() and pPlot:GetResourceCount() > 0 then
+			onLand[pPlot:GetResourceType()] = true;
+		end
+	end
+	local lakeOnly = {};
+	for row in GameInfo.TypeTags() do
+		if row.Tag == "CLASS_SUK_LAKE_ONLY" and GameInfo.Resources[row.Type] ~= nil then
+			lakeOnly[GameInfo.Resources[row.Type].Index] = true;
+		end
+	end
+	local types = {};
+	for row = 0, self.iResourcesInDB do
+		local index = self.aIndex[row];
+		if (self.eResourceClassType[row] == "RESOURCECLASS_LUXURY" and self.iSeaFrequency[index] > 0 and not onLand[index]) then
+			table.insert(types, index);
+		end
 	end
 
-
-	-- Water plots
-	self.iWaterPlots = 0;
-	for x = 0, iW - 1 do
-		for y = 0, iH - 1 do
-			local i = y * iW + x;
+	-- 每片海的近岸格数，和每种奢侈在这片海里的合法格
+	local seas, lakes = {}, {};
+	local validTotal = {};
+	for _, r in ipairs(types) do validTotal[r] = 0; end
+	for _, region in ipairs(HD_GetSeaRegions()) do
+		local bLake = region.Kind == "LAKE";
+		local sea = { Kind = region.Kind, First = region.Plots[1], Coast = 0, Valid = {} };
+		for _, r in ipairs(types) do sea.Valid[r] = {}; end
+		for _, i in ipairs(region.Plots) do
 			local pPlot = Map.GetPlotByIndex(i);
-
-			if(pPlot~=nil) then
-				local terrainType = pPlot:GetTerrainType();
-				if(terrainType == g_TERRAIN_TYPE_COAST and IsAdjacentToIce(pPlot:GetX(), pPlot:GetY()) == false) then
-					self.iWaterPlots = self.iWaterPlots + 1;
-				end
-			end
-		end
-	end
-
-
-	self.iOccurencesPerFrequency =  self.iTargetPercentage / 100 * self.iWaterPlots * self.iLuxuryPercentage / 100 / iNumLuxuries / 2;
-	
-	aLuxuries = {};
-	aLuxuries = self.aLuxuryTypeCoast;
-
-	--First go through check the tropics
-	for i = 1, iNumLuxuries do
-		local eChosenLux  = aLuxuries[i];
-		if(eChosenLux == nil)  then
-			return;
-		else
-			self:__SetWaterLuxury(eChosenLux, 100.0, 35.1);
-		end
-	end
-
-	aLuxuries = self.aLuxuryTypeCoast;
-
-	--Then check the equator
-	for i = 1, iNumLuxuries do		
-		local eChosenLux  = aLuxuries[i];
-		if(eChosenLux == nil)  then
-			return;
-		else
-			self:__SetWaterLuxury(eChosenLux, 35.0, 0.0);
-		end
-	end
-end
-
-------------------------------------------------------------------------------
-function ResourceGenerator:__SetWaterLuxury(eChosenLux, latitudeMax, latitudeMin, index)
-	local bOddSwitch = false;
-	local bFirst = true;
-	local iNumber = 0
-	local iW, iH;
-	iW, iH = Map.GetGridSize();
-
-	local iNumToPlace = self.iOccurencesPerFrequency * self.iSeaFrequency[eChosenLux];
-
-	for x = 0, iW - 1 do
-		for y = 0, iH - 1 do
-			local i = y * iW + x;
-			local pPlot = Map.GetPlotByIndex(i);
-			-- Water plots
-			if(pPlot~=nil and pPlot:IsWater() == true and IsAdjacentToIce(pPlot:GetX(), pPlot:GetY()) == false) then
-				local lat = math.abs((iH/2) - y)/(iH/2) * 100.0;
-				if(lat < latitudeMax and lat > latitudeMin and iNumber <= iNumToPlace) then
-
-					-- If the the luxury is placed then it returns true and is removed
-					local bChosen = self:__PlaceWaterLuxury(eChosenLux, pPlot);
-					if(bChosen == true) then
-						if(bFirst == true) then
-							if(self.bOdd == true) then
-								bOddSwitch = true;
-							else
-								if(#self.aLuxuryTypeCoast > 0) then
-									table.remove(self.aLuxuryTypeCoast, 1);
-								else
-									return;
-								end
-							end
-
-							bFirst = false;
-						end
-
-						iNumber = iNumber + 1;
+			if pPlot:GetTerrainType() == g_TERRAIN_TYPE_COAST and not IsAdjacentToIce(pPlot:GetX(), pPlot:GetY()) then
+				sea.Coast = sea.Coast + 1;
+				for _, r in ipairs(types) do
+					local eResourceType = self.eResourceType[r];
+					if (bLake or not lakeOnly[r]) and ResourceBuilder.CanHaveResource(pPlot, eResourceType)
+						and self:__CheckResources(pPlot, eResourceType) then
+						table.insert(sea.Valid[r], i);
+						validTotal[r] = validTotal[r] + 1;
 					end
 				end
 			end
-
-			if(bOddSwitch == true and self.bOdd == true) then
-				self.bOdd  = false;
-			end	
+		end
+		if sea.Coast > 0 then
+			table.insert(bLake and lakes or seas, sea);
 		end
 	end
 
-	--print("Water Resource: ", eChosenLux, " number placed = ",  iNumber);
+	-- 抽出这张图的海洋奢侈，机会和 合法格数 * SeaFrequency 成正比
+	local remaining = {};
+	for _, r in ipairs(types) do
+		if validTotal[r] >= cfg.MinPerSea then table.insert(remaining, r); end
+	end
+	while #self.aLuxuryTypeCoast < self.iNumWaterLuxuries and #remaining > 0 do
+		local k = self:__PickWeighted(remaining, function(r) return validTotal[r] * self.iSeaFrequency[r]; end);
+		table.insert(self.aLuxuryTypeCoast, table.remove(remaining, k));
+	end
+
+	local used = {};		-- 每种已经分给几片海
+	for _, r in ipairs(self.aLuxuryTypeCoast) do used[r] = 0; end
+	local fAbundance = self.iTargetPercentage / self.iStandardPercentage;
+
+	-- 大海先挑；同样大小的随机排
+	seas = GetShuffledCopyOfTable(seas);
+	for k, sea in ipairs(seas) do sea.Order = k; end
+	table.sort(seas, function(a, b)
+		if a.Coast ~= b.Coast then return a.Coast > b.Coast; end
+		return a.Order < b.Order;
+	end);
+	local fPerSea = bOceans and cfg.OceansPerSea or cfg.PerSea;
+	local fDensity = bOceans and cfg.OceansDensity or cfg.Density;
+	local fCarry = 0;
+	for _, sea in ipairs(seas) do
+		local iTypes = math.min(cfg.MaxTypesPerSea, 1 + math.floor(sea.Coast / cfg.CoastPerType));
+		local fNum = sea.Coast * fDensity;
+		if sea.Coast >= cfg.MinCoast then fNum = fNum + fPerSea; end
+		fCarry = self:__PlaceSeaLuxuries(sea, fNum * fAbundance + fCarry, iTypes, cfg.MinPerSea, used);
+	end
+
+	lakes = GetShuffledCopyOfTable(lakes);
+	fDensity = (bOceans and cfg.OceansLakeDensity or cfg.LakeDensity) * fAbundance;
+	fCarry = 0;
+	for _, lake in ipairs(lakes) do
+		fCarry = self:__PlaceSeaLuxuries(lake, lake.Coast * fDensity + fCarry, 1, 1, used);
+	end
 end
 
 ------------------------------------------------------------------------------
-function ResourceGenerator:__PlaceWaterLuxury(eChosenLux, pPlot)
-	if (ResourceBuilder.CanHaveResource(pPlot, self.eResourceType[eChosenLux])) then
-		if (self:__CheckResources(pPlot, self.eResourceType[chosenLux])) then
-			-- Randomly detetermine each plot if a water luxury is placed less likely if there are adjacent of the same type
+-- 按权重随机选一项，返回下标
+function ResourceGenerator:__PickWeighted(list, weightOf)
+	local weights = {};
+	local iSum = 0;
+	for k, v in ipairs(list) do
+		weights[k] = math.max(1, math.floor(weightOf(v)));
+		iSum = iSum + weights[k];
+	end
+	local iPick = TerrainBuilder.GetRandomNumber(iSum, "HD Weighted Pick");
+	local k = 1;
+	while iPick >= weights[k] do
+		iPick = iPick - weights[k];
+		k = k + 1;
+	end
+	return k;
+end
 
-			local iBonusAdjacent = 0;
+------------------------------------------------------------------------------
+-- 在一片海里放 fNum 个奢侈，最多 iTypes 种，每种至少 iMin 个。返回没放下的数量，由调用者让给下一片海
+function ResourceGenerator:__PlaceSeaLuxuries(sea, fNum, iTypes, iMin, used)
+	local iNum = math.floor(fNum);
+	if iNum < iMin then
+		return fNum;
+	end
+	iTypes = math.min(iTypes, math.floor(iNum / iMin));
 
-			if( self.iStandardPercentage < self.iTargetPercentage) then
-				iBonusAdjacent = -1.5;
-			elseif ( self.iStandardPercentage > self.iTargetPercentage) then
-				iBonusAdjacent = 1;
+	-- 选种类：先选用得最少的，这样海与海之间不容易重复；格子够放的优先
+	local chosen = {};
+	local taken = {};
+	for iSlot = 1, iTypes do
+		local list = {};
+		for _, iNeed in ipairs({ math.ceil(iNum / iTypes), iMin }) do
+			local iLeast = nil;
+			for _, r in ipairs(self.aLuxuryTypeCoast) do
+				if not taken[r] and #sea.Valid[r] >= iNeed then
+					if iLeast == nil or used[r] < iLeast then
+						iLeast = used[r];
+						list = {};
+					end
+					if used[r] == iLeast then table.insert(list, r); end
+				end
 			end
-				
-			local iRandom = 15 * self.iOccurencesPerFrequency + 300;
-
-			--print ("Random Frequency: " , iRandom);
-
-			local score = TerrainBuilder.GetRandomNumber(iRandom, "Resource Placement Score Adjust");
-			score = score / ((ResourceBuilder.GetAdjacentResourceCount(pPlot) + 1) * (3.0 + iBonusAdjacent));
-				
-			if(score * self.iSeaFrequency[eChosenLux] >= 85 + 5 * self.iOccurencesPerFrequency) then
-				ResourceBuilder.SetResourceType(pPlot, self.eResourceType[eChosenLux], 1);
-				return true
-			end
+			if #list > 0 then break; end
 		end
+		if #list == 0 then break; end
+		local r = list[self:__PickWeighted(list, function(v) return #sea.Valid[v] * self.iSeaFrequency[v]; end)];
+		taken[r] = true;
+		table.insert(chosen, r);
 	end
 
-	return false;
+	local iPlacedTotal = 0;
+	local placedPlots = {};
+	local sLog = "";
+	for k, r in ipairs(chosen) do
+		local iWant = math.ceil((iNum - iPlacedTotal) / (#chosen - k + 1));
+		local scores = {};
+		for n, i in ipairs(sea.Valid[r]) do
+			local pPlot = Map.GetPlotByIndex(i);
+			scores[n] = TerrainBuilder.GetRandomNumber(100, "HD Sea Luxury Score")
+				- 40 * ResourceBuilder.GetAdjacentResourceCount(pPlot);
+			for _, j in ipairs(placedPlots) do
+				scores[n] = scores[n] - self:__SeaLuxurySpacing(i, j);
+			end
+		end
+		local iPlaced = 0;
+		while iPlaced < iWant do
+			-- 每次取分数最高的格子，放下后压低附近格子的分数，让奢侈散开
+			local nBest = nil;
+			for n, fScore in pairs(scores) do
+				if nBest == nil or fScore > scores[nBest] or (fScore == scores[nBest] and n < nBest) then nBest = n; end
+			end
+			if nBest == nil then break; end
+			local iBest = sea.Valid[r][nBest];
+			scores[nBest] = nil;
+			local pPlot = Map.GetPlotByIndex(iBest);
+			if ResourceBuilder.CanHaveResource(pPlot, self.eResourceType[r]) and pPlot:GetResourceCount() == 0 then
+				ResourceBuilder.SetResourceType(pPlot, self.eResourceType[r], 1);
+				table.insert(placedPlots, iBest);
+				iPlaced = iPlaced + 1;
+				for n, _ in pairs(scores) do
+					scores[n] = scores[n] - self:__SeaLuxurySpacing(sea.Valid[r][n], iBest);
+				end
+			end
+		end
+		if iPlaced > 0 then used[r] = used[r] + 1; end
+		iPlacedTotal = iPlacedTotal + iPlaced;
+		sLog = sLog .. GameInfo.Resources[r].ResourceType .. "=" .. iPlaced .. ",";
+	end
+	local pFirst = Map.GetPlotByIndex(sea.First);
+	print("SEALUX|" .. sea.Kind .. "|x=" .. pFirst:GetX() .. ",y=" .. pFirst:GetY() .. "|coast=" .. sea.Coast .. "|" .. sLog);
+	return fNum - iPlacedTotal;
 end
+
+-- 附近已经有海洋奢侈时扣的分：相邻 60，隔一格 40，隔两格 20
+function ResourceGenerator:__SeaLuxurySpacing(iPlot, iOther)
+	return math.max(0, 80 - 20 * Map.GetPlotDistance(iPlot, iOther));
+end
+-- HD 海洋奢侈 end
 
 ------------------------------------------------------------------------------
 function ResourceGenerator:__GetStrategicResources()
@@ -1181,7 +1256,13 @@ function ResourceGenerator:__GetOtherResources()
 
 	--print ("Occurrences per frequency: " .. tostring(self.iOccurencesPerFrequency));
 
-	self:__PlaceOtherResources();
+	-- HD 加成资源池：加成资源的 Frequency 合计超过预算时（例如开了扩展资源包），先定资源池再放置；
+	-- 没超过预算就走原来的放置，地图和以前完全一样。
+	if HD_BONUS_POOL ~= nil and HD_BONUS_POOL.Enabled and self.iFrequencyTotal > HD_BONUS_POOL.FreqBudget then
+		self:__PlaceOtherResourcesPooled();
+	else
+		self:__PlaceOtherResources();
+	end
 end
 ------------------------------------------------------------------------------
 function ResourceGenerator:__PlaceOtherResources()
@@ -1234,6 +1315,294 @@ function ResourceGenerator:__PlaceOtherResources()
 		end
 	end
 end
+------------------------------------------------------------------------------
+-- HD 加成资源池 begin
+--
+-- 问题：加成资源总量是固定的，按 Frequency 分给所有种类。扩展资源包把种类翻倍后，每种资源都变稀，
+-- 一个文明凑够同种 2 个（行业）/ 3 个（公司）的机会大降，行业类别的份额也跟着漂移。
+-- 做法：每块大陆（或全图，见 Scope）先从能在这里出现的加成资源里抽一个子集作为“资源池”，
+-- 池子的 Frequency 占比 = FreqBudget / 全部加成资源 Frequency 合计；这块大陆的加成资源总数不变，
+-- 只在池子里的种类之间分配，所以池里每种资源的密度回到 Frequency 合计为 FreqBudget 时的水平。
+-- 不属于任何大陆的格子（海岸等）不设池，按原规则放。
+HD_BONUS_POOL = {
+	Enabled = true,
+	-- "CONTINENT"：每块大陆各抽一个池；"GLOBAL"：全图陆地共用一个池
+	Scope = "CONTINENT",
+	-- 池子的 Frequency 预算：取不开扩展资源包时 HD 陆地加成资源的 Frequency 合计（26 种，112）。
+	-- 数据库里的合计不超过它时不启用资源池。
+	FreqBudget = 112,
+	-- 抽池方式（决定哪些资源进池；进池后的数量都按 Frequency 算）：
+	--   "TYPE"：每种资源进池概率相同，全图各资源数量比例与原来一致；
+	--   "CATEGORY"：按行业类别校正进池概率，让各行业类别的份额接近 CategoryRef；
+	--   "FREQ"：按 Frequency（低频资源会被双重压低，仅作对比）
+	Mode = "CATEGORY",
+	-- CATEGORY 模式下目标份额 = (1 - CategoryBlend) * 参考份额 + CategoryBlend * 当前数据库份额
+	CategoryBlend = 0,
+	-- 参考份额：不开扩展资源包时各行业类别的 Frequency 质量（每种资源的 Frequency 平分给它的两个类别）。
+	-- 蔬菜按不开时是 1，这里给到 4，免得装了蔬菜包却几乎见不到蔬菜
+	CategoryRef = {
+		CROPS = 15, BREWING = 13, LEATHER = 9, METALLURGY = 8.5, STATIONERY = 8, FUEL = 7.5,
+		CONSTRUCTION = 6.5, FRUIT = 5, AGRICULTURE = 4.5, CUISINE = 4, HOUSEHOLD = 4, CHEMISTRY = 3.5,
+		CLOTH = 3, TRANSIT = 3, MINTING = 3, BEAST = 2.5, BEVERAGE = 2.5, MEDICINE = 2.5, ART = 2,
+		SEASONING = 2, SEAFOOD = 2, VEGETABLE = 4,
+	},
+	-- 参考表里没有的类别（扩展包新增的类别）的参考值
+	CategoryRefDefault = 2,
+	-- CATEGORY 模式下进池权重再取这个次方。无放回抽样时高权重资源进池概率封顶为 1，
+	-- 低权重资源会被“补抽”进来，类别份额回不到目标；大于 1 可以抵消这一点
+	CategorySharpness = 2,
+	-- 保底：现实里各大洲都有、分布非常广的资源，每块大陆的池子都必带（只要有合法格）
+	Always = {
+		"RESOURCE_STONE",		-- 安山岩（巨石阵要用）
+		"RESOURCE_WHEAT",		-- 小麦
+		"RESOURCE_RICE",		-- 稻米
+		"RESOURCE_MAIZE",		-- 玉米
+		"RESOURCE_CATTLE",		-- 牛
+		"RESOURCE_SHEEP",		-- 绵羊
+		"RESOURCE_COPPER",		-- 铜
+	},
+	-- 保底资源在每块大陆至少放这么多个（2 个同种才能开行业）；多放的从同一块大陆的其他资源里扣
+	AlwaysMin = 2,
+	-- 在这块大陆上合法格少于此数的资源不进池
+	MinValidPlots = 3,
+};
+
+-- 额外/减少加成资源组的倍率（与 __PlaceOtherResources 相同）
+function ResourceGenerator:__BonusPoolMultiplier(iResourceIndex)
+	local sType = GameInfo.Resources[iResourceIndex].ResourceType;
+	local fMult = 1;
+	for _, t in ipairs(self.iExtraBonusGroupOne) do if sType == t then fMult = fMult * self.iExtraBonusGroupOneMultiply; end end
+	for _, t in ipairs(self.iExtraBonusGroupTwo) do if sType == t then fMult = fMult * self.iExtraBonusGroupTwoMultiply; end end
+	for _, t in ipairs(self.iFewerBonusGroupOne) do if sType == t then fMult = fMult * self.iFewerBonusGroupOneMultiply; end end
+	for _, t in ipairs(self.iFewerBonusGroupTwo) do if sType == t then fMult = fMult * self.iFewerBonusGroupTwoMultiply; end end
+	return fMult;
+end
+
+-- 抽池权重（进池概率的相对大小；进池后的数量仍按 Frequency 算）：
+--   TYPE     = 每种资源一样；
+--   FREQ     = 按 Frequency（Frequency 同时影响进池概率和数量，低频资源会被双重压低，仅作对比）；
+--   CATEGORY = 行业类别校正系数：迭代比例拟合，使“进池权重 * Frequency”按类别汇总的份额接近目标份额。
+-- 返回值已缩放到最大为 1。
+function ResourceGenerator:__BonusPoolWeights()
+	local cfg = HD_BONUS_POOL;
+	local weights = {};
+	for _, r in ipairs(self.aOtherType) do
+		if cfg.Mode == "FREQ" then
+			weights[r] = self.iFrequency[r];
+		else
+			weights[r] = 1;
+		end
+	end
+	if cfg.Mode == "CATEGORY" and GameInfo.HD_Monopoly_Resource_Categories ~= nil then
+		local byType = {};
+		local cats = {};
+		for _, r in ipairs(self.aOtherType) do
+			byType[GameInfo.Resources[r].ResourceType] = r;
+			cats[r] = {};
+		end
+		for row in GameInfo.HD_Monopoly_Resource_Categories() do
+			local r = byType[row.ResourceType];
+			if r ~= nil then
+				table.insert(cats[r], row.Category);
+			end
+		end
+		-- 当前份额与参考份额（只算数据库里出现的类别）
+		local cur, ref = {}, {};
+		local curSum, refSum = 0, 0;
+		for _, r in ipairs(self.aOtherType) do
+			local n = #cats[r];
+			for _, c in ipairs(cats[r]) do
+				if cur[c] == nil then
+					cur[c] = 0;
+					ref[c] = cfg.CategoryRef[c] or cfg.CategoryRefDefault;
+					refSum = refSum + ref[c];
+				end
+				cur[c] = cur[c] + self.iFrequency[r] / n;
+				curSum = curSum + self.iFrequency[r] / n;
+			end
+		end
+		local target, factor = {}, {};
+		for c, v in pairs(cur) do
+			target[c] = (1 - cfg.CategoryBlend) * ref[c] / refSum + cfg.CategoryBlend * v / curSum;
+			factor[c] = 1;
+		end
+		for iter = 1, 30 do
+			local mass, total = {}, 0;
+			for _, r in ipairs(self.aOtherType) do
+				local n = #cats[r];
+				if n > 0 then
+					local g = 1;
+					for _, c in ipairs(cats[r]) do g = g * factor[c]; end
+					weights[r] = g ^ (1 / n);
+					for _, c in ipairs(cats[r]) do
+						mass[c] = (mass[c] or 0) + weights[r] * self.iFrequency[r] / n;
+					end
+				end
+				total = total + weights[r] * self.iFrequency[r];
+			end
+			for c, t in pairs(target) do
+				if mass[c] ~= nil and mass[c] > 0 then
+					factor[c] = factor[c] * t / (mass[c] / total);
+				end
+			end
+		end
+	end
+	if cfg.Mode == "CATEGORY" and cfg.CategorySharpness ~= nil and cfg.CategorySharpness ~= 1 then
+		for _, r in ipairs(self.aOtherType) do weights[r] = weights[r] ^ cfg.CategorySharpness; end
+	end
+	local fMax = 0;
+	for _, r in ipairs(self.aOtherType) do fMax = math.max(fMax, weights[r]); end
+	for _, r in ipairs(self.aOtherType) do weights[r] = weights[r] / fMax; end
+	return weights;
+end
+
+function ResourceGenerator:__PlaceOtherResourcesPooled()
+	local cfg = HD_BONUS_POOL;
+	local fPoolShare = cfg.FreqBudget / self.iFrequencyTotal;
+	local iPlotCount = Map.GetPlotCount();
+
+	-- 分桶：每块大陆一个桶（GLOBAL 时全部大陆一个桶）；不属于大陆的格子一个桶，不设池
+	local buckets = {};
+	local bucketOf = {};
+	local landBucket = nil;
+	for _, eContinent in ipairs(Map.GetContinentsInUse()) do
+		local b;
+		if cfg.Scope == "GLOBAL" then
+			if landBucket == nil then
+				landBucket = {id = "land", plots = {}, pool = true};
+				table.insert(buckets, landBucket);
+			end
+			b = landBucket;
+		else
+			b = {id = eContinent, plots = {}, pool = true};
+			table.insert(buckets, b);
+		end
+		for _, iPlot in ipairs(Map.GetContinentPlots(eContinent)) do
+			if bucketOf[iPlot] == nil then
+				bucketOf[iPlot] = b;
+				table.insert(b.plots, iPlot);
+			end
+		end
+	end
+	local rest = {id = "rest", plots = {}, pool = false};
+	for i = 0, iPlotCount - 1 do
+		if bucketOf[i] == nil then
+			bucketOf[i] = rest;
+			table.insert(rest.plots, i);
+		end
+	end
+	table.insert(buckets, rest);
+
+	-- 每种资源在各桶里的合法格数（__GetOtherResources 已把全图合法格放在 aaPossibleLocs）
+	local validTotal = {};
+	for _, b in ipairs(buckets) do b.valid = {}; end
+	for _, r in ipairs(self.aOtherType) do
+		validTotal[r] = #self.aaPossibleLocs[r];
+		for _, loc in ipairs(self.aaPossibleLocs[r]) do
+			local b = bucketOf[loc.MapIndex];
+			b.valid[r] = (b.valid[r] or 0) + 1;
+		end
+	end
+
+	local weights = self:__BonusPoolWeights();
+	local always = {};
+	for _, t in ipairs(cfg.Always) do always[t] = true; end
+
+	for _, b in ipairs(buckets) do
+		-- 原规则下这个桶里每种资源的期望数量：全图数量 * 该资源合法格落在本桶的比例
+		local elig, expect = {}, {};
+		local sumExpect = 0;
+		local minValid = 1;
+		if b.pool then minValid = cfg.MinValidPlots; end
+		for _, r in ipairs(self.aOtherType) do
+			local v = b.valid[r] or 0;
+			if v >= minValid and validTotal[r] > 0 then
+				expect[r] = self.iOccurencesPerFrequency * self.iFrequency[r] * v / validTotal[r];
+				sumExpect = sumExpect + expect[r];
+				table.insert(elig, r);
+			end
+		end
+
+		-- 抽池
+		local pool = {};
+		local poolExpect = 0;
+		if b.pool then
+			local remaining = {};
+			for _, r in ipairs(elig) do
+				if always[GameInfo.Resources[r].ResourceType] then
+					table.insert(pool, r);
+					poolExpect = poolExpect + expect[r];
+				else
+					table.insert(remaining, r);
+				end
+			end
+			local fTarget = fPoolShare * sumExpect;
+			while poolExpect < fTarget and #remaining > 0 do
+				local iSum = 0;
+				local aW = {};
+				for k, r in ipairs(remaining) do
+					aW[k] = math.max(1, math.floor(weights[r] * 10000 + 0.5));
+					iSum = iSum + aW[k];
+				end
+				local iPick = TerrainBuilder.GetRandomNumber(iSum, "HD Bonus Pool");
+				local k = 1;
+				while iPick >= aW[k] do
+					iPick = iPick - aW[k];
+					k = k + 1;
+				end
+				local r = remaining[k];
+				table.remove(remaining, k);
+				-- 最后一种如果超出目标比差得还多就不要了
+				if #pool > 0 and poolExpect + expect[r] - fTarget > fTarget - poolExpect then
+					break;
+				end
+				table.insert(pool, r);
+				poolExpect = poolExpect + expect[r];
+			end
+		else
+			pool = elig;
+			poolExpect = sumExpect;
+		end
+
+		local fScale = 1;
+		if poolExpect > 0 then fScale = sumExpect / poolExpect; end
+
+		-- 合法格少的先放
+		table.sort(pool, function(a, c)
+			if b.valid[a] ~= b.valid[c] then return b.valid[a] < b.valid[c]; end
+			return a < c;
+		end);
+
+		local sLog = "";
+		local fCarry = 0;
+		for _, r in ipairs(pool) do
+			local fNum = expect[r] * fScale * self:__BonusPoolMultiplier(r) + fCarry;
+			local iNum = math.max(0, math.floor(fNum));
+			if b.pool and always[GameInfo.Resources[r].ResourceType] then iNum = math.max(iNum, cfg.AlwaysMin); end
+			fCarry = fNum - iNum;
+			local eResourceType = self.eResourceType[r];
+			local aLocs = {};
+			for _, i in ipairs(b.plots) do
+				local pPlot = Map.GetPlotByIndex(i);
+				if ResourceBuilder.CanHaveResource(pPlot, eResourceType) and self:__CheckResources(pPlot, eResourceType) then
+					local fScore = 500 / ((ResourceBuilder.GetAdjacentResourceCount(pPlot) + 1) * 1.1);
+					fScore = fScore + TerrainBuilder.GetRandomNumber(100, "Resource Placement Score Adjust");
+					table.insert(aLocs, {MapIndex = i, Score = fScore});
+				end
+			end
+			table.sort(aLocs, function(a, c) return a.Score > c.Score; end);
+			local iPlaced = 0;
+			for k = 1, math.min(iNum, #aLocs) do
+				ResourceBuilder.SetResourceType(Map.GetPlotByIndex(aLocs[k].MapIndex), eResourceType, 1);
+				iPlaced = iPlaced + 1;
+			end
+			sLog = sLog .. GameInfo.Resources[r].ResourceType .. "=" .. iPlaced .. "/" .. iNum .. ",";
+		end
+		print("RESPOOL|" .. tostring(b.id) .. "|plots=" .. #b.plots .. "|elig=" .. #elig .. "|pool=" .. #pool
+			.. "|share=" .. string.format("%.3f", (sumExpect > 0 and poolExpect / sumExpect) or 0) .. "|" .. sLog);
+	end
+end
+-- HD 加成资源池 end
 ------------------------------------------------------------------------------
 function ResourceGenerator:__ScorePlots(iResourceIndex)
 

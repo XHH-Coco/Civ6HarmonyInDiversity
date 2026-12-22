@@ -9,11 +9,13 @@
 
 ## 0. 一句话总览
 
-**7 个 Lua 文件，实际加载 6 个，全部在 HD 地图流程跑完之后才执行。**
+**HD 不再使用 Suk 的地图脚本。** 开海洋模式时，海藻森林和海洋奢侈都由 HD 的地图生成来放：
 
-它不是地图脚本，是一个 `AddGameplayScripts`。也就是说地形、河流、湖泊、地貌、
-自然奇观、资源、出生点、部落村庄**全部已经定稿**，Suk 在成品上再补两样东西：
-海藻森林和按大洲区分的海洋奢侈品。
+- 海藻森林：规则照搬 Suk（高纬度更多），只是提前到资源生成之前放。见第 5 节。
+- 海洋奢侈：改成按海域分布，一片有名字的海有自己的几种奢侈。见第 6 节。
+- Suk 的 `Suk_OceansMapGen.lua` 由 `ModSupport/SukOceans/HD_SkipSukMapGen.lua` 停用。见第 7 节。
+
+Suk 的数据表（资源、地貌、渔场等）照常使用。第 1～4 节讲的是 Suk 原版脚本，留作参考。
 
 ---
 
@@ -163,7 +165,7 @@ end
 ```
 
 因为 `iMin`/`iMax` 从 0 起算而不是从首个元素起算，**全零的图会得到 `iRange == 0`**，
-于是每一格都变成 NaN。这是第 6 节那个缺陷的起点。
+于是每一格都变成 NaN。
 
 ### 3.3 `Suk_ContinentJumpFlood.lua` —— 把海也分给大洲
 
@@ -370,195 +372,96 @@ HD 往 `Resource_ValidFeatures` 里加东西（比如给鱼子酱开礁石）会
 
 ---
 
-## 5. HD 侧做了哪些适配
+## 5. HD 的海藻森林
+
+`Maps/Utility/OceanUtilities.lua` 的 `HD_AddKelpForests()`，在 `ResourceGenerator.Create` 开头调用
+（地貌已经定稿、资源还没放）。没有 `FEATURE_SUK_KELP`（没开海洋模式）时直接返回，不消耗随机数。
+
+打分表、三次模糊、聚集加分、目标覆盖率都和 Suk 一样（见 3.5 节），所以**高纬度海藻更多**这一点保留。
+参数在 `HD_KELP` 表里。巨大大陆地图上，海藻占近岸格的比例从赤道到两极分成五段：
+
+| | 0–20% | 20–40% | 40–60% | 60–80% | 80–100% |
+|---|---|---|---|---|---|
+| Suk 原版 | 9% | 12% | 16% | 25% | 32% |
+| HD | 8% | 14% | 17% | 26% | 36% |
+
+时机提前带来一个变化：海藻现在先于资源和出生点。海洋资源会避开和海藻不兼容的格子，
+出生点的肥沃度计算也能看到海藻。所以**开了海洋模式的老种子会变**，没开的不受海藻影响。
+
+## 6. HD 的海洋奢侈：按海域分布
+
+`Maps/Utility/ResourceGenerator.lua` 的 `__GetWaterLuxuryResources`，参数在 `HD_SEA_LUXURIES`。
+开不开海洋模式都走这套逻辑，只是数量参数不同。鱼、螃蟹等加成资源和石油仍是全图统一放置。
+
+### 6.1 海域怎么划分
+
+游戏里的海名（“渤海”“太平洋”）以地域为单位，由引擎在 `GenerateMap()` 返回之后划分和起名，
+地图脚本读不到。但划分只看水陆形状和冰、不用随机数，所以 `HD_GetSeaRegions()` 照引擎的步骤
+（`Territory::Builder::BuildBodiesOfWater` / `OceanSplitter`）先算一遍。
+
+> 这份实现来自反编译。Lua 版和独立写的 Python 版在 12 张巨大地图上逐格一致，
+> **但还没有拿真实对局里的海名核对过**。核对办法：`Logs/Lua.log` 里每片放了奢侈的海有一行
+> `SEALUX|类型|x=,y=|coast=|资源=数量,...`，拿 x、y 那格的海名范围和资源分布对一下。
+
+### 6.2 怎么放
+
+1. 定种类。海洋模式：大洲数 × 2；否则仍由 `Resource_SeaLuxuries` 和 `iWaterLux` 决定。
+   陆地上已经放过的奢侈不再进海。带 `CLASS_SUK_LAKE_ONLY` 标签的只进湖泊。
+2. 从最大的海开始，每片海分配 1～3 种（近岸格每满 100 加 1 种），优先用别的海还没用过的种类。
+3. 一片海的数量 = 底数 + 近岸格 × 密度，再乘资源丰度设置。每种至少 2 个；
+   太小的海攒不够就不放，数量让给下一片。
+4. 选格子时压低已有奢侈附近的分数，让它们散开。湖泊只按密度算，每个湖 1 种。
+
+### 6.3 数量对比
+
+巨大地图。改动前每组 4 张，改动后每组 3 张。“海”不含湖泊。
+
+| 开海洋模式 | 海里的奢侈（前 → 后） | 种类（前 → 后） |
+|---|---|---|
+| 大陆 | 78.5 → 74.0 | 11.2 → 11.3 |
+| 盘古大陆 | 51.2 → 38.0 | 9.8 → 10.0 |
+| 七海 | 91.2 → 91.7 | 11.2 → 12.0 |
+| 小型大陆 | 227.5 → 217.3 | 11.2 → 12.0 |
+| 千河 | 30.5 → 34.3 | 10.2 → 10.7 |
+| 大草原 | 17.2 → 16.7 | 8.2 → 9.0 |
+
+| 不开海洋模式 | 海里的奢侈（前 → 后） | 种类（前 → 后） |
+|---|---|---|
+| 大陆 | 57.0 → 43.7 | 3.0 → 4.0 |
+| 盘古大陆 | 34.0 → 22.3 | 2.5 → 3.0 |
+| 七海 | 59.0 → 52.7 | 2.8 → 3.0 |
+| 小型大陆 | 89.5 → 128.0 | 2.0 → 3.0 |
+| 千河 | 16.5 → 19.0 | 1.8 → 3.0 |
+| 大草原 | 8.2 → 9.0 | 1.8 → 2.7 |
+
+## 7. 怎么停用 Suk 的脚本
+
+Suk 的两个脚本各用一个对局属性（`Suk_Kelp_Spawned`、`Suk_Oceans_Resources_Spawned`）保证每局只跑一次。
+`HD_SkipSukMapGen.lua` 抢先写上这两个属性，它们就会直接跳过。
+
+- **顺序是关键**。游戏按 `LoadOrder` 执行 gameplay 脚本，Suk 没写（按 0 算），HD 这份是 -1000。
+- 固定地图（`.Civ6Map`）和自带资源生成的第三方地图不经过 HD 的 `ResourceGenerator`。
+  判断办法是看图上有没有海藻：有 20 格以上能长海藻却一片都没有，就不停用，照旧交给 Suk。
+- 日志里会有一行 `HD: Suk Oceans map scripts skipped`。**没有这行，或者后面还出现
+  `Number of Kelp Forests` / `Removed luxuries`，就说明没停用成功。**
+
+以前那套“用 `ImportFiles` 覆盖 `Suk_MapConvolution.lua`、`Suk_ResourceGenerator.lua`”的办法在真实游戏里没有生效，
+已经连同生成脚本和测试一起删掉。
+
+它原本要修的崩溃（`Suk_ResourceGenerator.lua:354: operator < is not supported for number < nil`，
+后果是整局没有海洋奢侈）随着脚本停用一起消失。刷图器里巨大内海地图种子 1 能稳定复现，改动后不再出现。
+仍交给 Suk 的固定地图和第三方地图还可能碰到。
+
+## 8. HD 侧的数据适配
 
 `ModSupport/SukOceans/`，条件 `Suk_Oceans_Rework_Expansion2`：
 
-| 文件                      | 内容                                                 |
-| ----------------------- | -------------------------------------------------- |
-| `DL_Adaptation.sql`     | 龙虾/海豹开 `LakeEligible`；调整产出；渔场可建在海藻上；鱼子酱可在礁石上；水族馆改造 |
-| `HD_Texts.sql`          | 文本                                                 |
-| `HD_Monopoly_Texts.sql` | 与"垄断与公司"模式叠加时的文本                                   |
+| 文件 | 内容 |
+| --- | --- |
+| `DL_Adaptation.sql` | 龙虾/海豹开 `LakeEligible`；调整产出；渔场可建在海藻上；鱼子酱可在礁石上；水族馆改造 |
+| `HD_Texts.sql` | 文本 |
+| `HD_Monopoly_Texts.sql` | 与“垄断与公司”模式叠加时的文本 |
+| `HD_SkipSukMapGen.lua` | 停用 Suk 的地图脚本 |
 
-另外 `ModSupport/Resourceful2/HD_Resourceful2.sql` 也会碰 `SeaFrequency`
-（虎鲸、鱼子酱），所以同时开 Resourceful 时海洋资源池会变。
-
----
-
-## 6. 已知缺陷
-
-### 6.1 全零热力图 → 除零 → 加权投放整段失效（已证实）
-
-`DoNormalise` 的 `iMin`/`iMax` 从 0 起算，所以**图上一格水域奢侈都没有时**，
-热力图全零、`iRange == 0`、每一格变成 `0/0 = NaN`。
-
-拿真实的 `Suk_MapConvolution.lua` 跑 44×26 验证过：**1144 格全部 NaN**。
-
-NaN 一路往下传：
-
-```lua
-iMaxWeight 保持 0            -- NaN > 0 恒假
-iWeight = NaN / 0 = NaN
-iScore  = NaN
-GetRandomNumber(100) <= NaN  -- 恒假，一格都不放
-```
-
-于是所有资源掉进 `iOccurences == 0` 的兜底分支，**完全无视热力图**从头往下铺。
-Suk 那套"按热力图分散布置"的逻辑在湖多海少的图上等于没跑。
-
-这个缺陷**不崩也在生效**。
-
-### 6.2 `Suk_ResourceGenerator.lua:354` 崩溃（触发条件未定）
-
-```
-Runtime Error: Suk_ResourceGenerator.lua:354: operator < is not supported for number < nil
-stack traceback:
-    Suk_ResourceGenerator.lua:354: in function '(anonymous)'
-    [C]: in function 'table.sort'
-    Suk_ResourceGenerator.lua:353: in function '(main chunk)'
-    [C]: in function 'lInclude'
-    Suk_OceansMapGen.lua:14: in function '(main chunk)'
-```
-
-**后果**：报错一路抛到 `include`，把整个脚本打断，`tResourcesToPlace` 剩下的条目
-一个都不放。日志那局崩在**第一条**（AMBER），所以那张图海洋奢侈品是 0。
-如果 6.1 那步删掉了 N 个原版水域奢侈品然后早早崩掉，那 N 个也一起没了
-（日志那局删了 0 个，所以只是"没有新增"）。而且脚本开头就设了幂等锁，**读档不重试**。
-
-**NaN 不是崩因。** 把 Lua 5.1 `ltablib.c` 的 `auxsort` 照抄一份插桩测过：
-比较函数恒假（全 NaN 就是这种，因为 `NaN > NaN` 是假，在严格弱序意义下是合法的
-"全部相等"）时，长度 1..259 全部**零次**越界读取；只有比较函数恒真时才会在 n=4
-把 `nil` 喂给比较函数。所以 `tPlotsData.LuxuryWeight` 里必须存在**真正的 nil**，
-而 `number < nil`（恰好一个操作数是 nil）说明那张表是**部分填充**。
-
-**唯一的写入点**：
-
-```lua
-for iPlot = 0, #tPlotsData.Plots do
-    tPlotsData.LuxuryWeight[iPlot] = tLuxuryMap.m_MapGrid[iPlot]
-    tPlotsData.BonusWeight[iPlot]  = tBonusMap.m_MapGrid[iPlot]
-end
-```
-
-- `#tPlotsData.Plots`：该表键是 0..N-1，`#` 返回 N-1，循环 `0..N-1` 刚好覆盖全图。
-  实测 1143 / 1144 格，打散顺序赋值也一样。**它不是那个洞**，
-  但它是个雷 —— 覆盖范围挂在另一张表的 `#` 上，而 `#` 是 border 不是计数。
-- `tLuxuryMap.m_MapGrid` 短了：这张表被 `DoConvolution` 整体重建，
-  上界是 3.2 节那两个类级常量。一旦不符，网格尾部就没人写；
-  而 `DoNormalise` 用 `pairs` 遍历，**只改已存在的键，填不了洞**。
-
-**这个嫌疑有硬伤**：海藻用同一套卷积而且**没有 nil 守卫**（3.5 节），
-尺寸常量若全局出错，正常有海岸的图上海藻会先崩、且崩得很响。
-日志那局恰好 `iKelpablePlots == 0` 掩住了。
-**所以可以直接验伪：问报告者有没有见过海藻相关的 Lua 报错。没见过就基本排除。**
-
-**没复现出来**：用真实源码搭桩跑过 44×26 / 单大洲 / 18 个湖 / 无海岸的图
-（照日志那局建的），跑得通，CAVIAR 和 AMBER 都放了（走的正是 6.1 的兜底分支）。
-
-### 6.3 已实施：HD 覆盖上游两个文件
-
-**只修崩溃，不碰玩法。**
-
-`include` 按**文件名**在 VFS 里解析，所以 HD 只要提供同名文件、`LoadOrder` 压过
-创意工坊那份，就能顶掉上游的。HD 已经这么盖过 `Suk_YieldTT.lua`、
-`YellowCraneGreatPeople.lua`、`TradeSupport.lua`。
-
-| | |
-|---|---|
-| 覆盖的文件 | `ModSupport/SukOceans/Suk_MapConvolution.lua`、`Suk_ResourceGenerator.lua` |
-| 生效条件 | `criteria="Suk_Oceans_Rework_Expansion2"`（风云变幻 + 海洋模式开启） |
-| 生成方式 | `python tools/vendor_suk_oceans.py <创意工坊 2542898147 目录>` |
-| 上游基准 | `tools/maptest/versions/suk_upstream/` |
-| 等价性证明 | `tools/maptest/suk.lua` |
-
-#### 四处补丁
-
-**`Suk_MapConvolution.lua`**
-
-```lua
--- [HD] 尺寸每个实例现取，不吃类级常量（那是首次加载时抓的一次）
-o.m_MapWidth, o.m_MapHeight = Map.GetGridSize()
-o.m_WrapX = Map:IsWrapX()
-o.m_WrapY = Map:IsWrapY()
-```
-
-```lua
--- [HD] 全图同值时整体置零，而不是除以 0 让每格变成 NaN
-if iRange == 0 then
-    for i in pairs(self.m_MapGrid) do self.m_MapGrid[i] = 0 end
-    return
-end
-```
-
-**`Suk_ResourceGenerator.lua`**
-
-```lua
--- [HD] 按地图尺寸铺满，别挂在 #tPlotsData.Plots 上；缺失的补 0
-for iPlot = 0, iWidth * iHeight - 1 do
-    tPlotsData.LuxuryWeight[iPlot] = tLuxuryMap.m_MapGrid[iPlot] or 0
-    tPlotsData.BonusWeight[iPlot]  = tBonusMap.m_MapGrid[iPlot] or 0
-end
-```
-
-```lua
--- [HD] 兜底：权重缺失时当 0，别让整个脚本因为一个 nil 被打断
-return (tPlotsData.LuxuryWeight[a] or 0) > (tPlotsData.LuxuryWeight[b] or 0)
-```
-
-#### 为什么这四处是零行为改动
-
-`tools/maptest/suk.lua` 在 8 种合成地图上分别跑上游版和覆盖版，比对两件事：
-**跑完之后每一格的资源**，以及 **`GetRandomNumber` 的调用次数**。8 / 8 完全相同，
-包括那个会走除零路径的"只有湖、无预置奢侈"用例。
-
-逐条看：
-
-- **`or 0` 两处**：数据正常时 `m_MapGrid[iPlot]` 非 nil，`or` 短路，不生效。
-- **循环上界**：`tPlotsData.Plots` 的键是 `0..N-1`，`#` 返回 `N-1`（唯一的 border），
-  原来的 `for iPlot = 0, #Plots` 恰好也覆盖 `0..N-1`。实测 1143 / 1144 格。等价。
-- **尺寸现取**：类级常量正确时两者相等。它只在类级常量**出错**时才起作用，
-  而那正是崩溃的主要嫌疑。
-- **除零守卫**：这一处需要特别说明 ——
-
-> **`DoNormalise` 的守卫在下游是个 no-op。** 把 NaN 换成 0 之后，
-> `iMaxWeight` 从 0 起算、`0 > 0` 仍然为假，于是 `iWeight = 0/0` 又变回 NaN，
-> 加权投放段照样整段失效、照样掉进兜底分支。**可观察行为完全没变。**
->
-> 要让加权投放真正生效，还得给 `iMaxWeight` 也兜底。那**是**行为改动 ——
-> 差分测试里把它作为变异加进去，8 个用例里有 1 个（正是全零那个）结果不同。
-> **故意没做**：那属于改玩法，不在"只修崩溃"的范围内。
-
-变异测试（给 iMaxWeight 兜底、把置零改成置 1、比较函数反向）全部被差分抓到，
-所以"8/8 一致"不是空转。
-
-#### 唯一没法在游戏外验证的环节
-
-**HD 的 `ImportFiles` 到底有没有顶掉上游那份**，取决于游戏的 VFS 解析和 mod 加载顺序，
-只能进游戏看。所以覆盖版开头各加了一句标记：
-
-```
-HD: overriding Suk_MapConvolution.lua
-HD: overriding Suk_ResourceGenerator.lua
-```
-
-开一局海洋模式，在 `Logs/Lua.log` 里 grep 这两句。**没有就说明覆盖没生效**，
-需要调 `LoadOrder` 或者换别的挂载方式。
-
-#### 上游更新之后怎么办
-
-重新跑一遍 vendor 脚本即可：
-
-```
-python tools/vendor_suk_oceans.py "<创意工坊 2542898147 目录>"
-```
-
-补丁锚点对不上会**直接报错**，不会静默生成一个半新半旧的文件。
-`tools/maptest/versions/suk_upstream/` 里存的是上一次的上游原文件，
-和新版 diff 一下就知道上游改了什么。
-
-#### 不在这次范围内的
-
-- **湖里没有水域奢侈**：那是 HD 自己 `ResourceGenerator` 的问题（Duel 图只试 1 种
-  水域奢侈，而 Suk 给自己的海洋资源大多写死了 `LakeEligible = 0`），
-  和这个崩溃是两件事。见 [MapGeneration.md](MapGeneration.md) 的相关记录。
-- **让加权投放真正生效**：见上，那是行为改动。
+另外 `ModSupport/Resourceful2/HD_Resourceful2.sql` 也会碰 `SeaFrequency`（虎鲸、鱼子酱），
+所以同时开 Resourceful 时海洋资源池会变。
