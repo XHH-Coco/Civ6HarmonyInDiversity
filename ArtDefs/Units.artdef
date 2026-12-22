@@ -136,7 +136,7 @@
 						<m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
 					</Element>
 				</m_ChildCollections>
-				<m_Name text="UNIT_DL_MEDIEVAL_PIRATE"/>
+				<m_Name text="UNIT_HD_MEDIEVAL_PIRATE"/>
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
 			<Element>
