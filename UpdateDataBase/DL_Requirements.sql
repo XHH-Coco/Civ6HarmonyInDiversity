@@ -97,12 +97,6 @@ insert or ignore into RequirementSets (RequirementSetId, RequirementSetType)
 insert or ignore into RequirementSetRequirements (RequirementSetId, RequirementId)
 	select 'HD_CITY_HAS_IMPROVED_' || ResourceClassificationType || '_REQUIREMENTS', 'HD_REQUIRES_CITY_HAS_IMPROVED_' || ResourceType from HD_Resource_Classification;
 
--- 资源按产出分类
-insert or ignore into RequirementSets (RequirementSetId, RequirementSetType)
-	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIREMENTSET_TEST_ANY' from Resource_YieldChanges;
-insert or ignore into RequirementSetRequirements (RequirementSetId, RequirementId)
-	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIRES_' || ResourceType || '_IN_PLOT' from Resource_YieldChanges;
-
 -- Techs
 insert or ignore into RequirementArguments (RequirementId, Name, Value)
 	select 'HD_REQUIRES_PLAYER_HAS_' || TechnologyType, 'TechnologyType', TechnologyType from Technologies;

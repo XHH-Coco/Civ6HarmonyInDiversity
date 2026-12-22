@@ -1022,3 +1022,9 @@ from Resource_YieldChanges where ResourceType in (select ResourceType from Impro
 insert or ignore into ModifierArguments (ModifierId, Name, Value) select distinct
   'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange, 'Amount', YieldChange
 from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+
+-- 资源按产出分类
+insert or ignore into RequirementSets (RequirementSetId, RequirementSetType)
+	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIREMENTSET_TEST_ANY' from Resource_YieldChanges;
+insert or ignore into RequirementSetRequirements (RequirementSetId, RequirementId)
+	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIRES_' || ResourceType || '_IN_PLOT' from Resource_YieldChanges;
