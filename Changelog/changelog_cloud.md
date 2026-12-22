@@ -33,6 +33,11 @@ bingyang1132 的长期分支。本文件按时间倒序记录本分支的改动�
 
 不开扩展资源包时不启用。
 
+### 移除 `tools/`
+
+差分测试和分支同步脚本只供开发用，游戏不加载，已移出分支。
+要重跑测试，从[历史提交](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/tree/c80842e/tools)取。
+
 ---
 
 ## 2026-08-26（三）
@@ -220,7 +225,7 @@ Highlands_XP2（比 3/5/7）拿它去比自己的 `world_age_*` **常量**。后
 
 ### 河流：补上北边界漏掉的那一类断头河
 
-先量再改。新增 [tools/maptest/river.lua](../tools/maptest/river.lua)，直接加载真实的
+先量再改。新增 [tools/maptest/river.lua](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/blob/c80842e/tools/maptest/river.lua)，直接加载真实的
 `RiversLakes.lua`，桩掉十来个引擎接口。
 
 **先说清楚它测的不是任何一张真实地图**：地形是合成的（白噪声 + 做过平滑的连片陆地），
@@ -521,7 +526,7 @@ Lua 5.1 的字符串哈希不随机化、顺序固定；5.2+ 才逐进程随机�
 
 ### 差分测试：证明上面那批改动没有夹带私货
 
-新增 [tools/maptest](../tools/maptest/)。起因是 leader 要求验证重写和原写法等价，
+新增 [tools/maptest](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/tree/c80842e/tools/maptest)。起因是 leader 要求验证重写和原写法等价，
 而"让资深玩家开很多档凭经验判断"成本太高。
 
 **实机对比其实回答不了这个问题**：①②都减少了随机抽取次数，而地图随机流是共享有序的，

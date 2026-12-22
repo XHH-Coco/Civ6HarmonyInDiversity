@@ -357,7 +357,7 @@ HD 覆盖了全部原版地图脚本（在 `DL.modinfo` 的 `ImportFiles` 里列
 合并意味着把 18 种配置塞进一个参数化函数，拿"22 个简单函数"换"1 个参数汤"，
 不见得更好。
 
-真要动，先给 [tools/maptest](../tools/maptest/) 补 `Fractal.*` 和 `ShiftPlotTypes`
+真要动，先给[差分测试工具](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/tree/c80842e/tools/maptest)补 `Fractal.*` 和 `ShiftPlotTypes`
 的桩（`Fractal` 是黑盒，塞确定性伪噪声即可——差分只要求两版吃到同一份输入）。
 
 ### 5.2 十张图的填海分支已删除，但"要不要填海"仍未定
@@ -560,7 +560,7 @@ Forest_Highlands / Great_Sand_Sea / Highlands_XP2 三张**会变** ——
 
 #### 测什么、没测什么（先说清楚）
 
-[tools/maptest/river.lua](../tools/maptest/river.lua) 直接加载真实的 `RiversLakes.lua`，
+差分测试工具里的 [river.lua](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/blob/c80842e/tools/maptest/river.lua) 直接加载真实的 `RiversLakes.lua`，
 桩掉十来个引擎接口。但要注意：
 
 > **它跑的不是任何一张真实地图脚本。** 地形是合成的（白噪声，以及做过几轮平滑的
@@ -679,7 +679,7 @@ Suk 的地图脚本已停用，见 [SukOceans.md](SukOceans.md) 第 7 节。
 
 ## 6. 怎么验证改动
 
-1. **跑差分测试**——[tools/maptest](../tools/maptest/)。它把地图函数从游戏里摘出来、
+1. **跑差分测试**——[maptest](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/tree/c80842e/tools/maptest)（只供开发核验，已移出分支，从这个历史提交取）。它把地图函数从游戏里摘出来、
    桩掉引擎接口，逐格对比改动前后的行为。目前覆盖 `AddVolcanicSoil`
    （含泛滥平原守卫）和 `Adjacent` / `AdjacentCount`；`river.lua` 直接加载真实的
    `RiversLakes.lua` 统计断头河。要测别的函数照着 `stub.lua` 补接口即可。
