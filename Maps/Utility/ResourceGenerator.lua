@@ -1353,13 +1353,18 @@ HD_BONUS_POOL = {
 	CategorySharpness = 2,
 	-- 保底：现实里各大洲都有、分布非常广的资源，每块大陆的池子都必带（只要有合法格）
 	Always = {
-		"RESOURCE_STONE",		-- 安山岩（巨石阵要用）
-		"RESOURCE_WHEAT",		-- 小麦
-		"RESOURCE_RICE",		-- 稻米
-		"RESOURCE_MAIZE",		-- 玉米
-		"RESOURCE_CATTLE",		-- 牛
-		"RESOURCE_SHEEP",		-- 绵羊
-		"RESOURCE_COPPER",		-- 铜
+		"RESOURCE_STONE",				-- 安山岩（巨石阵要用）
+		"RESOURCE_LIMESTONE",			-- 石灰岩
+		"RESOURCE_GRANITE",				-- 花岗岩
+		"RESOURCE_WHEAT",				-- 小麦
+		"RESOURCE_BARLEY",				-- 大麦
+		"RESOURCE_CATTLE",				-- 牛
+		"RESOURCE_SHEEP",				-- 绵羊
+		"RESOURCE_RICE",				-- 稻米
+		"RESOURCE_MAIZE",				-- 玉米
+		"RESOURCE_LEU_P0K_POTATOES",	-- 土豆
+		"RESOURCE_COPPER",				-- 铜
+		"RESOURCE_LEAD",				-- 铅
 	},
 	-- 保底资源在每块大陆至少放这么多个（2 个同种才能开行业）；多放的从同一块大陆的其他资源里扣
 	AlwaysMin = 2,
