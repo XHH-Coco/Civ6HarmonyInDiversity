@@ -293,7 +293,7 @@ function DoRiver(startPlot, thisFlowDirection, originalFlowDirection, riverID)
 			-- 跟这条河最初往哪流没关系。原版按 original 判，属于判错了变量，
 			-- 只是绝大多数时候两者恰好同时成立。
 			--
-			-- 离线测量（tools/maptest/river.lua）：
+			-- 离线测量（合成地形的差分测试）：
 			--   随机采样 4 个场景、144 张图、89742 次起河、232634 条河流边 ——
 			--   走到这里 80 次，全部在北边界 y=H-1，thisFlowDirection 全是 NORTH。
 			--   定向穷举（全陆地图上逐格 × 逐组 this/orig 直接调 DoRiver）——

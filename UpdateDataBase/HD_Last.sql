@@ -967,3 +967,64 @@ from ImprovementsNeedCount_HD;
 insert or replace into TechnologyModifiers (TechnologyType, ModifierId) select
   TechnologyType, 'CIVIC_GRANT_PLAYER_GOVERNOR_POINTS'
 from HD_TechnologyGovernorPoints;
+
+-------------------------------------------------------------------
+-- 圩田
+-- 贸易往来改良给圩田+1锤
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+  ImprovementType, 'HD_POLDER_PRODUCTION_' || ImprovementType
+from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROVEMENT_CLASSIFICATION_COMMERCIAL'
+  and ImprovementType not in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC', 'IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+  ImprovementType, 'HD_POLDER_PRODUCTION_IMPROVEMENT_INDUSTRY'
+from Improvements where ImprovementType in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC');
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+  ImprovementType, 'HD_POLDER_PRODUCTION_IMPROVEMENT_CORPORATION'
+from Improvements where ImprovementType in ('IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
+
+insert or ignore into Modifiers (ModifierId, ModifierType, SubjectRequirementSetId, SubjectStackLimit) select
+  'HD_POLDER_PRODUCTION_' || ImprovementType, 'MODIFIER_PLAYER_ADJUST_PLOT_YIELD', 'HD_PLOT_HAS_LAND_OR_SEA_POLDER_REQUIREMENTS', 1
+from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROVEMENT_CLASSIFICATION_COMMERCIAL'
+  and ImprovementType not in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC', 'IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+  'HD_POLDER_PRODUCTION_' || ImprovementType, 'YieldType', 'YIELD_PRODUCTION'
+from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROVEMENT_CLASSIFICATION_COMMERCIAL'
+  and ImprovementType not in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC', 'IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+  'HD_POLDER_PRODUCTION_' || ImprovementType, 'Amount', 1
+from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROVEMENT_CLASSIFICATION_COMMERCIAL'
+  and ImprovementType not in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC', 'IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
+
+-- 改良资源为相邻圩田加产
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select distinct
+	'IMPROVEMENT_POLDER', 'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange
+from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_POLDER');
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select distinct
+	'IMPROVEMENT_LAND_POLDER', 'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange
+from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_LAND_POLDER');
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) select distinct
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange,
+  'MODIFIER_PLAYER_ADJUST_PLOT_YIELD',
+  'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS',
+  'HD_ADJACENT_PLOT_HAS_LAND_OR_SEA_POLDER_REQUIREMENTS'
+from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select distinct
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange, 'YieldType', YieldType
+from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select distinct
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange, 'Amount', YieldChange
+from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+
+-- 资源按产出分类
+insert or ignore into RequirementSets (RequirementSetId, RequirementSetType)
+	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIREMENTSET_TEST_ANY' from Resource_YieldChanges;
+insert or ignore into RequirementSetRequirements (RequirementSetId, RequirementId)
+	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIRES_' || ResourceType || '_IN_PLOT' from Resource_YieldChanges;

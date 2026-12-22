@@ -10,7 +10,16 @@ insert or replace into Traits (TraitType, Name) values
 	('TRAIT_CIVILIZATION_IMPROVEMENT_ROMAN_FORT',		'LOC_IMPROVEMENT_ROMAN_FORT_NAME'),
 	('TRAIT_CIVILIZATION_IMPROVEMENT_LAND_POLDER',	'LOC_IMPROVEMENT_LAND_POLDER_NAME');
 
-insert or replace into Improvements (ImprovementType, Name, PrereqTech, Buildable, Description, PlunderType, PlunderAmount, Icon, TraitType, Housing, TilesRequired, MovementChange) values
-	('IMPROVEMENT_LAND_POLDER', 'LOC_IMPROVEMENT_LAND_POLDER_NAME', 'TECH_IRRIGATION', 1, 'LOC_IMPROVEMENT_LAND_POLDER_DESCRIPTION', 'PLUNDER_FAITH', 25, 'ICON_IMPROVEMENT_LAND_POLDER', 'TRAIT_CIVILIZATION_IMPROVEMENT_LAND_POLDER', 1, 2, 1);
+insert or replace into Improvements (ImprovementType, Name, PrereqCivic, Buildable, Description, PlunderType, PlunderAmount, Icon, TraitType, Housing, TilesRequired) values
+	('IMPROVEMENT_LAND_POLDER', 'LOC_IMPROVEMENT_LAND_POLDER_NAME', 'CIVIC_CRAFTSMANSHIP', 1, 'LOC_IMPROVEMENT_LAND_POLDER_DESCRIPTION', 'PLUNDER_FAITH', 25, 'ICON_IMPROVEMENT_LAND_POLDER', 'TRAIT_CIVILIZATION_IMPROVEMENT_LAND_POLDER', 1, 2);
+
+insert or ignore into Improvement_ValidBuildUnits (ImprovementType, UnitType) values
+	('IMPROVEMENT_LAND_POLDER',	'UNIT_BUILDER');
+
+insert or ignore into CivilizationTraits (CivilizationType, TraitType) values
+	('CIVILIZATION_NETHERLANDS', 'TRAIT_CIVILIZATION_IMPROVEMENT_LAND_POLDER');
+
+insert or ignore into MomentIllustrations (MomentIllustrationType, MomentDataType, GameDataType, Texture) values
+	('MOMENT_ILLUSTRATION_UNIQUE_IMPROVEMENT', 'MOMENT_DATA_IMPROVEMENT', 'IMPROVEMENT_LAND_POLDER', 'Moment_Infrastructure_Netherlands.dds');
 
 update Improvements set TraitType = 'TRAIT_CIVILIZATION_IMPROVEMENT_ROMAN_FORT' where ImprovementType = 'IMPROVEMENT_ROMAN_FORT';

@@ -21,6 +21,7 @@ delete from ImprovementModifiers where ImprovementType = 'IMPROVEMENT_FISHING_BO
 delete from ImprovementModifiers where ImprovementType = 'IMPROVEMENT_FISHING_BOATS' and ModifierId = 'SUK_FISHERY_PRODUCTION';
 
 insert or replace into Improvement_ValidFeatures (ImprovementType, FeatureType) values
+    ('IMPROVEMENT_POLDER', 'FEATURE_SUK_KELP'),
     ('IMPROVEMENT_FISHERY', 'FEATURE_SUK_KELP');
 
 update BuildingModifiers set ModifierId = 'AQUATICS_CENTER_WONDER_TOURISM'

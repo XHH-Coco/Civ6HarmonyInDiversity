@@ -49,7 +49,6 @@ values
 	('IMPROVEMENT_CHATEAU',				'YIELD_GOLD',		0),
 	('IMPROVEMENT_LAND_POLDER',			'YIELD_FOOD',			1),
 	('IMPROVEMENT_LAND_POLDER',			'YIELD_PRODUCTION',		1),
-	('IMPROVEMENT_LAND_POLDER',			'YIELD_GOLD',			0),
 	('IMPROVEMENT_MISSION',				'YIELD_FOOD',			0),
 	('IMPROVEMENT_MISSION',				'YIELD_PRODUCTION',		0),
 	('IMPROVEMENT_ICE_HOCKEY_RINK',		'YIELD_FOOD',			2);
@@ -944,97 +943,116 @@ insert or ignore into ModifierArguments (ModifierId, Name, Value) values
   ('HD_CHATEAU_CULTURE', 'YieldType',	'YIELD_CULTURE'),
   ('HD_CHATEAU_CULTURE', 'Amount',		1);
 
--- Coastal Polder (Netherlands)
-update Improvements set MovementChange = 1, ValidAdjacentTerrainAmount = 1, PrereqTech = 'TECH_SAILING', PrereqCivic = null where ImprovementType = 'IMPROVEMENT_POLDER';
+-- =====================================================================================================================================
+-- 荷兰 圩田
+-- =====================================================================================================================================
+update Improvements set MovementChange = 0, ValidAdjacentTerrainAmount = 0, PrereqTech = 'TECH_SAILING', PrereqCivic = NULL where ImprovementType = 'IMPROVEMENT_POLDER';
 delete from Improvement_BonusYieldChanges where ImprovementType = 'IMPROVEMENT_POLDER';
 delete from Improvement_Adjacencies where ImprovementType = 'IMPROVEMENT_POLDER';
-insert or replace into Improvement_ValidFeatures
-	(ImprovementType,			FeatureType)
-values
-	('IMPROVEMENT_POLDER',		'FEATURE_REEF');
 
-
-insert or replace into CivilizationTraits
-	(CivilizationType,								TraitType)
-values
-	('CIVILIZATION_NETHERLANDS',					'TRAIT_CIVILIZATION_IMPROVEMENT_LAND_POLDER');
-
-insert or replace into Improvement_ValidFeatures
-	(ImprovementType,			FeatureType)
-values
+insert or ignore into Improvement_ValidFeatures (ImprovementType, FeatureType) values
+	('IMPROVEMENT_POLDER', 			'FEATURE_REEF'),
 	('IMPROVEMENT_LAND_POLDER',	'FEATURE_FLOODPLAINS'),
 	('IMPROVEMENT_LAND_POLDER',	'FEATURE_FLOODPLAINS_GRASSLAND'),
 	('IMPROVEMENT_LAND_POLDER',	'FEATURE_FLOODPLAINS_PLAINS'),
 	('IMPROVEMENT_LAND_POLDER',	'FEATURE_MARSH');
 
-insert or replace into ImprovementsRules_HD (ImprovementType) values ('IMPROVEMENT_LAND_POLDER');
---resource
-insert or replace into Improvement_ValidResources
-	(ImprovementType,						ResourceType, MustRemoveFeature)
-select
-	'IMPROVEMENT_LAND_POLDER',	ResourceType, 0
-from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_FARM' or ImprovementType = 'IMPROVEMENT_PLANTATION';
-insert or replace into Improvement_ValidBuildUnits
-	(ImprovementType,			UnitType)
-values
-	('IMPROVEMENT_LAND_POLDER',	'UNIT_BUILDER');
-insert or replace into MomentIllustrations
-	(MomentIllustrationType,						MomentDataType,					GameDataType,					Texture)
-values
-	('MOMENT_ILLUSTRATION_UNIQUE_IMPROVEMENT',		'MOMENT_DATA_IMPROVEMENT',		'IMPROVEMENT_LAND_POLDER',		'Moment_Infrastructure_Netherlands.dds');
--- adjacency
-insert or replace into Improvement_Adjacencies
-	(ImprovementType,			YieldChangeId)
-values
-	('IMPROVEMENT_POLDER',		'P_POLDER_PRODUCTION_TIRE1'),
-	('IMPROVEMENT_POLDER',		'P_POLDER_PRODUCTION_TIRE2'),
-	('IMPROVEMENT_POLDER',		'P_POLDER_FOOD_TIRE1'),
-	('IMPROVEMENT_POLDER',		'P_POLDER_FOOD_TIRE2'),
-	('IMPROVEMENT_POLDER',		'P_LAND_POLDER_PRODUCTION_TIRE1'),
-	('IMPROVEMENT_POLDER',		'P_LAND_POLDER_PRODUCTION_TIRE2'),
-	('IMPROVEMENT_POLDER',		'P_LAND_POLDER_FOOD_TIRE1'),
-	('IMPROVEMENT_POLDER',		'P_LAND_POLDER_FOOD_TIRE2');
+insert or ignore into ImprovementsRules_HD (ImprovementType) values ('IMPROVEMENT_LAND_POLDER');
 
--- yieldchange
-insert or replace into Adjacency_YieldChanges
-	(ID, 								Description,		YieldType, 				YieldChange, 	TilesRequired, 		AdjacentImprovement, 		PrereqTech, 				ObsoleteTech,				PrereqCivic,				ObsoleteCivic)
-values
-	('P_POLDER_PRODUCTION_TIRE1',		'Placeholder',		'YIELD_PRODUCTION',		1,				2,					'IMPROVEMENT_POLDER',		'TECH_SHIPBUILDING',		'TECH_MASS_PRODUCTION',		NULL,						NULL),
-	('P_POLDER_PRODUCTION_TIRE2',		'Placeholder',		'YIELD_PRODUCTION',		1,				1,					'IMPROVEMENT_POLDER',		'TECH_MASS_PRODUCTION',		NULL,						NULL,						NULL),
-	('P_POLDER_FOOD_TIRE1',				'Placeholder',		'YIELD_FOOD',			1,				2,					'IMPROVEMENT_POLDER',		NULL,						NULL,						NULL,						'CIVIC_FEUDALISM'),
-	('P_POLDER_FOOD_TIRE2',				'Placeholder',		'YIELD_FOOD',			1,				1,					'IMPROVEMENT_POLDER',		NULL,						NULL,						'CIVIC_FEUDALISM',			NULL),
-	('P_LAND_POLDER_PRODUCTION_TIRE1',	'Placeholder',		'YIELD_PRODUCTION',		1,				2,					'IMPROVEMENT_LAND_POLDER',	'TECH_SHIPBUILDING',		'TECH_MASS_PRODUCTION',		NULL,						NULL),
-	('P_LAND_POLDER_PRODUCTION_TIRE2',	'Placeholder',		'YIELD_PRODUCTION',		1,				1,					'IMPROVEMENT_LAND_POLDER',	'TECH_MASS_PRODUCTION',		NULL,						NULL,						NULL),
-	('P_LAND_POLDER_FOOD_TIRE1',		'Placeholder',		'YIELD_FOOD',			1,				2,					'IMPROVEMENT_LAND_POLDER',	NULL,						NULL,						NULL,						'CIVIC_FEUDALISM'),
-	('P_LAND_POLDER_FOOD_TIRE2',		'Placeholder',		'YIELD_FOOD',			1,				1,					'IMPROVEMENT_LAND_POLDER',	NULL,						NULL,						'CIVIC_FEUDALISM',			NULL);
-	
--- adjacency
-insert or replace into Improvement_Adjacencies
-	(ImprovementType,				YieldChangeId)
-values
-	('IMPROVEMENT_LAND_POLDER',		'LP_POLDER_PRODUCTION_TIRE1'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_POLDER_PRODUCTION_TIRE2'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_POLDER_FOOD_TIRE1'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_POLDER_FOOD_TIRE2'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_LAND_POLDER_PRODUCTION_TIRE1'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_LAND_POLDER_PRODUCTION_TIRE2'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_LAND_POLDER_FOOD_TIRE1'),
-	('IMPROVEMENT_LAND_POLDER',		'LP_LAND_POLDER_FOOD_TIRE2');
+-- 可改良的资源
+insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) select
+	'IMPROVEMENT_LAND_POLDER', ResourceType, 0
+from Improvement_ValidResources where ImprovementType in (
+	'IMPROVEMENT_FARM',
+	'IMPROVEMENT_PLANTATION',
+	'IMPROVEMENT_PASTURE'
+);
 
--- yieldchange
-insert or replace into Adjacency_YieldChanges
-	(ID, 								Description,		YieldType, 				YieldChange, 	TilesRequired, 		AdjacentImprovement, 		PrereqTech, 				ObsoleteTech,				PrereqCivic,				ObsoleteCivic)
-values
-	('LP_POLDER_PRODUCTION_TIRE1',		'Placeholder',		'YIELD_PRODUCTION',		1,				2,					'IMPROVEMENT_POLDER',		'TECH_CONSTRUCTION',		'TECH_MASS_PRODUCTION',		NULL,						NULL),
-	('LP_POLDER_PRODUCTION_TIRE2',		'Placeholder',		'YIELD_PRODUCTION',		1,				1,					'IMPROVEMENT_POLDER',		'TECH_MASS_PRODUCTION',		NULL,						NULL,						NULL),
-	('LP_POLDER_FOOD_TIRE1',			'Placeholder',		'YIELD_FOOD',			1,				2,					'IMPROVEMENT_POLDER',		NULL,						NULL,						NULL,						'CIVIC_FEUDALISM'),
-	('LP_POLDER_FOOD_TIRE2',			'Placeholder',		'YIELD_FOOD',			1,				1,					'IMPROVEMENT_POLDER',		NULL,						NULL,						'CIVIC_FEUDALISM',			NULL),
-	('LP_LAND_POLDER_PRODUCTION_TIRE1',	'Placeholder',		'YIELD_PRODUCTION',		1,				2,					'IMPROVEMENT_LAND_POLDER',	'TECH_CONSTRUCTION',		'TECH_MASS_PRODUCTION',		NULL,						NULL),
-	('LP_LAND_POLDER_PRODUCTION_TIRE2',	'Placeholder',		'YIELD_PRODUCTION',		1,				1,					'IMPROVEMENT_LAND_POLDER',	'TECH_MASS_PRODUCTION',		NULL,						NULL,						NULL),
-	('LP_LAND_POLDER_FOOD_TIRE1',		'Placeholder',		'YIELD_FOOD',			1,				2,					'IMPROVEMENT_LAND_POLDER',	NULL,						NULL,						NULL,						'CIVIC_FEUDALISM'),
-	('LP_LAND_POLDER_FOOD_TIRE2',		'Placeholder',		'YIELD_FOOD',			1,				1,					'IMPROVEMENT_LAND_POLDER',	NULL,						NULL,						'CIVIC_FEUDALISM',			NULL);
+insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) select
+	'IMPROVEMENT_POLDER', ResourceType, 0
+from Resources where ResourceType in (
+	'RESOURCE_FISH',
+	'RESOURCE_CRABS',
+	'RESOURCE_SUK_LOBSTER'
+);
 
--- Mission (Spain)
+-- 特效
+	-- 水利区域+1粮
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_POLDER', 'HD_POLDER_FOOD_' || DistrictType
+from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC'
+	and DistrictType not in (select CivUniqueDistrictType from DistrictReplaces);
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_LAND_POLDER', 'HD_POLDER_FOOD_' || DistrictType
+from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC'
+	and DistrictType not in (select CivUniqueDistrictType from DistrictReplaces);
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_POLDER_FOOD_' || DistrictType, 'MODIFIER_SINGLE_PLOT_ADJUST_PLOT_YIELDS', 'REQUIRES_CITY_HAS_' || DistrictType || '_UDMET'
+from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC'
+	and DistrictType not in (select CivUniqueDistrictType from DistrictReplaces);
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_POLDER_FOOD_' || DistrictType, 'YieldType', 'YIELD_FOOD'
+from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC'
+	and DistrictType not in (select CivUniqueDistrictType from DistrictReplaces);
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_POLDER_FOOD_' || DistrictType, 'Amount', 1
+from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC'
+	and DistrictType not in (select CivUniqueDistrictType from DistrictReplaces);
+
+	-- 水利建筑+1粮
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_POLDER', 'HD_POLDER_FOOD_' || BuildingType
+from Buildings where PrereqDistrict in (select DistrictType from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC')
+	and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_LAND_POLDER', 'HD_POLDER_FOOD_' || BuildingType
+from Buildings where PrereqDistrict in (select DistrictType from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC')
+	and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_POLDER_FOOD_' || BuildingType, 'MODIFIER_SINGLE_PLOT_ADJUST_PLOT_YIELDS', 'CITY_HAS_' || BuildingType || '_REQUIREMENTS'
+from Buildings where PrereqDistrict in (select DistrictType from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC')
+	and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_POLDER_FOOD_' || BuildingType, 'YieldType', 'YIELD_FOOD'
+from Buildings where PrereqDistrict in (select DistrictType from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC')
+	and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_POLDER_FOOD_' || BuildingType, 'Amount', 1
+from Buildings where PrereqDistrict in (select DistrictType from HD_District_Classification where DistrictClassificationType = 'DISTRICT_CLASSIFICATION_HYDRAULIC')
+	and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+	-- 商港建筑+2金
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_POLDER', 'HD_POLDER_GOLD_' || BuildingType
+from Buildings where PrereqDistrict in ('DISTRICT_COMMERCIAL_HUB', 'DISTRICT_HARBOR') and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_LAND_POLDER', 'HD_POLDER_GOLD_' || BuildingType
+from Buildings where PrereqDistrict in ('DISTRICT_COMMERCIAL_HUB', 'DISTRICT_HARBOR') and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_POLDER_GOLD_' || BuildingType, 'MODIFIER_SINGLE_PLOT_ADJUST_PLOT_YIELDS', 'PLAYER_HAS_' || BuildingType || '_REQUIREMENTS'
+from Buildings where PrereqDistrict in ('DISTRICT_COMMERCIAL_HUB', 'DISTRICT_HARBOR') and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_POLDER_GOLD_' || BuildingType, 'YieldType', 'YIELD_GOLD'
+from Buildings where PrereqDistrict in ('DISTRICT_COMMERCIAL_HUB', 'DISTRICT_HARBOR') and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_POLDER_GOLD_' || BuildingType, 'Amount', 2
+from Buildings where PrereqDistrict in ('DISTRICT_COMMERCIAL_HUB', 'DISTRICT_HARBOR') and BuildingType not in (select BuildingType from HD_DUMMY_BUILDINGS);
+
+-- =====================================================================================================================================
+-- 西班牙 传教团
+-- =====================================================================================================================================
 update Improvements set PrereqTech = null, PrereqCivic = 'CIVIC_THEOLOGY', CanBuildOutsideTerritory = 1 where ImprovementType = 'IMPROVEMENT_MISSION';
 update Improvement_YieldChanges set YieldChange = 1 where YieldType = 'YIELD_SCIENCE' and ImprovementType = 'IMPROVEMENT_MISSION';
 update Improvement_YieldChanges set YieldChange = 3 where YieldType = 'YIELD_FAITH' and ImprovementType = 'IMPROVEMENT_MISSION';
