@@ -2474,28 +2474,79 @@ function FranceGreatPeopleActiveWonder(playerId, unitId, x, y, buildingId, great
 end
 Events.GreatWorkCreated.Add(FranceGreatPeopleActiveWonder);
 
--- 荷兰跳探索
-local EXPLORATION_INDEX = GameInfo.Civics['CIVIC_EXPLORATION'].Index;
-function NetherlandsBuildingAddedToMap (playerID, cityID, buildingID, plotID, bOriginalConstruction)
-	if GlobalParameters.NETHERLANDS_EXPLORATION ~= 1 then
-		return;
-	end
-	local player = Players[playerID];
-	if CivilizationHasTrait(playerID, 'TRAIT_CIVILIZATION_GROTE_RIVIEREN') then
-		local building = GameInfo.Buildings[buildingID];
-		if building.PrereqDistrict == 'DISTRICT_HARBOR' then
-			if not player:GetCulture():HasBoostBeenTriggered(EXPLORATION_INDEX) then
-				player:GetCulture():TriggerBoost(EXPLORATION_INDEX);
-			elseif not player:GetCulture():HasCivic(EXPLORATION_INDEX) then
-				local cost = player:GetCulture():GetCultureCost(EXPLORATION_INDEX);
-				player:GetCulture():SetCulturalProgress(EXPLORATION_INDEX, cost);
+-- =====================================================================================================================================
+-- 荷兰
+-- =====================================================================================================================================
+local NetherlandsBuildingTag = 'HD_NetherlandsBuildingTag_';
+local NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE = GlobalParameters.HD_NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE or 0;
+
+function NetherlandsBuildingAddedToMap (playerId, cityId, buildingId, plotId, bOriginalConstruction)
+	if NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE == 0 then return; end
+	if CivilizationHasTrait(playerId, 'TRAIT_CIVILIZATION_GROTE_RIVIEREN') then
+		local player = Players[playerId];
+
+		local buildingInfo = GameInfo.Buildings[buildingId];
+		if not buildingInfo then return; end
+		if buildingInfo.PrereqDistrict ~= 'DISTRICT_COMMERCIAL_HUB' and buildingInfo.PrereqDistrict ~= 'DISTRICT_HARBOR' then return; end
+		local buildingTierInfo = GameInfo.HD_BuildingTiers[buildingInfo.BuildingType];
+		if not buildingTierInfo then return; end
+
+		local hasBuilding = player:GetProperty(NetherlandsBuildingTag .. buildingId) or 0;
+		if hasBuilding == 1 then return; end
+		player:SetProperty(NetherlandsBuildingTag .. buildingId, 1);
+
+		local prereqDistrict = buildingTierInfo.PrereqDistrict;
+		local tier = buildingTierInfo.Tier;
+
+		local techList = {};
+		local civicList = {};
+		for row in GameInfo.HD_BuildingTiers() do
+			if row.PrereqDistrict == prereqDistrict and row.Tier == tier + 1 and row.ReplacesOther == 0 then
+				local nextBuildingInfo = GameInfo.Buildings[row.BuildingType];
+				if nextBuildingInfo.TraitType == nil then
+					if nextBuildingInfo.PrereqTech then techList[nextBuildingInfo.PrereqTech] = true; end
+					if nextBuildingInfo.PrereqCivic then civicList[nextBuildingInfo.PrereqCivic] = true; end
+				end
+			end
+		end
+
+		local playerTech = player:GetTechs();
+		local playerCulture = player:GetCulture();
+		for tech, has in pairs(techList) do
+			if has then
+				local techInfo = GameInfo.Technologies[tech];
+				if techInfo then
+					local techId = techInfo.Index;
+					local cost = playerTech:GetResearchCost(techId);
+					local progress = playerTech:GetResearchProgress(techId);
+					local amount = cost * NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE / 100;
+					amount = math.min(amount + progress, cost);
+					playerTech:SetResearchProgress(techId, amount);
+					print("荷兰 推进科技", Locale.Lookup(techInfo.Name), amount);
+				end
+			end
+		end
+		for civic, has in pairs(civicList) do
+			if has then
+				local civicInfo = GameInfo.Civics[civic];
+				if civicInfo then
+					local civicId = civicInfo.Index;
+					local cost = playerCulture:GetCultureCost(civicId);
+					local progress = Utils.GetCulturalProgress(playerId, civicId);
+					local amount = cost * NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE / 100;
+					amount = math.min(amount + progress, cost);
+					playerCulture:SetCulturalProgress(civicId, amount);
+					print("荷兰 推进市政", Locale.Lookup(civicInfo.Name), amount);
+				end
 			end
 		end
 	end
 end
 GameEvents.BuildingConstructed.Add(NetherlandsBuildingAddedToMap);
 
--- 印加梯田触发尤里卡和鼓舞
+-- =====================================================================================================================================
+-- 印加
+-- =====================================================================================================================================
 local TERRACE_FARM_INDEX = GameInfo.Improvements['IMPROVEMENT_TERRACE_FARM'].Index;
 local IRRIGATION_INDEX = GameInfo.Technologies['TECH_IRRIGATION'].Index;
 local FEUDALISM_INDEX = GameInfo.Civics['CIVIC_FEUDALISM'].Index;

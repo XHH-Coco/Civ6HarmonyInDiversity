@@ -587,9 +587,10 @@ values
 -- =====================================================================================================================================
 -- 荷兰
 -- =====================================================================================================================================
-	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_NAME",                           "The Country of Windmills"),
-	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",         "Grant boost [ICON_CIVICBOOSTED] to 'Exploration' each time a Harbor building is built (complete 'Exploration' if already boosted). +50% construction speed toward the Dam district, Shipyard and Seawall buildings. All Harbor buildings provide +1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold to Floodplain Polder in this city, and all Commercial Hub buildings provide +1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold to Coastal Polder in this city."),
-	("LOC_TRAIT_RADIO_ORANJE_DESCRIPTION",                                   "Shipyard provides +1 [ICON_TradeRoute] Trade Route capacity. Each international [ICON_TradeRoute] Trade Route to or from your city provide +2 [ICON_SCIENCE] Science for you, doubled if you are in Dark Ages."),
+	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_NAME",                           "States General"),
+	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",         "Each time you complete a Commercial Hub or Harbor building, advance research progress by 22% toward the Technology or Civic required for the buildings of next Tier."),
+	("LOC_TRAIT_RADIO_ORANJE_NAME",                           							 "Mother of Resistance"),
+	("LOC_TRAIT_RADIO_ORANJE_DESCRIPTION",                                   "International [ICON_TRADEROUTE] Trade Routes from this city receive +1 [ICON_Culture] Culture and [ICON_GOLD] Gold for every Luxury resource at the destination. May use Dark Age Policies during a Golden Age or Heroic Age."),
 -- =====================================================================================================================================
 -- 马其顿
 -- =====================================================================================================================================
@@ -1213,9 +1214,10 @@ values
 -- =====================================================================================================================================
 -- 荷兰
 -- =====================================================================================================================================
-	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_NAME",                    "风车之国"),
-	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",  "每次完成港口建筑后，触发“探索” [ICON_CIVICBOOSTED] 鼓舞，若“探索” [ICON_CIVICBOOSTED] 鼓舞已触发，则直接完成“探索”市政。建造堤坝区域和拦海堤建筑时加速50%。所有商业中心建筑为本城的淤滩圩田+1 [ICON_PRODUCTION] 生产力、+2 [ICON_GOLD] 金币，所有港口建筑为本城的滨海圩田+1 [ICON_PRODUCTION] 生产力、+2 [ICON_GOLD] 金币。"),
-	("zh_Hans_CN",  "LOC_TRAIT_RADIO_ORANJE_DESCRIPTION",                            "造船厂提供+1 [ICON_TradeRoute] 贸易路线容量。您通往其他文明的 [ICON_TRADEROUTE] 贸易路线为荷兰+2 [ICON_SCIENCE] 科技值。其他文明通往荷兰的 [ICON_TRADEROUTE] 贸易路线能为荷兰+2 [ICON_SCIENCE] 科技值。如您处于黑暗时代，则这些数值将乘以2倍。"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_NAME",                    "联省议会"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",  "每建成一种商业中心或港口建筑，推进下一级建筑所需科技或市政22%的研究进度。"),
+	("zh_Hans_CN",  "LOC_TRAIT_RADIO_ORANJE_NAME",                    							 "抵抗之母"),
+	("zh_Hans_CN",  "LOC_TRAIT_RADIO_ORANJE_DESCRIPTION",                            "国际 [ICON_TradeRoute] 贸易路线从目的地的每处奢侈资源获得+1 [ICON_CULTURE] 文化值和 [Icon_Gold] 金币；当与主要文明发生战争时收益翻倍。进入黄金或英雄时代后，可以使用黑暗时代政策。"),
 -- =====================================================================================================================================
 -- 马其顿
 -- =====================================================================================================================================

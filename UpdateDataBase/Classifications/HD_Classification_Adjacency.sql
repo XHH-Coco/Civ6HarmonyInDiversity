@@ -174,6 +174,8 @@ insert or ignore into HD_Adjacency_Base_On_Classification (ID, Description, Yiel
 -- 埠头：农业生产、工业开发、贸易往来
 -- 火车站：交通设施、旅游景观、娱乐活动
 
+-- 圩田：水利工程
+
 delete from District_Adjacencies where DistrictType in ('DISTRICT_INDUSTRIAL_ZONE', 'DISTRICT_HANSA', 'DISTRICT_OPPIDUM') and YieldChangeId in (
   'Warehouse_Production', 'ContainerPort_Production'
 );
@@ -206,7 +208,10 @@ insert or ignore into HD_Improvement_Adjacencies_Base_On_Classification (Improve
   ('IMPROVEMENT_LEU_CONTAINER_PORT',  'HD_WAREHOUSE_COMMERCIAL_IMPROVEMENTS_GOLD'),
   ('IMPROVEMENT_LEU_STATION',         'HD_STATION_LANDSCAPE_IMPROVEMENTS_CULTURE'),
   ('IMPROVEMENT_LEU_STATION',         'HD_STATION_ENTERTAINING_IMPROVEMENTS_CULTURE'),
-  ('IMPROVEMENT_LEU_STATION',         'HD_STATION_TRANSPOTATION_IMPROVEMENTS_GOLD');
+  ('IMPROVEMENT_LEU_STATION',         'HD_STATION_TRANSPOTATION_IMPROVEMENTS_GOLD'),
+
+  ('IMPROVEMENT_POLDER',              'HD_POLDER_CLASSIFICATION_HYDRAULIC_IMPROVEMENTS_FOOD'),
+  ('IMPROVEMENT_LAND_POLDER',         'HD_POLDER_CLASSIFICATION_HYDRAULIC_IMPROVEMENTS_FOOD');
 
 insert or ignore into HD_Adjacency_Base_On_Classification (ID, Description, YieldType, YieldChange, ImprovementClassificationType, PrereqTech, ObsoleteTech) values
   ('HD_HOLY_SITE_RELIGIOUS_IMPROVEMENTS_FAITH',                             'LOC_HD_RELIGIOUS_IMPROVEMENTS_FAITH_TEXT',             'YIELD_FAITH',      1, 'IMPROVEMENT_CLASSIFICATION_RELIGIOUS',                  NULL,                       NULL),
@@ -228,7 +233,9 @@ insert or ignore into HD_Adjacency_Base_On_Classification (ID, Description, Yiel
   ('HD_WAREHOUSE_COMMERCIAL_IMPROVEMENTS_GOLD',                             'Placeholder',                                          'YIELD_GOLD',       6, 'IMPROVEMENT_CLASSIFICATION_COMMERCIAL',                 NULL,                       NULL),
   ('HD_STATION_LANDSCAPE_IMPROVEMENTS_CULTURE',                             'Placeholder',                                          'YIELD_CULTURE',    1, 'IMPROVEMENT_CLASSIFICATION_LANDSCAPE',                  NULL,                       NULL),
   ('HD_STATION_ENTERTAINING_IMPROVEMENTS_CULTURE',                          'Placeholder',                                          'YIELD_CULTURE',    1, 'IMPROVEMENT_CLASSIFICATION_ENTERTAINING',               NULL,                       NULL),
-  ('HD_STATION_TRANSPOTATION_IMPROVEMENTS_GOLD',                            'Placeholder',                                          'YIELD_GOLD',       6, 'IMPROVEMENT_CLASSIFICATION_TRANSPOTATION',              NULL,                       NULL);
+  ('HD_STATION_TRANSPOTATION_IMPROVEMENTS_GOLD',                            'Placeholder',                                          'YIELD_GOLD',       6, 'IMPROVEMENT_CLASSIFICATION_TRANSPOTATION',              NULL,                       NULL),
+
+  ('HD_POLDER_CLASSIFICATION_HYDRAULIC_IMPROVEMENTS_FOOD',                  'Placeholder',                                          'YIELD_FOOD',       1, 'IMPROVEMENT_CLASSIFICATION_HYDRAULIC',                  NULL,                       NULL);
   
 -- ================================================================================
 -- 适配 UD
