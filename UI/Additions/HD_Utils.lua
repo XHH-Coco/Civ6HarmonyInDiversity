@@ -1393,3 +1393,12 @@ local function CanGiveTokensToPlayer(playerId, citystateId)
   return false;
 end
 Utils.CanGiveTokensToPlayer = CanGiveTokensToPlayer;
+
+-- 获取市政进度
+local function GetCulturalProgress(playerId, civicId)
+  local player = Players[playerId];
+  if player then
+    return player:GetCulture():GetCulturalProgress(civicId);
+  end
+end
+Utils.GetCulturalProgress = GetCulturalProgress;
