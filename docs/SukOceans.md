@@ -440,8 +440,10 @@ Suk 的两个脚本各用一个对局属性（`Suk_Kelp_Spawned`、`Suk_Oceans_R
 `HD_SkipSukMapGen.lua` 抢先写上这两个属性，它们就会直接跳过。
 
 - **顺序是关键**。游戏按 `LoadOrder` 执行 gameplay 脚本，Suk 没写（按 0 算），HD 这份是 -1000。
-- 固定地图（`.Civ6Map`）和自带资源生成的第三方地图不经过 HD 的 `ResourceGenerator`。
+- HD 的地图和原版随机地图都用 HD 的 `ResourceGenerator`，Suk 的脚本不会运行。
+- 官方固定地图（`.Civ6Map`）和自带资源生成的第三方地图不经过 HD 的 `ResourceGenerator`。
   判断办法是看图上有没有海藻：有 20 格以上能长海藻却一片都没有，就不停用，照旧交给 Suk。
+  这时如果图上一个海洋奢侈都没有，只让 Suk 放海藻、跳过资源，因为它在这种图上必崩（见下）。
 - 日志里会有一行 `HD: Suk Oceans map scripts skipped`。**没有这行，或者后面还出现
   `Number of Kelp Forests` / `Removed luxuries`，就说明没停用成功。**
 
@@ -450,7 +452,8 @@ Suk 的两个脚本各用一个对局属性（`Suk_Kelp_Spawned`、`Suk_Oceans_R
 
 它原本要修的崩溃（`Suk_ResourceGenerator.lua:354: operator < is not supported for number < nil`，
 后果是整局没有海洋奢侈）随着脚本停用一起消失。刷图器里巨大内海地图种子 1 能稳定复现，改动后不再出现。
-仍交给 Suk 的固定地图和第三方地图还可能碰到。
+崩溃只在整张图没有海洋奢侈时发生：热力图全是 0，归一化得到 NaN，而游戏的 Havok Lua 里 NaN 比较恒为真，
+`table.sort` 因此越界。官方固定地图都自带海洋奢侈，碰不到。测试结果见 [MapTestReport.md](MapTestReport.md)。
 
 ## 8. HD 侧的数据适配
 
