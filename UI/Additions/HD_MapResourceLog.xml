@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 空界面，只用来加载同名 lua -->
+<Context Name="HD_MapResourceLog">
+</Context>

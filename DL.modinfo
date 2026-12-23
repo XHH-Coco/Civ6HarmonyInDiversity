@@ -1877,6 +1877,14 @@
       <Properties><LoadOrder>16018</LoadOrder></Properties>
       <File>Gameplay/RegionalYields.lua</File>
     </AddGameplayScripts>
+    <!-- 开新局时把各大陆、各海域的资源汇总写进 Lua.log -->
+    <AddUserInterfaces id="HD_MapResourceLog_UI" criteria="Expansion2">
+      <Properties><Context>InGame</Context></Properties>
+      <File>UI/Additions/HD_MapResourceLog.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="HD_MapResourceLog_Import" criteria="Expansion2">
+      <File>UI/Additions/HD_MapResourceLog.lua</File>
+    </ImportFiles>
     <!-- UI scripts for gameplay -->
     <AddUserInterfaces id="DL_Scripts_Interface" criteria="Expansion2">
       <Properties>
@@ -2402,6 +2410,8 @@
 
     <!-- UI Additions -->
     <File>UI/Additions/MVC_521b8777-0977-4859-a5ee-3e411a732e5c.lua</File> <!-- Mod Version Checker for multiplayer -->
+    <File>UI/Additions/HD_MapResourceLog.lua</File>
+    <File>UI/Additions/HD_MapResourceLog.xml</File>
     <File>UI/Additions/HD_UnitCommandDefs.lua</File>
     <File>UI/Additions/HD_Utils.lua</File>
     <File>UI/Additions/HD_GreatPeople_Common.lua</File>

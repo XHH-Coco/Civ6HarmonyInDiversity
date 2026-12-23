@@ -67,7 +67,9 @@ HD 的 25 张地图，加原版独有的 InlandSea、Fractal、Island_Plates、S
 
 1. **脚本顺序**：应有 `HD: Suk Oceans map scripts skipped`，之后不应再出现 `Number of Kelp Forests` 或 `Removed luxuries`。
    如果没跳过，结果退回到改动前（Suk 重放一遍），不会更糟。
-2. **海域和海名是否一致**：每片放了奢侈的海有一行 `SEALUX|类型|x=,y=|coast=|资源=数量,...`。
-   拿那格坐标的海名范围，对一下这几种奢侈是不是都在同一片海里。
-3. **存读档**：读档后海藻和海洋奢侈不变，日志里是 `already done in this game`。
+2. **海域和海名是否一致**：搜 `海域划分核对`，应为 `0 片不一致`。不为 0 时上面几行会列出是哪几片。
+   汇总本身（搜 `HD 地图资源汇总`）列出每个大陆、每片海的资源，在 55 张离线地图上和独立统计逐项一致。
+3. **存读档**：读档后不再输出汇总，海藻和海洋奢侈不变，日志里是 `already done in this game`。
 4. **海藻和出生点**：海藻现在先于出生点生成，看看沿海文明的出生点有没有异常。
+5. **性能改动**：`BinaryCompress`、`ResourceCost`、`RegionalYields` 离线对比结果不变。
+   玩几十回合，看辐射产出、宜居度和靶场耗马耗铁是否正常。

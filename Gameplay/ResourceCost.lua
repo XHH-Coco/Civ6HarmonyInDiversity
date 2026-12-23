@@ -1,51 +1,78 @@
 local TARGET_RANGE = GameInfo.Buildings['BUILDING_JNR_TARGET_RANGE'];
+local ENOUGH_RESOURCE_KEY = 'PLAYER_HAS_ENOUGH_';
+
+-- perf: the strategic resource list (and the property key per resource) is static
+-- GameInfo; build it once instead of scanning all Resources twice per player turn.
+local STRATEGIC_RESOURCES = nil;
+local function GetStrategicResources()
+	if STRATEGIC_RESOURCES == nil then
+		STRATEGIC_RESOURCES = {};
+		for row in GameInfo.Resources() do
+			if row.ResourceClassType == 'RESOURCECLASS_STRATEGIC' then
+				table.insert(STRATEGIC_RESOURCES, {
+					id = row.Index,
+					type = row.ResourceType,
+					key = ENOUGH_RESOURCE_KEY .. row.ResourceType
+				});
+			end
+		end
+	end
+	return STRATEGIC_RESOURCES;
+end
+
 function GetResourceCost (playerId)
 	local player = Players[playerId];
-	local costs = {};
-	for row in GameInfo.Resources() do
-		if row.ResourceClassType == 'RESOURCECLASS_STRATEGIC' then
-			local sum = 0;
-			for _, city in player:GetCities():Members() do
-				local buildings = city:GetBuildings();
-				if (row.ResourceType == 'RESOURCE_HORSES') and (TARGET_RANGE ~= nil) and (buildings:HasBuilding(TARGET_RANGE.Index)) then
-					sum = sum + 2;
-				end
-				if (row.ResourceType == 'RESOURCE_IRON') and (TARGET_RANGE ~= nil) and (buildings:HasBuilding(TARGET_RANGE.Index)) then
-					sum = sum + 2;
-				end
+	-- perf: count Target Range cities once (was re-checked for every strategic resource).
+	-- Only HORSES and IRON cost 2 per such city; every other strategic resource costs 0.
+	local targetRangeCities = 0;
+	if TARGET_RANGE ~= nil then
+		for _, city in player:GetCities():Members() do
+			if city:GetBuildings():HasBuilding(TARGET_RANGE.Index) then
+				targetRangeCities = targetRangeCities + 1;
 			end
-			table.insert(costs, {
-				id = row.Index,
-				type = row.ResourceType,
-				cost = sum
-			});
 		end
+	end
+	local costs = {};
+	for _, res in ipairs(GetStrategicResources()) do
+		local sum = 0;
+		if (res.type == 'RESOURCE_HORSES') or (res.type == 'RESOURCE_IRON') then
+			sum = 2 * targetRangeCities;
+		end
+		table.insert(costs, {
+			id = res.id,
+			type = res.type,
+			key = res.key,
+			cost = sum
+		});
 	end
 	return costs;
 end
 
-local ENOUGH_RESOURCE_KEY = 'PLAYER_HAS_ENOUGH_';
+-- perf: write a property only when its value actually changes (the final state is identical).
+local function SetPropertyIfChanged(obj, key, value)
+	if obj:GetProperty(key) ~= value then
+		obj:SetProperty(key, value);
+	end
+end
+
 function RefreshResourceCost (playerId, doReduce)
 	local player = Players[playerId];
 	if not player:IsMajor() then
 		return;
 	end
 	local cost = GetResourceCost(playerId);
+	-- perf: city-center plots fetched once instead of once per strategic resource
+	local cityPlots = {};
+	for _, city in player:GetCities():Members() do
+		local location = city:GetLocation();
+		table.insert(cityPlots, Map.GetPlot(location.x, location.y));
+	end
 	for _, v in ipairs(cost) do
 		local amount = player:GetResources():GetResourceAmount(v.id);
-		if amount >= v.cost then
-			player:SetProperty(ENOUGH_RESOURCE_KEY .. v.type, 1);
-		else
-			player:SetProperty(ENOUGH_RESOURCE_KEY .. v.type, 0);
-		end
-		for _, city in player:GetCities():Members() do
-			local location = city:GetLocation();
-			local cityPlot = Map.GetPlot(location.x, location.y);
-			if amount >= v.cost then
-				cityPlot:SetProperty(ENOUGH_RESOURCE_KEY .. v.type, 1);
-			else
-				cityPlot:SetProperty(ENOUGH_RESOURCE_KEY .. v.type, 0);
-			end
+		local value = (amount >= v.cost) and 1 or 0;
+		SetPropertyIfChanged(player, v.key, value);
+		for _, cityPlot in ipairs(cityPlots) do
+			SetPropertyIfChanged(cityPlot, v.key, value);
 		end
 		if doReduce and (amount >= v.cost) and (v.cost > 0) then
 			player:GetResources():ChangeResourceAmount(v.id, -v.cost);
