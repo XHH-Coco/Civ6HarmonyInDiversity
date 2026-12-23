@@ -841,7 +841,7 @@ values
 
 -- 单位建造次数 负次数
 -- 用于lua扣除建造次数
--- 可用于建造者、军工单位、大亨、投资人
+-- 可用于建造者、军工单位、大亨、投资人、津巴布韦探路者
 insert or ignore into Types (Type, Kind) select
 	'ABILITY_HD_NEGA_BUILD_CHARGE_' || Count, 'KIND_ABILITY' from HDCounter where Count < 16;
 insert or ignore into UnitAbilities (UnitAbilityType, Inactive) select
@@ -853,6 +853,8 @@ insert or ignore into TypeTags (Type, Tag) select
 	'ABILITY_HD_NEGA_BUILD_CHARGE_' || Count, 'CLASS_BUILDER' from HDCounter where Count < 16;
 insert or ignore into TypeTags (Type, Tag) select
 	'ABILITY_HD_NEGA_BUILD_CHARGE_' || Count, 'CLASS_MONOPOLY_UNIT' from HDCounter where Count < 16 and exists (select Tag from Tags where Tag = 'CLASS_MONOPOLY_UNIT');
+insert or ignore into TypeTags (Type, Tag) select
+	'ABILITY_HD_NEGA_BUILD_CHARGE_' || Count, 'CLASS_HD_ZIMBABWE_PATHFINDER' from HDCounter where Count < 16 and exists (select Tag from Tags where Tag = 'CLASS_HD_ZIMBABWE_PATHFINDER');
 
 insert or replace into UnitAbilityModifiers (UnitAbilityType, ModifierId) select
 	'ABILITY_HD_NEGA_BUILD_CHARGE_' || Count, 'ABILITY_HD_NEGA_BUILD_CHARGE_' || Count || '_MODIFIER' from HDCounter where Count < 16;
