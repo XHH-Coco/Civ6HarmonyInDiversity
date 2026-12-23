@@ -400,7 +400,7 @@ HD 往 `Resource_ValidFeatures` 里加东西（比如给鱼子酱开礁石）会
 （`Territory::Builder::BuildBodiesOfWater` / `OceanSplitter`）先算一遍。
 
 > 这份实现来自反编译。Lua 版和独立写的 Python 版在 12 张巨大地图上逐格一致，
-> 实机核对过一局千河，138 片海、湖和游戏的划分全部一致；大洋还没核对。
+> 实机核对过两局（千河 138 片，岛屿板块 60 片），海、洋、湖和游戏的划分全部一致。
 > 开新局时会自动核对，在 `Logs/Lua.log` 里搜 `海域划分核对`。
 
 ### 6.2 怎么放
