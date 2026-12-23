@@ -260,6 +260,14 @@ end
 
 1. 陆地奢侈 2. 水域奢侈 3. 陆地战略 4. 水域战略 5. 陆地加成 6. 水域加成 7. 去重清理
 
+开海洋模式时，放资源之前先放海藻森林。水域奢侈按海域（游戏里显示的海名）分布，
+两者都见 [SukOceans.md](SukOceans.md) 第 5、6 节。
+
+**加成资源池**：数据库里陆地加成资源的 Frequency 合计超过 112（没开扩展资源包时的合计）时启用，
+例如开了蔬菜包。每块大陆只抽一部分加成资源来放，让同种资源仍能凑成片、开得出行业和公司。
+参数在 `ResourceGenerator.lua` 的 `HD_BONUS_POOL`：按行业类别校正抽取概率，
+`Always` 里的资源（石灰岩、花岗岩、安山岩、小麦、大麦、牛、绵羊、稻米、玉米、土豆、铜、铅）每块大陆至少放 2 个（没有合适地形的除外）。没超过 112 时资源池不启用，加成资源的放法和以前一样。
+
 **HD 加的调节旋钮**（在各地图脚本里通过 `args` 传入）：
 
 | 参数 | 作用 |
@@ -349,7 +357,7 @@ HD 覆盖了全部原版地图脚本（在 `DL.modinfo` 的 `ImportFiles` 里列
 合并意味着把 18 种配置塞进一个参数化函数，拿"22 个简单函数"换"1 个参数汤"，
 不见得更好。
 
-真要动，先给 [tools/maptest](../tools/maptest/) 补 `Fractal.*` 和 `ShiftPlotTypes`
+真要动，先给[差分测试工具](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/tree/c80842e/tools/maptest)补 `Fractal.*` 和 `ShiftPlotTypes`
 的桩（`Fractal` 是黑盒，塞确定性伪噪声即可——差分只要求两版吃到同一份输入）。
 
 ### 5.2 十张图的填海分支已删除，但"要不要填海"仍未定
@@ -552,7 +560,7 @@ Forest_Highlands / Great_Sand_Sea / Highlands_XP2 三张**会变** ——
 
 #### 测什么、没测什么（先说清楚）
 
-[tools/maptest/river.lua](../tools/maptest/river.lua) 直接加载真实的 `RiversLakes.lua`，
+差分测试工具里的 [river.lua](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/blob/c80842e/tools/maptest/river.lua) 直接加载真实的 `RiversLakes.lua`，
 桩掉十来个引擎接口。但要注意：
 
 > **它跑的不是任何一张真实地图脚本。** 地形是合成的（白噪声，以及做过几轮平滑的
@@ -664,22 +672,14 @@ print(string.format("RIVER DEAD END: (%d,%d) this=%d orig=%d id=%d", ...))
 
 **这次改动会改全部 25 张图的河网，老种子作废。**
 
-### 5.5 开 Sukritact's Oceans 时海洋奢侈品可能一个都不放（第三方 mod 崩溃）
+### 5.5 开 Sukritact's Oceans 时海洋奢侈品可能一个都不放（已解决）
 
-`Suk_ResourceGenerator.lua:354` 报 `operator < is not supported for number < nil`，
-地图照样生成，看着像无害，其实那一局的海洋奢侈品会全没。
-
-完整分析（Suk 那 7 个 Lua 文件各自在干什么、在主流程的哪个阶段生效、
-已证实的除零缺陷、崩溃的排查过程与修改方案）单独写在
-**[SukOceans.md](SukOceans.md)** 里。
-
-一句话结论：**Suk 是 `AddGameplayScripts`，在 `GenerateMap()` 之后才跑**，
-所以修它不会动地形、河流、出生点，也不会让老地图种子失效 ——
-比 5.3 和 5.4 安全得多。
+原因是 Suk 的 `Suk_ResourceGenerator.lua:354` 崩溃。现在海藻和海洋奢侈由 HD 自己放，
+Suk 的地图脚本已停用，见 [SukOceans.md](SukOceans.md) 第 7 节。
 
 ## 6. 怎么验证改动
 
-1. **跑差分测试**——[tools/maptest](../tools/maptest/)。它把地图函数从游戏里摘出来、
+1. **跑差分测试**——[maptest](https://github.com/XHH-Coco/Civ6HarmonyInDiversity/tree/c80842e/tools/maptest)（只供开发核验，已移出分支，从这个历史提交取）。它把地图函数从游戏里摘出来、
    桩掉引擎接口，逐格对比改动前后的行为。目前覆盖 `AddVolcanicSoil`
    （含泛滥平原守卫）和 `Adjacent` / `AdjacentCount`；`river.lua` 直接加载真实的
    `RiversLakes.lua` 统计断头河。要测别的函数照着 `stub.lua` 补接口即可。
