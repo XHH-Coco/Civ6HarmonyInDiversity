@@ -1000,6 +1000,21 @@ insert or ignore into ModifierArguments (ModifierId, Name, Value) select
 from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROVEMENT_CLASSIFICATION_COMMERCIAL'
   and ImprovementType not in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC', 'IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
 
+-- 陆地圩田可改良的资源 必须放在靠后的顺序加载
+insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) select
+	'IMPROVEMENT_LAND_POLDER', ResourceType, 0
+from Improvement_ValidResources where ImprovementType in (
+	'IMPROVEMENT_FARM',
+	'IMPROVEMENT_PLANTATION',
+	'IMPROVEMENT_PASTURE'
+) and ResourceType in (select ResourceType from Resource_ValidFeatures where FeatureType in (
+	'FEATURE_MARSH',
+	'FEATURE_FLOODPLAINS',
+	'FEATURE_FLOODPLAINS_GRASSLAND',
+	'FEATURE_FLOODPLAINS_PLAINS',
+	'FEATURE_HD_SWAMP'
+));
+
 -- 改良资源为相邻圩田加产
 create table HD_Polder_YieldChanges (
   ImprovementType text not null,

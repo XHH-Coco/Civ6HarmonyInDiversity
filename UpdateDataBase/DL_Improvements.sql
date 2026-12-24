@@ -961,20 +961,6 @@ insert or ignore into ImprovementsRules_HD (ImprovementType) values ('IMPROVEMEN
 
 -- 可改良的资源
 insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) select
-	'IMPROVEMENT_LAND_POLDER', ResourceType, 0
-from Improvement_ValidResources where ImprovementType in (
-	'IMPROVEMENT_FARM',
-	'IMPROVEMENT_PLANTATION',
-	'IMPROVEMENT_PASTURE'
-) and ResourceType in (select ResourceType from Resource_ValidFeatures where FeatureType in (
-	'FEATURE_MARSH',
-	'FEATURE_FLOODPLAINS',
-	'FEATURE_FLOODPLAINS_GRASSLAND',
-	'FEATURE_FLOODPLAINS_PLAINS',
-	'FEATURE_HD_SWAMP'
-));
-
-insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) select
 	'IMPROVEMENT_POLDER', ResourceType, 0
 from Resources where ResourceType in (
 	'RESOURCE_FISH',
