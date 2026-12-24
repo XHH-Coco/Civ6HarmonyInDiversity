@@ -361,6 +361,15 @@ insert or ignore into HD_Resource_Classification (ResourceType, ResourceClassifi
   ResourceType, 'RESOURCE_CLASSIFICATION_CITYSTATE'
 from HD_CityState_Resources;
 
+-- 文明资源
+insert or ignore into HD_Resource_Classification (ResourceType, ResourceClassificationType) select
+  ResourceType, ResourceClassificationType
+from HD_Civilization_Resources;
+
+insert or ignore into HD_Resource_Classification (ResourceType, ResourceClassificationType) select
+  ResourceType, 'RESOURCE_CLASSIFICATION_CIVILIZATION'
+from HD_Civilization_Resources;
+
 -- =====================================================================================================================================
 -- 生物资源
 -- =====================================================================================================================================
@@ -463,7 +472,14 @@ from Resources where ResourceType in (
   -- 城邦专属资源
   'RESOURCE_HD_CS_RARE_BIRD',
   'RESOURCE_HD_CS_EXOTIC_BEAST',
-  'RESOURCE_HD_CS_DESTRIER'
+  'RESOURCE_HD_CS_DESTRIER',
+
+  -- 文明特色资源
+  'RESOURCE_HD_NETHERLANDS_HYACINTH',
+  'RESOURCE_HD_NETHERLANDS_WITLOOF',
+  'RESOURCE_HD_NETHERLANDS_TULIP',
+  'RESOURCE_HD_NETHERLANDS_CARNATION',
+  'RESOURCE_HD_NETHERLANDS_FREESIA'
 );
 
 -- =====================================================================================================================================

@@ -946,7 +946,7 @@ insert or ignore into ModifierArguments (ModifierId, Name, Value) values
 -- =====================================================================================================================================
 -- 荷兰 圩田
 -- =====================================================================================================================================
-update Improvements set MovementChange = 0, ValidAdjacentTerrainAmount = 0, PrereqTech = 'TECH_SAILING', PrereqCivic = NULL where ImprovementType = 'IMPROVEMENT_POLDER';
+update Improvements set MovementChange = 0, ValidAdjacentTerrainAmount = 0, PrereqTech = NULL, PrereqCivic = NULL where ImprovementType = 'IMPROVEMENT_POLDER';
 delete from Improvement_BonusYieldChanges where ImprovementType = 'IMPROVEMENT_POLDER';
 delete from Improvement_Adjacencies where ImprovementType = 'IMPROVEMENT_POLDER';
 
@@ -966,7 +966,13 @@ from Improvement_ValidResources where ImprovementType in (
 	'IMPROVEMENT_FARM',
 	'IMPROVEMENT_PLANTATION',
 	'IMPROVEMENT_PASTURE'
-);
+) and ResourceType in (select ResourceType from Resource_ValidFeatures where FeatureType in (
+	'FEATURE_MARSH',
+	'FEATURE_FLOODPLAINS',
+	'FEATURE_FLOODPLAINS_GRASSLAND',
+	'FEATURE_FLOODPLAINS_PLAINS',
+	'FEATURE_HD_SWAMP'
+));
 
 insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) select
 	'IMPROVEMENT_POLDER', ResourceType, 0

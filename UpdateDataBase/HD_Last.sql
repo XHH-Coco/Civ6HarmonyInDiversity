@@ -16,7 +16,8 @@ insert into HD_Civilopedia_Resource_Groups (ResourceType, PageGroupId)
   and b.ImprovementType in (select ImprovementType from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROVEMENT_CLASSIFICATION_BASIC');
 
   -- 文明 城邦 奢侈资源
-insert into HD_Civilopedia_Resource_Groups (ResourceType, PageGroupId) select ResourceType, 'CIVILIZATION_LUXURY' from Wonder_Resources_HD;
+-- insert into HD_Civilopedia_Resource_Groups (ResourceType, PageGroupId) select ResourceType, 'CIVILIZATION_LUXURY' from Wonder_Resources_HD;
+insert into HD_Civilopedia_Resource_Groups (ResourceType, PageGroupId) select ResourceType, 'CIVILIZATION_LUXURY' from HD_Civilization_Resources;
 insert into HD_Civilopedia_Resource_Groups (ResourceType, PageGroupId) select ResourceType, 'CITYSTATE_LUXURY' from HD_CityState_Resources;
 
   -- 特殊 资源
@@ -1000,31 +1001,88 @@ from HD_Improvement_Classification where ImprovementClassificationType = 'IMPROV
   and ImprovementType not in ('IMPROVEMENT_INDUSTRY_BONUS', 'IMPROVEMENT_INDUSTRY_STRATEGIC', 'IMPROVEMENT_CORPORATION_BONUS', 'IMPROVEMENT_CORPORATION_STRATEGIC');
 
 -- 改良资源为相邻圩田加产
-insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select distinct
-	'IMPROVEMENT_POLDER', 'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange
-from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_POLDER');
+create table HD_Polder_YieldChanges (
+  ImprovementType text not null,
+	YieldType       text not null,
+	Amount          int not null,
+	primary key (ImprovementType, YieldType, Amount)
+);
 
-insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select distinct
-	'IMPROVEMENT_LAND_POLDER', 'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange
-from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_LAND_POLDER');
+insert or ignore into HD_Polder_YieldChanges (ImprovementType, YieldType, Amount) select distinct
+  'IMPROVEMENT_POLDER', YieldType, Count
+from Resource_YieldChanges, HDCounter where
+  ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_POLDER')
+  and YieldChange > 0
+  and Count <= YieldChange;
+
+insert or ignore into HD_Polder_YieldChanges (ImprovementType, YieldType, Amount) select distinct
+  'IMPROVEMENT_POLDER', YieldType, -Count
+from Resource_YieldChanges, HDCounter where
+  ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_POLDER')
+  and YieldChange < 0
+  and Count <= -YieldChange;
+
+insert or ignore into HD_Polder_YieldChanges (ImprovementType, YieldType, Amount) select distinct
+  'IMPROVEMENT_LAND_POLDER', YieldType, Count
+from Resource_YieldChanges, HDCounter where
+  ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_LAND_POLDER')
+  and YieldChange > 0
+  and Count <= YieldChange;
+
+insert or ignore into HD_Polder_YieldChanges (ImprovementType, YieldType, Amount) select distinct
+  'IMPROVEMENT_LAND_POLDER', YieldType, -Count
+from Resource_YieldChanges, HDCounter where
+  ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType = 'IMPROVEMENT_LAND_POLDER')
+  and YieldChange < 0
+  and Count <= -YieldChange;
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_POLDER', 'HD_POLDER_RESOURCE_' || YieldType || '_' || Amount
+from HD_Polder_YieldChanges where ImprovementType = 'IMPROVEMENT_POLDER';
+
+insert or ignore into ImprovementModifiers (ImprovementType, ModifierId) select
+	'IMPROVEMENT_LAND_POLDER', 'HD_POLDER_RESOURCE_' || YieldType || '_' || Amount
+from HD_Polder_YieldChanges where ImprovementType = 'IMPROVEMENT_LAND_POLDER';
 
 insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) select distinct
-  'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange,
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || Amount,
   'MODIFIER_PLAYER_ADJUST_PLOT_YIELD',
-  'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS',
+  'HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY_REQUIREMENTS',
   'HD_ADJACENT_PLOT_HAS_LAND_OR_SEA_POLDER_REQUIREMENTS'
-from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+from HD_Polder_YieldChanges;
 
 insert or ignore into ModifierArguments (ModifierId, Name, Value) select distinct
-  'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange, 'YieldType', YieldType
-from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || Amount, 'YieldType', YieldType
+from HD_Polder_YieldChanges;
 
 insert or ignore into ModifierArguments (ModifierId, Name, Value) select distinct
-  'HD_POLDER_RESOURCE_' || YieldType || '_' || YieldChange, 'Amount', YieldChange
-from Resource_YieldChanges where ResourceType in (select ResourceType from Improvement_ValidResources where ImprovementType in ('IMPROVEMENT_POLDER', 'IMPROVEMENT_LAND_POLDER'));
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || Amount, 'Amount', 1
+from HD_Polder_YieldChanges where Amount > 0;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select distinct
+  'HD_POLDER_RESOURCE_' || YieldType || '_' || Amount, 'Amount', -1
+from HD_Polder_YieldChanges where Amount < 0;
 
 -- 资源按产出分类
+  -- 按资源判断
 insert or ignore into RequirementSets (RequirementSetId, RequirementSetType)
 	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIREMENTSET_TEST_ANY' from Resource_YieldChanges;
 insert or ignore into RequirementSetRequirements (RequirementSetId, RequirementId)
 	select distinct 'HD_PLOT_HAS_' || YieldType || '_' || YieldChange || '_RESOURCE_REQUIREMENTS', 'REQUIRES_' || ResourceType || '_IN_PLOT' from Resource_YieldChanges;
+
+  -- 按Property判断
+insert or ignore into RequirementSets (RequirementSetId, RequirementSetType)
+  select distinct 'HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY_REQUIREMENTS', 'REQUIREMENTSET_TEST_ANY' from HD_Polder_YieldChanges;
+insert or ignore into RequirementSetRequirements (RequirementSetId, RequirementId)
+  select distinct 'HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY_REQUIREMENTS', 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY' from HD_Polder_YieldChanges;
+
+insert or ignore into Requirements (RequirementId, RequirementType)
+	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'REQUIREMENT_PLOT_PROPERTY_MATCHES' from HD_Polder_YieldChanges;
+insert or ignore into RequirementArguments (RequirementId, Name, Value)
+	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'PropertyName', 'HD_POLDER_PLOT_' || YieldType from HD_Polder_YieldChanges where Amount > 0;
+insert or ignore into RequirementArguments (RequirementId, Name, Value)
+	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'PropertyMinimum', Amount from HD_Polder_YieldChanges where Amount > 0;
+insert or ignore into RequirementArguments (RequirementId, Name, Value)
+	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'PropertyName', 'HD_POLDER_PLOT_NEGA_' || YieldType from HD_Polder_YieldChanges where Amount < 0;
+insert or ignore into RequirementArguments (RequirementId, Name, Value)
+	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'PropertyMinimum', -Amount from HD_Polder_YieldChanges where Amount < 0;

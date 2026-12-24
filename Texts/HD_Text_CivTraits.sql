@@ -588,7 +588,7 @@ values
 -- 荷兰
 -- =====================================================================================================================================
 	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_NAME",                           "States General"),
-	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",         "Each time you complete a Commercial Hub or Harbor building, advance research progress by 22% toward the Technology or Civic required for the buildings of next Tier."),
+	("LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",         "Each time you complete a Commercial Hub or Harbor building, advance research progress equal to [ICON_TECHBOOSTED] Eureka or [ICON_CIVICBOOSTED] Inspiration toward the Technology or Civic required for the buildings of next Tier."),
 	("LOC_TRAIT_RADIO_ORANJE_NAME",                           							 "Mother of Resistance"),
 	("LOC_TRAIT_RADIO_ORANJE_DESCRIPTION",                                   "International [ICON_TRADEROUTE] Trade Routes from this city receive +1 [ICON_Culture] Culture and [ICON_GOLD] Gold for every Luxury resource at the destination. May use Dark Age Policies during a Golden Age or Heroic Age."),
 -- =====================================================================================================================================
@@ -1215,7 +1215,7 @@ values
 -- 荷兰
 -- =====================================================================================================================================
 	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_NAME",                    "联省议会"),
-	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",  "每建成一种商业中心或港口建筑，推进下一级建筑所需科技或市政22%的研究进度。"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GROTE_RIVIEREN_EXPANSION2_DESCRIPTION",  "每建成一种商业中心或港口建筑，为下一级建筑所需科技或市政推进等同于 [ICON_TECHBOOSTED] 尤里卡或 [ICON_CIVICBOOSTED] 鼓舞的研究进度。"),
 	("zh_Hans_CN",  "LOC_TRAIT_RADIO_ORANJE_NAME",                    							 "抵抗之母"),
 	("zh_Hans_CN",  "LOC_TRAIT_RADIO_ORANJE_DESCRIPTION",                            "国际 [ICON_TradeRoute] 贸易路线从目的地的每处奢侈资源获得+1 [ICON_CULTURE] 文化值和 [Icon_Gold] 金币；当与主要文明发生战争时收益翻倍。进入黄金或英雄时代后，可以使用黑暗时代政策。"),
 -- =====================================================================================================================================

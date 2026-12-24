@@ -73,6 +73,7 @@ values
 	("LOC_PEDIA_HD_RESOURCE_CLASSIFICATIONS_TEXT",                         				 "Usages"),
 	("LOC_PEDIA_HD_RESOURCE_IMPROVE_HARVEST_TEXT",                         			 	 "Improve and Harvest"),
 	("LOC_PEDIA_HD_GREATWORKS_TEXT",                         			 							 	 "Great Works"),
+	("LOC_PEDIA_HD_CIVILIZATION_TEXT",                         			 							 "Civilization"),
 
 	-- 百科分类
 	("LOC_PEDIA_GOVERNMENTS_PAGEGROUP_CITY_POLICIES_NAME",                         "City Policies"),
@@ -301,6 +302,7 @@ values
 	("zh_Hans_CN",  "LOC_PEDIA_HD_RESOURCE_IMPROVE_HARVEST_TEXT",                         			 "改良与收获"),
 	("zh_Hans_CN",  "LOC_UI_PEDIA_IMPROVED_BY",                         			 									 "改良"),
 	("zh_Hans_CN",  "LOC_PEDIA_HD_GREATWORKS_TEXT",                         			 							 "巨作"),
+	("zh_Hans_CN",  "LOC_PEDIA_HD_CIVILIZATION_TEXT",                         			 						 "文明"),
 
 	-- 百科分类
 	("zh_Hans_CN",  "LOC_PEDIA_GOVERNMENTS_PAGEGROUP_CITY_POLICIES_NAME",                        "城市政策"),

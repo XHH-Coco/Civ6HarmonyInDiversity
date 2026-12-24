@@ -900,12 +900,35 @@ function DetectCityOnGameTurnEnded()
 end
 GameEvents.OnGameTurnEnded.Add(DetectCityOnGameTurnEnded);
 
+-- 移除改良时自动删除虚拟资源
+-- function RemoveMapDummyResource(x, y, playerId)
+-- 	local plot = Map.GetPlot(x, y);
+-- 	if not plot then return; end
+
+-- 	local resourceId = plot:GetResourceType();
+-- 	-- if resourceId == -1 then
+-- 	-- 	print("拆除改良：无资");
+-- 	-- else
+-- 	-- 	print("拆除改良：" .. Locale.Lookup(GameInfo.Resources[resourceId].Name))
+-- 	-- end
+-- 	if resourceId > -1 then
+-- 		local resourceInfo = GameInfo.Resources[resourceId];
+-- 		if not resourceInfo then return; end
+
+-- 		local isMapDummyResource = GameInfo.HD_Dummy_Map_Resources[resourceInfo.ResourceType];
+-- 		if isMapDummyResource then
+-- 			ResourceBuilder.SetResourceType(plot, -1);
+-- 		end
+-- 	end
+-- end
+
 -- Initialize
 function initialize()
 	Events.CityAddedToMap.Add(StrategicCityAddedToMap);
 	-- Events.ImprovementAddedToMap.Add(CityImprovementAddedToMap);
 	-- Events.ImprovementRemovedFromMap.Add(CityImprovementRemovedFromMap);
 	Events.ImprovementRemovedFromMap.Add(ClearBarbarianCamp);
+	-- Events.ImprovementRemovedFromMap.Add(RemoveMapDummyResource);
 	Events.ImprovementAddedToMap.Add(OnImprovementAddedToMap);
 	Events.ResearchCompleted.Add(OnResearchCompleted);
 end

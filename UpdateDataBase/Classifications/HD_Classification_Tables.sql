@@ -103,6 +103,23 @@ create table if not exists HD_CityState_Resources(
   FOREIGN KEY('ResourceClassificationType') REFERENCES HD_ResourceClassificationTypes('ResourceClassificationType') ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+------------------- 文明对应资源 -------------------
+create table if not exists HD_Civilization_Resources(
+  ResourceType      TEXT not NULL,
+  CivilizationType  TEXT not NULL,
+  ResourceClassificationType TEXT not NULL,
+  PRIMARY KEY('ResourceType'),
+  FOREIGN KEY('ResourceType') REFERENCES Resources('ResourceType') ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY('ResourceClassificationType') REFERENCES HD_ResourceClassificationTypes('ResourceClassificationType') ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+------------------- 虚拟地图资源 -------------------
+-- create table if not exists HD_Dummy_Map_Resources(
+--   ResourceType TEXT not NULL,
+--   PRIMARY KEY('ResourceType'),
+--   FOREIGN KEY('ResourceType') REFERENCES Resources('ResourceType') ON DELETE CASCADE ON UPDATE CASCADE
+-- );
+
 ------------------- 百科资源分类 -------------------
 create table if not exists HD_Civilopedia_Resource_Groups(
   ResourceType 	TEXT not NULL,

@@ -86,6 +86,10 @@ local DISTRICT_SEOWON_INDEX = GameInfo.Districts['DISTRICT_SEOWON'].Index;
 -- 建筑
 local BUILDING_PALACE_INDEX = GameInfo.Buildings['BUILDING_PALACE'].Index;
 
+-- Property Tag
+local Player_Extra_Tech_Boost_Tag = 'HD_Player_Extra_Tech_Boost';
+local Player_Extra_Civic_Boost_Tag = 'HD_Player_Extra_Civic_Boost';
+
 -- =====================================================================================================================================
 -- 文明领袖虚拟建筑处理
 -- =====================================================================================================================================
@@ -2485,6 +2489,9 @@ function NetherlandsBuildingAddedToMap (playerId, cityId, buildingId, plotId, bO
 	if CivilizationHasTrait(playerId, 'TRAIT_CIVILIZATION_GROTE_RIVIEREN') then
 		local player = Players[playerId];
 
+		local extraTechBoost = player:GetProperty(Player_Extra_Tech_Boost_Tag) or 0;
+		local extraCivicBoost = player:GetProperty(Player_Extra_Civic_Boost_Tag) or 0;
+
 		local buildingInfo = GameInfo.Buildings[buildingId];
 		if not buildingInfo then return; end
 		if buildingInfo.PrereqDistrict ~= 'DISTRICT_COMMERCIAL_HUB' and buildingInfo.PrereqDistrict ~= 'DISTRICT_HARBOR' then return; end
@@ -2519,7 +2526,7 @@ function NetherlandsBuildingAddedToMap (playerId, cityId, buildingId, plotId, bO
 					local techId = techInfo.Index;
 					local cost = playerTech:GetResearchCost(techId);
 					local progress = playerTech:GetResearchProgress(techId);
-					local amount = cost * NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE / 100;
+					local amount = cost * (NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE + extraTechBoost) / 100;
 					amount = math.min(amount + progress, cost);
 					playerTech:SetResearchProgress(techId, amount);
 					print("荷兰 推进科技", Locale.Lookup(techInfo.Name), amount);
@@ -2533,7 +2540,7 @@ function NetherlandsBuildingAddedToMap (playerId, cityId, buildingId, plotId, bO
 					local civicId = civicInfo.Index;
 					local cost = playerCulture:GetCultureCost(civicId);
 					local progress = Utils.GetCulturalProgress(playerId, civicId);
-					local amount = cost * NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE / 100;
+					local amount = cost * (NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE + extraCivicBoost) / 100;
 					amount = math.min(amount + progress, cost);
 					playerCulture:SetCulturalProgress(civicId, amount);
 					print("荷兰 推进市政", Locale.Lookup(civicInfo.Name), amount);
@@ -2544,58 +2551,80 @@ function NetherlandsBuildingAddedToMap (playerId, cityId, buildingId, plotId, bO
 end
 GameEvents.BuildingConstructed.Add(NetherlandsBuildingAddedToMap);
 
--- =====================================================================================================================================
--- 印加
--- =====================================================================================================================================
-local TERRACE_FARM_INDEX = GameInfo.Improvements['IMPROVEMENT_TERRACE_FARM'].Index;
-local IRRIGATION_INDEX = GameInfo.Technologies['TECH_IRRIGATION'].Index;
-local FEUDALISM_INDEX = GameInfo.Civics['CIVIC_FEUDALISM'].Index;
-local TerraceFarm_Tag = "HD_TerraceFarm"
-function TerraceFarmAddedToMap(x, y, improvementId, playerId, resourceId, isPillaged, isWorked)
-	if improvementId == TERRACE_FARM_INDEX then
-		local player = Players[playerId];
-		-- 灌溉
-		if resourceId >= 0 then
-			if not player:GetTechs():HasBoostBeenTriggered(IRRIGATION_INDEX) then
-				local resourceType = GameInfo.Resources[resourceId].ResourceType;
-				for row in GameInfo.Improvement_ValidResources() do
-					if row.ResourceType == resourceType and row.ImprovementType == 'IMPROVEMENT_FARM' then
-						player:GetTechs():TriggerBoost(IRRIGATION_INDEX);
-						break;
-					end
+-- 无资圩田有概率生成文明特色资源
+-- 设置Plot Property给周围加产
+local LAND_POLDER_INDEX = GameInfo.Improvements['IMPROVEMENT_LAND_POLDER'].Index;
+local POLDER_INDEX = GameInfo.Improvements['IMPROVEMENT_POLDER'].Index;
+local POLDER_PLOT_YIELD_TAG = 'HD_POLDER_PLOT_';
+function NetherlandsImprovementAddedToMap(x, y, improvementId, playerId, resourceId, isPillaged, isWorked)
+	local plot = Map.GetPlot(x, y);
+	if not plot then return; end
+
+	if improvementId == LAND_POLDER_INDEX or improvementId == POLDER_INDEX then
+		print("建造圩田")
+
+		local resourceInfo = GameInfo.Resources[resourceId];
+		local resourceType = resourceInfo and resourceInfo.ResourceType;
+
+		-- 无资圩田有概率生成文明特色资源
+		if resourceId == -1 or not Utils.IsResourceVisible(playerId, resourceId) then
+			local resourceList = Utils.CivilizationResourceMap['CIVILIZATION_NETHERLANDS'] or {};
+			local randomIndex = Game.GetRandNum(#resourceList, "Random Resource for Player " .. playerId) + 1;
+			resourceInfo = GameInfo.Resources[resourceList[randomIndex]];
+			if resourceInfo then
+				resourceType = resourceInfo.ResourceType;
+				-- 删除不可见资源
+				if resourceId ~= -1 then
+					ResourceBuilder.SetResourceType(plot, -1);
+				end
+				-- 生成资源
+				ResourceBuilder.SetResourceType(plot, resourceInfo.Index, 1);
+			end
+		end
+
+		-- 设置Plot Property给周围加产
+		local yieldMap = {
+			YIELD_FOOD = 0,
+			YIELD_PRODUCTION = 0,
+			YIELD_GOLD = 0,
+			YIELD_SCIENCE = 0,
+			YIELD_CULTURE = 0,
+			YIELD_FAITH = 0
+		};
+		for row in GameInfo.Resource_YieldChanges() do
+			if row.ResourceType == resourceType then
+				yieldMap[row.YieldType] = row.YieldChange;
+			end
+		end
+		for yield, value in pairs(yieldMap) do
+			local prev = plot:GetProperty(POLDER_PLOT_YIELD_TAG .. yield) or 0;
+			local prev_nega = plot:GetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield) or 0;
+			if value >= 0 then
+				-- 归零负值
+				if prev_nega ~= 0 then
+					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield, 0);
+				end
+				-- 修正正值
+				if prev ~= value then
+					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. yield, value);
+				end
+			else
+				-- 归零正值
+				if prev ~= 0 then
+					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. yield, 0);
+				end
+				-- 修正负值
+				if prev_nega ~= -value then
+					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield, -value);
 				end
 			end
 		end
-		
-		-- 封建
-		if not player:GetCulture():HasBoostBeenTriggered(FEUDALISM_INDEX) then
-			local plot = Map.GetPlot(x, y)
-			plot:SetProperty(TerraceFarm_Tag, 1)
-			local amount = player:GetProperty(TerraceFarm_Tag)
-			if amount == nil then
-				player:SetProperty(TerraceFarm_Tag, 1)
-			elseif amount < 3 then
-				player:SetProperty(TerraceFarm_Tag, amount + 1)
-			else
-				player:GetCulture():TriggerBoost(FEUDALISM_INDEX);
-			end
-		end
 	end
 end
 
-function TerraceFarmRemovedFromMap(x, y, playerId)
-	local plot = Map.GetPlot(x, y)
-	if plot:GetProperty(TerraceFarm_Tag) == 1 then
-		plot:SetProperty(TerraceFarm_Tag, 0)
-		local player = Players[playerId];
-		local amount = player:GetProperty(TerraceFarm_Tag)
-		if amount ~= nil then
-			player:SetProperty(TerraceFarm_Tag, amount - 1)
-		end
-	end
-end
-
--- 斯基泰 骑兵死亡加鸽子
+-- =====================================================================================================================================
+-- 斯基泰
+-- =====================================================================================================================================
 local HOUSR_ARCHER_INDEX = GameInfo.Units['UNIT_SCYTHIAN_HORSE_ARCHER'].Index;
 local GREAT_GENERAL_INDEX = GameInfo.Units['UNIT_GREAT_GENERAL'].Index;
 function CavalryKurganFaith (killedPlayerId, killedUnitId, playerId, unitId)
@@ -2623,7 +2652,9 @@ function GreatGeneralFaith (playerId, unitId)
 end
 Events.UnitRemovedFromMap.Add(GreatGeneralFaith);
 
+-- =====================================================================================================================================
 --波斯
+-- =====================================================================================================================================
 function PersiaGrantYield (player, prereqDistrict, amount)
 	if (prereqDistrict == 'DISTRICT_CAMPUS') or (prereqDistrict == 'DISTRICT_INDUSTRIAL_ZONE') or (PrereqDistrict == 'DISTRICT_ENCAMPMENT') then
 		player:GetTechs():ChangeCurrentResearchProgress(amount);
@@ -2657,7 +2688,10 @@ function PersiaCityConquered (newPlayerId, oldPlayerId, newCityId, x, y)
 	end
 end
 GameEvents.CityConquered.Add(PersiaCityConquered);
+
+-- =====================================================================================================================================
 --马其顿
+-- =====================================================================================================================================
 local ALEXANDER_WONDER_PERCENTAGE = GlobalParameters.ALEXANDER_WONDER_PERCENTAGE or 0;
 function MacedonActiveWonder (newPlayerID, oldPlayerID, newCityID, iCityX, iCityY)
 	local player = Players[newPlayerID];
@@ -2670,7 +2704,9 @@ function MacedonActiveWonder (newPlayerID, oldPlayerID, newCityID, iCityX, iCity
 end
 GameEvents.CityConquered.Add(MacedonActiveWonder);
 
---瑞典时代分伟人点
+-- =====================================================================================================================================
+--瑞典
+-- =====================================================================================================================================
 function SwedenPlayerEraScoreChanged(playerID, amountAwarded)
 	if amountAwarded <= 0 then return; end
 	local player = Players[playerID];
@@ -4351,11 +4387,10 @@ function initialize()
 	Events.CityAddedToMap.Add(SumeriaCreateCity);
 	Events.CityAddedToMap.Add(SumeriaGetEnkidu);
 	Events.CityAddedToMap.Add(SumeriaEnkiduConqueredCapital);
-	Events.ImprovementAddedToMap.Add(TerraceFarmAddedToMap);
 	Events.ImprovementAddedToMap.Add(MissionAddedToMap);
 	Events.ImprovementAddedToMap.Add(OutbackStationImprovementAddedToMap);
 	Events.ImprovementAddedToMap.Add(SumeriaBuildImprovement);
-	Events.ImprovementRemovedFromMap.Add(TerraceFarmRemovedFromMap);
+	Events.ImprovementAddedToMap.Add(NetherlandsImprovementAddedToMap);
 	Events.NationalParkAdded.Add(SumeriaNationalParkAdded);
 	Events.UnitDamageChanged.Add(SumeriaEnkiduDamageChanged);
 end

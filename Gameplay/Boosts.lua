@@ -349,22 +349,40 @@ end
 Events.CityReligionFollowersChanged.Add(HumanRightsBoost);
 
 -- 建造改良类
-local OCEANOGRAPHY_INDEX = GameInfo.Technologies['TECH_OCEANOGRAPHY_HD'].Index;
 local FISHERY_INDEX = GameInfo.Improvements['IMPROVEMENT_FISHERY'].Index;
 local MINE_INDEX = GameInfo.Improvements['IMPROVEMENT_MINE'].Index;
-local COAL_INDEX = GameInfo.Resources['RESOURCE_COAL'].Index;
-local HORSEBACK_RIDING_INDEX = GameInfo.Technologies['TECH_HORSEBACK_RIDING'].Index;
 local PASTURE_INDEX = GameInfo.Improvements['IMPROVEMENT_PASTURE'].Index;
-local HEAVENLY_HORSE_INFO = GameInfo.Resources['RESOURCE_C_HEAVENLY_HORSE'];
 local IMPROVEMENT_INDUSTRY_BONUS_INFO = GameInfo.Improvements['IMPROVEMENT_INDUSTRY_BONUS'];
 local IMPROVEMENT_INDUSTRY_STRATEGIC_INFO = GameInfo.Improvements['IMPROVEMENT_INDUSTRY_STRATEGIC'];
-local COMMERCIAL_CAPITALISM_HD_INDEX = GameInfo.Civics['CIVIC_COMMERCIAL_CAPITALISM_HD'].Index;
 local IMPROVEMENT_CORPORATION_BONUS_INFO = GameInfo.Improvements['IMPROVEMENT_CORPORATION_BONUS'];
 local IMPROVEMENT_CORPORATION_STRATEGIC_INFO = GameInfo.Improvements['IMPROVEMENT_CORPORATION_STRATEGIC'];
+local FARM_INDEX = GameInfo.Improvements['IMPROVEMENT_FARM'].Index;
+local TERRACE_FARM_INDEX = GameInfo.Improvements['IMPROVEMENT_TERRACE_FARM'].Index;
+local LAND_POLDER_INDEX = GameInfo.Improvements['IMPROVEMENT_LAND_POLDER'].Index;
+local POLDER_INDEX = GameInfo.Improvements['IMPROVEMENT_POLDER'].Index;
+
+local COAL_INDEX = GameInfo.Resources['RESOURCE_COAL'].Index;
+local HEAVENLY_HORSE_INFO = GameInfo.Resources['RESOURCE_C_HEAVENLY_HORSE'];
+
+local OCEANOGRAPHY_INDEX = GameInfo.Technologies['TECH_OCEANOGRAPHY_HD'].Index;
+local HORSEBACK_RIDING_INDEX = GameInfo.Technologies['TECH_HORSEBACK_RIDING'].Index;
+local IRRIGATION_INDEX = GameInfo.Technologies['TECH_IRRIGATION'].Index;
+local THE_WHEEL_INDEX = GameInfo.Technologies['TECH_THE_WHEEL'].Index;
+local PAPER_MAKING_HD_INDEX = GameInfo.Technologies['TECH_PAPER_MAKING_HD'].Index;
+local CELESTIAL_NAVIGATION_INDEX = GameInfo.Technologies['TECH_CELESTIAL_NAVIGATION'].Index;
+
+local COMMERCIAL_CAPITALISM_HD_INDEX = GameInfo.Civics['CIVIC_COMMERCIAL_CAPITALISM_HD'].Index;
 local CAPITALISM_INDEX = GameInfo.Civics['CIVIC_CAPITALISM'].Index;
+local FEUDALISM_INDEX = GameInfo.Civics['CIVIC_FEUDALISM'].Index;
+
+local CelestialNavigationBoost_Tag = "HD_CelestialNavigationBoost";
+local FeudalismBoost_Tag = "HD_FeudalismBoost";
 function ImprovementAddedToMapBoost(x, y, improvementId, playerId, resourceId, isPillaged, isWorked)
   local player = Players[playerId];
   if not player then return; end
+
+  local plot = Map.GetPlot(x, y);
+  if not plot then return; end
 
   -- 商业资本主义
   if (IMPROVEMENT_INDUSTRY_BONUS_INFO and improvementId == IMPROVEMENT_INDUSTRY_BONUS_INFO.Index)
@@ -387,7 +405,6 @@ function ImprovementAddedToMapBoost(x, y, improvementId, playerId, resourceId, i
   -- 海洋学
   if improvementId == FISHERY_INDEX then
     if not player:GetTechs():HasBoostBeenTriggered(OCEANOGRAPHY_INDEX) then
-      local plot = Map.GetPlot(x, y)
       local ownerId = plot:GetOwner()
       if playerId == ownerId then
         local featureId = plot:GetFeatureType()
@@ -415,6 +432,70 @@ function ImprovementAddedToMapBoost(x, y, improvementId, playerId, resourceId, i
       player:GetTechs():TriggerBoost(HORSEBACK_RIDING_INDEX);
     end
   end
+
+  -- 灌溉 轮子 造纸术 天文导航
+  if resourceId >= 0 then
+    local resourceType = GameInfo.Resources[resourceId].ResourceType;
+    local resourceMap = Utils.ResourceImprovementMap[resourceType] or {};
+
+    -- 灌溉 轮子 造纸术
+    if improvementId == TERRACE_FARM_INDEX
+      or improvementId == LAND_POLDER_INDEX
+    then
+      if not player:GetTechs():HasBoostBeenTriggered(IRRIGATION_INDEX) and resourceMap['IMPROVEMENT_FARM'] == true then
+        player:GetTechs():TriggerBoost(IRRIGATION_INDEX);
+      end
+
+      if not player:GetTechs():HasBoostBeenTriggered(THE_WHEEL_INDEX) and resourceMap['IMPROVEMENT_PASTURE'] == true then
+        player:GetTechs():TriggerBoost(THE_WHEEL_INDEX);
+      end
+
+      if not player:GetTechs():HasBoostBeenTriggered(PAPER_MAKING_HD_INDEX) and resourceMap['IMPROVEMENT_PLANTATION'] == true then
+        player:GetTechs():TriggerBoost(PAPER_MAKING_HD_INDEX);
+      end
+		end
+
+    -- 天文导航
+    if plot:IsWater() and not player:GetTechs():HasBoostBeenTriggered(CELESTIAL_NAVIGATION_INDEX) and resourceMap['IMPROVEMENT_FISHING_BOATS'] == true then
+      if player:GetProperty(CelestialNavigationBoost_Tag) == 1 then
+        player:GetTechs():TriggerBoost(CELESTIAL_NAVIGATION_INDEX);
+      else
+        player:SetProperty(CelestialNavigationBoost_Tag, 1);
+      end
+    end
+		
+	end
+
+  -- 封建
+  if improvementId == FARM_INDEX
+    or improvementId == TERRACE_FARM_INDEX
+    or improvementId == LAND_POLDER_INDEX
+    or improvementId == POLDER_INDEX
+  then
+    if not player:GetCulture():HasBoostBeenTriggered(FEUDALISM_INDEX) then
+      plot:SetProperty(FeudalismBoost_Tag, 1)
+      local amount = player:GetProperty(FeudalismBoost_Tag)
+      if amount == nil then
+        player:SetProperty(FeudalismBoost_Tag, 1)
+      elseif amount < 3 then
+        player:SetProperty(FeudalismBoost_Tag, amount + 1)
+      else
+        player:GetCulture():TriggerBoost(FEUDALISM_INDEX);
+      end
+    end
+  end
+end
+
+function ImprovementRemovedFromMapBoost(x, y, playerId)
+	local plot = Map.GetPlot(x, y)
+	if plot:GetProperty(FeudalismBoost_Tag) == 1 then
+		plot:SetProperty(FeudalismBoost_Tag, 0)
+		local player = Players[playerId];
+		local amount = player:GetProperty(FeudalismBoost_Tag)
+		if amount ~= nil then
+			player:SetProperty(FeudalismBoost_Tag, amount - 1)
+		end
+	end
 end
 
 -- 履带
@@ -852,6 +933,7 @@ GameEvents.HDPlayerCompleteMoment.Add(PlayerCompleteMomentBoost);
 -- Initialize
 function initialize()
   Events.ImprovementAddedToMap.Add(ImprovementAddedToMapBoost);
+  Events.ImprovementRemovedFromMap.Add(ImprovementRemovedFromMapBoost);
   Events.CityAddedToMap.Add(NationalismBoost);
 end
 Events.LoadGameViewStateDone.Add(initialize);

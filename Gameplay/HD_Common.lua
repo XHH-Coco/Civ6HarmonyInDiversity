@@ -1188,3 +1188,27 @@ function IsValidFoundCity(playerId, x, y)
 	return player:GetCities():IsValidFoundLocation(x, y);
 end
 Utils.IsValidFoundCity = IsValidFoundCity;
+
+-- 记录资源对应的改良类型
+local ResourceImprovementMap = {}
+function InitResourceImprovementMap()
+	for row in GameInfo.Improvement_ValidResources() do
+		local resourceMap = ResourceImprovementMap[row.ResourceType] or {};
+		resourceMap[row.ImprovementType] = true;
+		ResourceImprovementMap[row.ResourceType] = resourceMap;
+	end
+end
+InitResourceImprovementMap();
+Utils.ResourceImprovementMap = ResourceImprovementMap;
+
+-- 记录文明特色资源
+local CivilizationResourceMap = {}
+function InitCivilizationResourceMap()
+	for row in GameInfo.HD_Civilization_Resources() do
+		local civilizationList = CivilizationResourceMap[row.CivilizationType] or {};
+		table.insert(civilizationList, row.ResourceType);
+		CivilizationResourceMap[row.CivilizationType] = civilizationList;
+	end
+end
+InitCivilizationResourceMap();
+Utils.CivilizationResourceMap = CivilizationResourceMap;

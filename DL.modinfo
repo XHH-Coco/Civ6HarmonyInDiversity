@@ -856,6 +856,7 @@
       <File>Assets/Resources/HD_Resources_Monopoly_64.dds</File>
       <File>Assets/Resources/HD_Resources_Monopoly_256.dds</File>
       <File>Assets/Resources/HD_Resources_Monopoly_FOW_256.dds</File>
+      <!-- 城邦资源 -->
       <File>Assets/Resources/HD_CityState_Resources_22.dds</File>
       <File>Assets/Resources/HD_CityState_Resources_32.dds</File>
       <File>Assets/Resources/HD_CityState_Resources_38.dds</File>
@@ -863,6 +864,16 @@
       <File>Assets/Resources/HD_CityState_Resources_64.dds</File>
       <File>Assets/Resources/HD_CityState_Resources_256.dds</File>
       <File>Assets/Resources/HD_CityState_Resources_FOW_256.dds</File>
+      <!-- 文明资源 -->
+      <!-- 荷兰 -->
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_22.dds</File>
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_32.dds</File>
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_38.dds</File>
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_50.dds</File>
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_64.dds</File>
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_256.dds</File>
+      <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_FOW_256.dds</File>
+      <!-- 文明资源 End -->
       <File>Assets/CityButtons/CityButtons_32.dds</File>
       <File>Assets/Commemorations/HD_Commemorations_86.dds</File>
       <File>Assets/Commemorations/HD_Commemorations_256.dds</File>
@@ -1846,6 +1857,7 @@
       <File>UI/Icons/HD_Icons_STUUexpansion.xml</File>
       <File>UI/Icons/HD_Icons_Resources.sql</File>
       <File>UI/Icons/HD_Icons_CityState_Resources.sql</File>
+      <File>UI/Icons/HD_Icons_Civilization_Resources.sql</File>
       <File>UI/Icons/HD_Icons_CityButtons.xml</File>
       <File>UI/Icons/HD_Icons_CustomEvents.sql</File>
     </UpdateIcons>
@@ -2522,6 +2534,7 @@
     <File>UI/Icons/HD_Icons_Wonder_Resources.sql</File>
     <File>UI/Icons/HD_Icons_Resources.sql</File>
     <File>UI/Icons/HD_Icons_CityState_Resources.sql</File>
+    <File>UI/Icons/HD_Icons_Civilization_Resources.sql</File>
     <File>UI/Icons/HD_Icons_Monopoply.sql</File>
     <File>UI/Icons/HD_Icons_CityButtons.xml</File>
     <File>UI/Icons/HD_Icons_CustomEvents.sql</File>
@@ -3040,6 +3053,7 @@
     <File>Assets/Resources/HD_Resources_Monopoly_64.dds</File>
     <File>Assets/Resources/HD_Resources_Monopoly_256.dds</File>
     <File>Assets/Resources/HD_Resources_Monopoly_FOW_256.dds</File>
+    <!-- 城邦资源 -->
     <File>Assets/Resources/HD_CityState_Resources_22.dds</File>
     <File>Assets/Resources/HD_CityState_Resources_32.dds</File>
     <File>Assets/Resources/HD_CityState_Resources_38.dds</File>
@@ -3047,6 +3061,16 @@
     <File>Assets/Resources/HD_CityState_Resources_64.dds</File>
     <File>Assets/Resources/HD_CityState_Resources_256.dds</File>
     <File>Assets/Resources/HD_CityState_Resources_FOW_256.dds</File>
+    <!-- 文明资源 -->
+    <!-- 荷兰 -->
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_22.dds</File>
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_32.dds</File>
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_38.dds</File>
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_50.dds</File>
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_64.dds</File>
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_256.dds</File>
+    <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_FOW_256.dds</File>
+    <!-- 文明资源 End -->
     <File>Assets/CityButtons/CityButtons_32.dds</File>
     <File>Assets/Commemorations/HD_Commemorations_86.dds</File>
     <File>Assets/Commemorations/HD_Commemorations_256.dds</File>

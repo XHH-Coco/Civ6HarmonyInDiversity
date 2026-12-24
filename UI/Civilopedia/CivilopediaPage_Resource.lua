@@ -258,6 +258,20 @@ PageLayouts["Resource" ] = function(page)
 	local isCivilizationResource = ExposedMembers.DLHD.Utils.IsResourceHasClassification(resourceType, 'RESOURCE_CLASSIFICATION_CIVILIZATION');
 	local isCityStateResource = ExposedMembers.DLHD.Utils.IsResourceHasClassification(resourceType, 'RESOURCE_CLASSIFICATION_CITYSTATE');
 
+	if isCivilizationResource then
+		AddRightColumnStatBox("LOC_PEDIA_HD_CIVILIZATION_TEXT", function(s)
+			s:AddSeparator();
+
+			local civilizationResourceInfo = GameInfo.HD_Civilization_Resources[resourceType];
+			if civilizationResourceInfo then
+				local civilizationInfo = GameInfo.Civilizations[civilizationResourceInfo.CivilizationType];
+				if civilizationInfo then
+					s:AddIconLabel({'ICON_' .. civilizationInfo.CivilizationType, Locale.Lookup(civilizationInfo.Name)}, Locale.Lookup(civilizationInfo.Name));
+				end
+			end
+		end);
+	end
+
 	if isCityStateResource then
 		AddRightColumnStatBox("LOC_UI_PEDIA_CITY_STATE_TYPE", function(s)
 			s:AddSeparator();
@@ -370,9 +384,9 @@ PageLayouts["Resource" ] = function(page)
 		end
 
 		-- TEMPORARY CODE：
-		-- 文明资源 城邦资源 暂时不显示产品
+		-- 城邦资源 暂时不显示产品
 		-- 等待2.3版本后再显示
-		if hasAnyProduct and not (isCivilizationResource or isCityStateResource) then
+		if hasAnyProduct and not (isCityStateResource) then
 			local productStr = '';
 			for _, productInfo in pairs(productList) do
 				if productStr ~= '' then productStr = productStr .. "[NEWLINE][NEWLINE]"; end

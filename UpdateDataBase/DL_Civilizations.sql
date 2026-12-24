@@ -2811,7 +2811,7 @@ insert or ignore into ModifierArguments (ModifierId, Name, Value) values
 	('HD_RADIO_ORANJE_UNLOCK_DARK_POLICIES',	'Amount',			1);
 
 insert or ignore into GlobalParameters (Name, Value) values 
-	('HD_NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE',	22);
+	('HD_NETHERLANDS_BUILDING_PROGRESS_PERCENTAGE',	34);
 
 -- =====================================================================================================================================
 -- 挪威

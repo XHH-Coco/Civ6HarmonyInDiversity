@@ -1,3 +1,4 @@
+-- 城邦资源
 insert or ignore into HD_CityState_Resources (CityStateType, ResourceType, ResourceClassificationType) values
   -- 科技
   ('SCIENTIFIC',        'RESOURCE_HD_CS_MANUSCRIPT',            'RESOURCE_CLASSIFICATION_HD_STATIONERY'),
@@ -52,3 +53,53 @@ from HD_CityState_Resources;
 insert or ignore into Resources (ResourceType, Name, ResourceClassType, Happiness) select
 	ResourceType, 'LOC_' || ResourceType || '_NAME', 'RESOURCECLASS_LUXURY', 4
 from HD_CityState_Resources;
+
+-- 文明资源
+insert or ignore into HD_Civilization_Resources (CivilizationType, ResourceType, ResourceClassificationType) values
+  -- 荷兰
+  ('CIVILIZATION_NETHERLANDS',          'RESOURCE_HD_NETHERLANDS_HYACINTH',       'RESOURCE_CLASSIFICATION_HD_ORNAMENTAL'),
+  ('CIVILIZATION_NETHERLANDS',          'RESOURCE_HD_NETHERLANDS_WITLOOF',        'RESOURCE_CLASSIFICATION_HD_VEGETABLE'),
+  ('CIVILIZATION_NETHERLANDS',          'RESOURCE_HD_NETHERLANDS_TULIP',          'RESOURCE_CLASSIFICATION_HD_ORNAMENTAL'),
+  ('CIVILIZATION_NETHERLANDS',          'RESOURCE_HD_NETHERLANDS_CARNATION',      'RESOURCE_CLASSIFICATION_HD_ORNAMENTAL'),
+  ('CIVILIZATION_NETHERLANDS',          'RESOURCE_HD_NETHERLANDS_FREESIA',        'RESOURCE_CLASSIFICATION_HD_ORNAMENTAL');
+
+insert or ignore into Types (Type, Kind) select
+  ResourceType, 'KIND_RESOURCE'
+from HD_Civilization_Resources;
+
+insert or ignore into Resources (ResourceType, Name, ResourceClassType, Happiness) select
+	ResourceType, 'LOC_' || ResourceType || '_NAME', 'RESOURCECLASS_LUXURY', 4
+from HD_Civilization_Resources;
+
+insert or ignore into Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature) values
+  ('IMPROVEMENT_LAND_POLDER', 'RESOURCE_HD_NETHERLANDS_HYACINTH',   0),
+  ('IMPROVEMENT_LAND_POLDER', 'RESOURCE_HD_NETHERLANDS_WITLOOF',    0),
+  ('IMPROVEMENT_LAND_POLDER', 'RESOURCE_HD_NETHERLANDS_TULIP',      0),
+  ('IMPROVEMENT_LAND_POLDER', 'RESOURCE_HD_NETHERLANDS_CARNATION',  0),
+  ('IMPROVEMENT_LAND_POLDER', 'RESOURCE_HD_NETHERLANDS_FREESIA',    0),
+  ('IMPROVEMENT_POLDER',      'RESOURCE_HD_NETHERLANDS_HYACINTH',   0),
+  ('IMPROVEMENT_POLDER',      'RESOURCE_HD_NETHERLANDS_WITLOOF',    0),
+  ('IMPROVEMENT_POLDER',      'RESOURCE_HD_NETHERLANDS_TULIP',      0),
+  ('IMPROVEMENT_POLDER',      'RESOURCE_HD_NETHERLANDS_CARNATION',  0),
+  ('IMPROVEMENT_POLDER',      'RESOURCE_HD_NETHERLANDS_FREESIA',    0);
+
+insert or ignore into Resource_Harvests (ResourceType, YieldType, Amount) select
+  ResourceType, 'YIELD_GOLD', 72
+from HD_Civilization_Resources;
+
+insert or ignore into Resource_YieldChanges (ResourceType, YieldType, YieldChange) values
+  ('RESOURCE_HD_NETHERLANDS_HYACINTH',  'YIELD_FAITH',    2),
+  ('RESOURCE_HD_NETHERLANDS_WITLOOF',   'YIELD_FOOD',     1),
+  ('RESOURCE_HD_NETHERLANDS_WITLOOF',   'YIELD_GOLD',     1),
+  ('RESOURCE_HD_NETHERLANDS_TULIP',     'YIELD_GOLD',     4),
+  ('RESOURCE_HD_NETHERLANDS_CARNATION', 'YIELD_CULTURE',  1),
+  ('RESOURCE_HD_NETHERLANDS_CARNATION', 'YIELD_GOLD',     1),
+  ('RESOURCE_HD_NETHERLANDS_FREESIA',   'YIELD_SCIENCE',  1),
+  ('RESOURCE_HD_NETHERLANDS_FREESIA',   'YIELD_GOLD',     1);
+
+-- insert or ignore into HD_Dummy_Map_Resources (ResourceType) values
+--   ('RESOURCE_HD_NETHERLANDS_HYACINTH'),
+--   ('RESOURCE_HD_NETHERLANDS_WITLOOF'),
+--   ('RESOURCE_HD_NETHERLANDS_TULIP'),
+--   ('RESOURCE_HD_NETHERLANDS_CARNATION'),
+--   ('RESOURCE_HD_NETHERLANDS_FREESIA');

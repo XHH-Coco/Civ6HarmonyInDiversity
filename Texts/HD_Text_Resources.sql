@@ -9,7 +9,9 @@ insert or replace into EnglishText (Tag, Text) values
   ("LOC_RESOURCE_HAM_NAME",                                     "Pig"),
   ("LOC_RESOURCE_CASHMERE_NAME",                                "Cashmere Goat"),
   ("LOC_RESOURCE_IVORY_NAME",                                   "Elephant"),
-
+  -- =========================================================================================
+  -- 城邦资源
+  -- =========================================================================================
   ("LOC_RESOURCE_HD_CS_MANUSCRIPT_NAME",                        "Manuscript"),
   ("LOC_RESOURCE_HD_CS_MEDICINAL_HERBS_NAME",                   "Medicinal Herbs"),
   ("LOC_RESOURCE_HD_CS_DIDACTIC_MATERIALS_NAME",                "Didactic Materials"),
@@ -46,6 +48,15 @@ insert or replace into EnglishText (Tag, Text) values
   ("LOC_RESOURCE_HD_CS_SEWING_MACHINE_NAME",                    "Sewing Machine"),
   ("LOC_RESOURCE_HD_CS_CANDLE_NAME",                            "Candle"),
   ("LOC_RESOURCE_HD_CS_WHITE_PAPER_NAME",                       "White Paper"),
+  -- =========================================================================================
+  -- 文明资源
+  -- =========================================================================================
+  -- 荷兰
+  ("LOC_RESOURCE_HD_NETHERLANDS_HYACINTH_NAME",                 "Hyacinth"),
+  ("LOC_RESOURCE_HD_NETHERLANDS_WITLOOF_NAME",                  "Witloof"),
+  ("LOC_RESOURCE_HD_NETHERLANDS_TULIP_NAME",                    "Tulip"),
+  ("LOC_RESOURCE_HD_NETHERLANDS_CARNATION_NAME",                "Carnation"),
+  ("LOC_RESOURCE_HD_NETHERLANDS_FREESIA_NAME",                  "Freesia"),
 
   ("LOC_PEDIA_RESOURCES_PAGE_RESOURCE_GOLD_CHAPTER_HISTORY_PARA_1",	 "Gold is a soft, shiny and malleable metal, and it has been prized by men and women throughout history. It is a rare metal, and its rarity greatly adds to its value. Although it has some industrial and medicinal purposes, gold is used primarily as coinage or for decorative purposes, adorning jewelry, cups, utensils and the commodes of the super-rich and powerful.");
 
@@ -63,7 +74,9 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_RESOURCE_HAM_NAME",                                     "猪"),
   ("zh_Hans_CN", "LOC_RESOURCE_CASHMERE_NAME",                                "绒山羊"),
   ("zh_Hans_CN", "LOC_RESOURCE_IVORY_NAME",                                   "大象"),
-
+  -- =========================================================================================
+  -- 城邦资源
+  -- =========================================================================================
   ("zh_Hans_CN", "LOC_RESOURCE_HD_CS_MANUSCRIPT_NAME",                        "抄本"),
   ("zh_Hans_CN", "LOC_RESOURCE_HD_CS_MEDICINAL_HERBS_NAME",                   "草药"),
   ("zh_Hans_CN", "LOC_RESOURCE_HD_CS_DIDACTIC_MATERIALS_NAME",                "教具"),
@@ -100,6 +113,15 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_RESOURCE_HD_CS_SEWING_MACHINE_NAME",                    "缝纫机"),
   ("zh_Hans_CN", "LOC_RESOURCE_HD_CS_CANDLE_NAME",                            "蜡烛"),
   ("zh_Hans_CN", "LOC_RESOURCE_HD_CS_WHITE_PAPER_NAME",                       "白纸"),
+  -- =========================================================================================
+  -- 文明资源
+  -- =========================================================================================
+  -- 荷兰
+  ("zh_Hans_CN", "LOC_RESOURCE_HD_NETHERLANDS_HYACINTH_NAME",                 "风信子"),
+  ("zh_Hans_CN", "LOC_RESOURCE_HD_NETHERLANDS_WITLOOF_NAME",                  "菊苣"),
+  ("zh_Hans_CN", "LOC_RESOURCE_HD_NETHERLANDS_TULIP_NAME",                    "郁金香"),
+  ("zh_Hans_CN", "LOC_RESOURCE_HD_NETHERLANDS_CARNATION_NAME",                "康乃馨"),
+  ("zh_Hans_CN", "LOC_RESOURCE_HD_NETHERLANDS_FREESIA_NAME",                  "小苍兰"),
 
   ("zh_Hans_CN", "LOC_PEDIA_RESOURCES_PAGE_RESOURCE_GOLD_CHAPTER_HISTORY_PARA_1",	 "黄金是一种柔软、有光泽和延展性的金属，在历史上一直受到人们的珍视。这是一种稀有金属，它的稀有性大大增加了它的价值。尽管黄金有一些工业和医疗用途，但它主要用作铸币或装饰用途，装饰珠宝、杯子、器皿以及超级富豪和权贵的马桶。");
 
