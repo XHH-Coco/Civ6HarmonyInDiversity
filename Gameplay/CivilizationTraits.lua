@@ -2579,6 +2579,11 @@ function NetherlandsImprovementAddedToMap(x, y, improvementId, playerId, resourc
 				end
 				-- 生成资源
 				ResourceBuilder.SetResourceType(plot, resourceInfo.Index, 1);
+				-- 改良已建好后再放资源，引擎不会给玩家的资源数量+1（拆除时却照样-1），这里手动补上
+				local owner = Players[plot:GetOwner()];
+				if owner then
+					owner:GetResources():ChangeResourceAmount(resourceInfo.Index, 1);
+				end
 			end
 		end
 
