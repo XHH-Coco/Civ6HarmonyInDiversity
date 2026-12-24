@@ -90,6 +90,9 @@ local BUILDING_PALACE_INDEX = GameInfo.Buildings['BUILDING_PALACE'].Index;
 local Player_Extra_Tech_Boost_Tag = 'HD_Player_Extra_Tech_Boost';
 local Player_Extra_Civic_Boost_Tag = 'HD_Player_Extra_Civic_Boost';
 
+-- Mod 兼容
+local countFixed = GlobalParameters.BASEGAMEFIX_RESOURCE_COUNT or 0;
+
 -- =====================================================================================================================================
 -- 文明领袖虚拟建筑处理
 -- =====================================================================================================================================
@@ -2577,52 +2580,74 @@ function NetherlandsImprovementAddedToMap(x, y, improvementId, playerId, resourc
 				if resourceId ~= -1 then
 					ResourceBuilder.SetResourceType(plot, -1);
 				end
+				-- 如果没有开启“原版bug修复 DLL Mod”
+				-- 改良已建好后再放资源，引擎不会给玩家的资源数量+1（拆除时却照样-1）
+				-- 所以这里先拆除改良，再放资源，最后再重建改良
+				if countFixed == 0 then
+					print("拆除圩田");
+					ImprovementBuilder.SetImprovementType(plot, -1);
+				end
+
 				-- 生成资源
 				ResourceBuilder.SetResourceType(plot, resourceInfo.Index, 1);
-				-- 改良已建好后再放资源，引擎不会给玩家的资源数量+1（拆除时却照样-1），这里手动补上
-				-- 开着“原版bug修复”模组时引擎会自己记账（该模组写入此标记），不能再补
-				local countFixed = GameInfo.GlobalParameters['BASEGAMEFIX_RESOURCE_COUNT'];
-				local owner = Players[plot:GetOwner()];
-				if owner and not (countFixed and tonumber(countFixed.Value) == 1) then
-					owner:GetResources():ChangeResourceAmount(resourceInfo.Index, 1);
+				
+				-- 如果没有开启“原版bug修复 DLL Mod”
+				-- 重建改良
+				if countFixed == 0 then
+					print("重建圩田");
+					ImprovementBuilder.SetImprovementType(plot, improvementId, playerId);
+
+					-- 原本的写法是：不拆+重建，而是手动补上资源数量
+					-- local owner = Players[plot:GetOwner()];
+					-- if countFixed == 0 then
+					-- 	owner:GetResources():ChangeResourceAmount(resourceInfo.Index, 1);
+					-- end
 				end
 			end
 		end
 
-		-- 设置Plot Property给周围加产
-		local yieldMap = {
-			YIELD_FOOD = 0,
-			YIELD_PRODUCTION = 0,
-			YIELD_GOLD = 0,
-			YIELD_SCIENCE = 0,
-			YIELD_CULTURE = 0,
-			YIELD_FAITH = 0
-		};
-		for row in GameInfo.Resource_YieldChanges() do
-			if row.ResourceType == resourceType then
-				yieldMap[row.YieldType] = row.YieldChange;
+		-- 当没有开启“原版bug修复 DLL Mod” 且 改良了可见资源时 计算一次Property
+			-- 因为没有开启“原版bug修复 DLL Mod”时，印资源的轮次会重建一次改良，避免重复计算
+		-- 当开启“原版bug修复 DLL Mod”时，没有重建轮次，所以每次都要计算Property
+		if (resourceId ~= -1 and Utils.IsResourceVisible(playerId, resourceId))
+			or countFixed == 1
+		then
+			print("圩田计算Property");
+			-- 设置Plot Property给周围加产
+			local yieldMap = {
+				YIELD_FOOD = 0,
+				YIELD_PRODUCTION = 0,
+				YIELD_GOLD = 0,
+				YIELD_SCIENCE = 0,
+				YIELD_CULTURE = 0,
+				YIELD_FAITH = 0
+			};
+			for row in GameInfo.Resource_YieldChanges() do
+				if row.ResourceType == resourceType then
+					yieldMap[row.YieldType] = row.YieldChange;
+				end
 			end
-		end
-		for yield, value in pairs(yieldMap) do
-			local prev = plot:GetProperty(POLDER_PLOT_YIELD_TAG .. yield) or 0;
-			local prev_nega = plot:GetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield) or 0;
-			if value >= 0 then
-				-- 归零负值
-				if prev_nega ~= 0 then
-					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield, 0);
-				end
-				-- 修正正值
-				if prev ~= value then
-					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. yield, value);
-				end
-			else
-				-- 归零正值
-				if prev ~= 0 then
-					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. yield, 0);
-				end
-				-- 修正负值
-				if prev_nega ~= -value then
-					plot:SetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield, -value);
+			for yield, value in pairs(yieldMap) do
+				local prev = plot:GetProperty(POLDER_PLOT_YIELD_TAG .. yield) or 0;
+				local prev_nega = plot:GetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield) or 0;
+				if value >= 0 then
+					-- 归零负值
+					if prev_nega ~= 0 then
+						plot:SetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield, 0);
+					end
+					-- 修正正值
+					if prev ~= value then
+						plot:SetProperty(POLDER_PLOT_YIELD_TAG .. yield, value);
+					end
+				else
+					-- 归零正值
+					if prev ~= 0 then
+						plot:SetProperty(POLDER_PLOT_YIELD_TAG .. yield, 0);
+					end
+					-- 修正负值
+					if prev_nega ~= -value then
+						plot:SetProperty(POLDER_PLOT_YIELD_TAG .. 'NEGA_' .. yield, -value);
+					end
 				end
 			end
 		end
