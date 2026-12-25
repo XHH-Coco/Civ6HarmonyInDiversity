@@ -5,6 +5,9 @@ ExposedMembers.DLHD = ExposedMembers.DLHD or {};
 ExposedMembers.DLHD.Utils = ExposedMembers.DLHD.Utils or {};
 Utils = ExposedMembers.DLHD.Utils;
 
+-- Mod 兼容
+local plotRefreshFixed = GlobalParameters.BASEGAMEFIX_PLOT_REFRESH or 0;
+
 Utils.HasBuildingWithinCountry = function(playerID, buildingID)
 	local player = Players[playerID]
 	local Allcity = player:GetCities()
@@ -204,6 +207,10 @@ Utils.IsDistrictComplete = IsDistrictComplete
 function GenerateResource(plot, resourceId)
 	ResourceBuilder.SetResourceType(plot, resourceId, 1);
 
+	-- 如果开启“原版bug修复 DLL Mod”，不需要通过买地操作刷新生成的资源状态
+	if plotRefreshFixed == 1 then return; end
+
+	-- 如果没有开启“原版bug修复 DLL Mod”，需要通过买地操作刷新生成的资源状态
 	local city = Cities.GetPlotPurchaseCity(plot);
 	if city then
 		local playerId = city:GetOwner()
@@ -759,6 +766,31 @@ function IsImprovementHasClassification(improvementId, classificationType)
 	return false;
 end
 Utils.IsImprovementHasClassification = IsImprovementHasClassification;
+
+-- 缓存每种区域对应的类型
+local District_Classification_Map = {};
+function InitDistrictClassificationList()
+	for row in GameInfo.HD_District_Classification() do
+		if District_Classification_Map[row.DistrictType] == nil then
+			District_Classification_Map[row.DistrictType] = {};
+		end
+		table.insert(District_Classification_Map[row.DistrictType], row.DistrictClassificationType);
+	end
+end
+InitDistrictClassificationList()
+Utils.District_Classification_Map = District_Classification_Map;
+
+function IsDistrictHasClassification(districtId, classificationType)
+	local districtInfo = GameInfo.Districts[districtId];
+	if districtInfo and Utils.District_Classification_Map[districtInfo.DistrictType] then
+		for _, v in ipairs(Utils.District_Classification_Map[districtInfo.DistrictType]) do
+			if v == classificationType then
+				return true;
+			end
+		end
+	end
+end
+Utils.IsDistrictHasClassification = IsDistrictHasClassification;
 
 -- 获取城市单元格资源列表
 -- filterParam

@@ -4,6 +4,7 @@ insert or replace into EnglishText (Tag, Text) values
   ("LOC_BUILDING_PLAYER_RESOURCE_CLASSIFICATION_TOOLTIP_TEXT",      "[ICON_BULLET] {1_Amount} {2_Name} Resources"),
 
   ("LOC_BUILDING_CLASSIFICATION_TRANSPORTATION_NAME",               "Transportation Building"),
+  ("LOC_BUILDING_CLASSIFICATION_PALACE_AND_CASTLE_NAME",            "Palace and Castle Wonder"),
 
   ("LOC_DISTRICT_CLASSIFICATION_TRANSPORTATION_NAME",               "Transportation District"),
   ("LOC_DISTRICT_CLASSIFICATION_HYDRAULIC_NAME",                    "Hydraulic District"),
@@ -97,6 +98,7 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_BUILDING_PLAYER_RESOURCE_CLASSIFICATION_TOOLTIP_TEXT",      "[ICON_BULLET]{1_Amount}个{2_Name}资源"),
 
   ("zh_Hans_CN", "LOC_BUILDING_CLASSIFICATION_TRANSPORTATION_NAME",               "交通设施建筑"),
+  ("zh_Hans_CN", "LOC_BUILDING_CLASSIFICATION_PALACE_AND_CASTLE_NAME",            "宫殿城堡奇观"),
 
   ("zh_Hans_CN", "LOC_DISTRICT_CLASSIFICATION_TRANSPORTATION_NAME",               "交通设施区域"),
   ("zh_Hans_CN", "LOC_DISTRICT_CLASSIFICATION_HYDRAULIC_NAME",                    "水利工程区域"),

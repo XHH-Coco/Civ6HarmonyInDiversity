@@ -21,6 +21,8 @@
 
 		<Row Name="ICON_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS" 							Atlas="ATLAS_HD_Buildings" Index="35"/>
 		<Row Name="ICON_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_FOW" 					Atlas="ATLAS_HD_Buildings" Index="35"/>
+		<Row Name="ICON_BUILDING_HD_MARANI_CELLAR" 															Atlas="ATLAS_HD_Buildings" Index="45"/>
+		<Row Name="ICON_BUILDING_HD_MARANI_CELLAR_FOW"													Atlas="ATLAS_HD_Buildings" Index="45"/>
 
 		<Row Name="ICON_UNIT_HD_CODIFIER"                 											Atlas="ATLAS_HD_NEW_UNITS" Index="0"/>
     <Row Name="ICON_UNIT_HD_CODIFIER_FOW"                 									Atlas="ATLAS_HD_NEW_UNITS" Index="0"/>

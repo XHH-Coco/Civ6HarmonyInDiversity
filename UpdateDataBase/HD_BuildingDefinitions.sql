@@ -41,7 +41,11 @@ insert or ignore into Types (Type, Kind) values
 	('TRAIT_LEADER_BUILDING_EL_ESCORIAL_PALACE',											'KIND_TRAIT'),
 	-- 美国特色建筑
 	('BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	      							'KIND_BUILDING'),
-	('TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'KIND_TRAIT');
+	('TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'KIND_TRAIT'),
+	-- 格鲁吉亚虚拟/特色建筑
+	('BUILDING_HD_MARANI_CELLAR',	      															'KIND_BUILDING'),
+	('TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR',									'KIND_TRAIT'),
+	('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',	      						'KIND_BUILDING');
 
 insert or ignore into Buildings (BuildingType, Name, Description, TraitType, PrereqTech, PrereqCivic, PrereqDistrict,
 	Cost, Housing, Entertainment, Maintenance, CitizenSlots, RegionalRange, InternalOnly, OuterDefenseHitPoints, PurchaseYield, AdvisorType, GovernmentTierRequirement)
@@ -64,9 +68,22 @@ insert or ignore into Building_GreatWorks (BuildingType, GreatWorkSlotType, NumS
 	('BUILDING_THERMAL_BATH', 'GREATWORKSLOT_PALACE', 2);
 
 -- ==============================================================================================================================================
-insert or replace into Buildings 
-	(BuildingType, 						Name, 									Cost, 	Description,								InternalOnly,	OuterDefenseHitPoints) 
-values
+-- 虚拟建筑
+-- ==============================================================================================================================================
+insert or ignore into Buildings (BuildingType, Name, Cost, Maintenance, AdvisorType, MustPurchase, InternalOnly) values
+  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     'LOC_TRAIT_LEADER_RELIGION_CITY_STATES_NAME',  0, 0, 'ADVISOR_GENERIC', 1, 1);
+
+insert or ignore into Buildings_XP2 (BuildingType, Pillage) values
+  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     0);
+
+insert or ignore into HD_DUMMY_BUILDINGS (BuildingType) values
+  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
+
+insert or ignore into HD_Trait_Unique_Dummy_Buildings (TraitType, BuildingType) values
+  ('TRAIT_LEADER_RELIGION_CITY_STATES',    'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
+
+-- ==============================================================================================================================================
+insert or replace into Buildings (BuildingType, Name, Cost, Description, InternalOnly, OuterDefenseHitPoints) values
 	('BUILDING_WALLS_EARLY', 			'LOC_BUILDING_WALLS_EARLY_NAME', 		1, 		'LOC_BUILDING_WALLS_EARLY_DESCRIPTION',		1,				25);
 
 insert or replace into Buildings (BuildingType, Name, Cost, Description, PrereqTech, PrereqCivic, PrereqDistrict, PurchaseYield, Housing) values
@@ -76,7 +93,9 @@ insert or replace into Buildings (BuildingType, Name, Cost, Description, PrereqT
 	('BUILDING_HD_TABLES_OF_LAW', 'LOC_BUILDING_HD_TABLES_OF_LAW_NAME', 50, 'LOC_BUILDING_HD_TABLES_OF_LAW_DESCRIPTION', null, 'CIVIC_CODE_OF_LAWS', 'DISTRICT_CITY_CENTER', 'YIELD_GOLD', null),
 	-- 云韶府
 	('BUILDING_HD_YUNSHAO_MANSION', 'LOC_BUILDING_HD_YUNSHAO_MANSION_NAME', 0, 'LOC_BUILDING_HD_YUNSHAO_MANSION_DESCRIPTION', NULL, NULL, 'DISTRICT_CITY_CENTER',	NULL, 0),
-	('BUILDING_HD_YUNSHAO_MANSION_INTERNAL_ONLY', 'LOC_BUILDING_HD_YUNSHAO_MANSION_INTERNAL_ONLY_NAME', 0, NULL, NULL, NULL, NULL, NULL, 0);
+	('BUILDING_HD_YUNSHAO_MANSION_INTERNAL_ONLY', 'LOC_BUILDING_HD_YUNSHAO_MANSION_INTERNAL_ONLY_NAME', 0, NULL, NULL, NULL, NULL, NULL, 0),
+	-- 玛拉尼酒窖
+	('BUILDING_HD_MARANI_CELLAR', 'LOC_BUILDING_HD_MARANI_CELLAR_NAME', 60, 'LOC_BUILDING_HD_MARANI_CELLAR_DESCRIPTION', 'TECH_POTTERY', NULL, 'DISTRICT_CITY_CENTER',	'YIELD_GOLD', 1);
 
 insert or ignore into Buildings (BuildingType, Name, PrereqDistrict, Cost, Maintenance, AdvisorType, MustPurchase, InternalOnly) values
 	-- 巴西UD虚拟建筑
@@ -90,7 +109,8 @@ values
 	('BUILDING_FAIR', 'LOC_BUILDING_FAIR_NAME', 65, null, null, 'CIVIC_FOREIGN_TRADE', 'DISTRICT_COMMERCIAL_HUB', 'YIELD_GOLD', 1);
 
 update Buildings set Maintenance = 1 where BuildingType in (
-	'BUILDING_NILOMETER_HD'
+	'BUILDING_NILOMETER_HD',
+	'BUILDING_HD_MARANI_CELLAR'
 );
 update Buildings set MaxPlayerInstances = 1, MustPurchase = 1 where BuildingType = 'BUILDING_HD_YUNSHAO_MANSION';
 update Buildings set InternalOnly = 1 where BuildingType = 'BUILDING_HD_YUNSHAO_MANSION_INTERNAL_ONLY';
@@ -265,7 +285,8 @@ insert or replace into MomentIllustrations
 	(MomentIllustrationType, 								MomentDataType,					GameDataType,																	Texture)
 values
 	('MOMENT_ILLUSTRATION_UNIQUE_BUILDING', 'MOMENT_DATA_BUILDING',	'BUILDING_EL_ESCORIAL_PALACE',								'BUILDING_EL_ESCORIAL_PALACE_MOMENT.dds'),
-	('MOMENT_ILLUSTRATION_UNIQUE_BUILDING', 'MOMENT_DATA_BUILDING',	'BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_MONMENT.dds');
+	('MOMENT_ILLUSTRATION_UNIQUE_BUILDING', 'MOMENT_DATA_BUILDING',	'BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_MONMENT.dds'),
+	('MOMENT_ILLUSTRATION_UNIQUE_BUILDING', 'MOMENT_DATA_BUILDING',	'BUILDING_HD_MARANI_CELLAR',									'BUILDING_HD_MARANI_CELLAR_MONMENT.dds');
 
 -- 电子厂 & 互联网公司
 	-- 删除原版电子厂
@@ -371,15 +392,15 @@ where exists (select LeaderType from Leaders where LeaderType = 'LEADER_SEJONG')
 insert or replace into HD_DUMMY_BUILDINGS (BuildingType) select BuildingType
 	from Buildings where BuildingType in ('BUILDING_SEOWON');
 
-insert or ignore into Traits
-	(TraitType, 																										Name,																																			Description)
-values
-	('TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS', 'LOC_TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_NAME', 'LOC_TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_DESCRIPTION');
+insert or ignore into Traits (TraitType, Name, Description) values
+	('TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'LOC_TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_NAME', 	'LOC_TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS_DESCRIPTION'),
+	('TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR',									'LOC_TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR_NAME', 									'LOC_TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR_DESCRIPTION');
 
 insert or ignore into CivilizationTraits
 	(CivilizationType,          TraitType)
 values
-	('CIVILIZATION_AMERICA',    'TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS');
+	('CIVILIZATION_AMERICA',    'TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS'),
+	('CIVILIZATION_GEORGIA',    'TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR');
 
 insert or ignore into Buildings
 	(BuildingType,			                        				PrereqDistrict,				    PrereqCivic,											Cost,	Maintenance,    PurchaseYield,		AdvisorType,					Name,								                    									Description)
@@ -389,6 +410,7 @@ values
 	('BUILDING_HD_HUMAN_RIGHTS_COUNCIL',	        			'DISTRICT_GOVERNMENT',		'CIVIC_HUMAN_RIGHTS_HD',					600,	7,							null,							'ADVISOR_CULTURE',		'LOC_BUILDING_HD_HUMAN_RIGHTS_COUNCIL_NAME',		    			'LOC_BUILDING_HD_HUMAN_RIGHTS_COUNCIL_DESCRIPTION'),
 	('BUILDING_HD_MINISTRY_OF_NATIONAL_DEFENSE',				'DISTRICT_GOVERNMENT',		'CIVIC_SCORCHED_EARTH',						600,	7,							null,							'ADVISOR_CONQUEST',		'LOC_BUILDING_HD_MINISTRY_OF_NATIONAL_DEFENSES_NAME',			'LOC_BUILDING_HD_MINISTRY_OF_NATIONAL_DEFENSE_DESCRIPTION');
 update Buildings set TraitType = 'TRAIT_CIVILIZATION_BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS' where BuildingType = 'BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS';
+update Buildings set TraitType = 'TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR' where BuildingType = 'BUILDING_HD_MARANI_CELLAR';
 
 insert or ignore into BuildingPrereqs
 	(Building, 																					PrereqBuilding)
@@ -421,6 +443,8 @@ values
 insert or ignore into BuildingReplaces
 	(CivUniqueBuildingType,												ReplacesBuildingType)
 values
+	('BUILDING_HD_MARANI_CELLAR',	'BUILDING_GRANARY'),
+	('BUILDING_HD_MARANI_CELLAR',	'BUILDING_WATER_MILL'),
 	('BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'BUILDING_HD_REGIONAL_COUNCIL_CENTER');
 
 -- 开启外交区则改为外交区建筑

@@ -1369,83 +1369,130 @@ update ModifierArguments set value = 50 where ModifierId ='LEVY_UNITUPGRADEDISCO
 --Mapuche
 insert or replace into Improvement_ValidFeatures (ImprovementType, FeatureType) values
 	('IMPROVEMENT_CHEMAMULL', 'FEATURE_FOREST');
---------------------------------------------------------------------------------------------------------------------------
--- Georgia
--- Resume ability (April Update)
-insert or replace into TraitModifiers (TraitType, ModifierId) values
-	('TRAIT_LEADER_RELIGION_CITY_STATES',	'TRAIT_PROTECTORATE_WAR_FAITH');
--- delete from TraitModifiers where TraitType = 'TRAIT_LEADER_RELIGION_CITY_STATES' and ModifierId = 'TRAIT_LEADER_FAITH_KILLS';
-update ModifierArguments set Value = 100 where ModifierId = 'TRAIT_LEADER_FAITH_KILLS' and Name = 'PercentDefeatedStrength';
 
---UB ajustment for BUILDING_TSIKHE
-update BuildingReplaces set ReplacesBuildingType = 'BUILDING_CASTLE' where CivUniqueBuildingType = 'BUILDING_TSIKHE';
-update BuildingPrereqs set PrereqBuilding = 'BUILDING_WALLS' where Building = 'BUILDING_TSIKHE';
+-- =====================================================================================================================================
+-- 格鲁吉亚
+-- =====================================================================================================================================
+delete from TraitModifiers where TraitType in ('TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS', 'TRAIT_LEADER_RELIGION_CITY_STATES')
+	and ModifierId != 'TRAIT_CITY_STATE_TOKEN_SAME_RELIGION';
 
----GOLDEN AGE TOURISM AND FAITH +300%
-update ModifierArguments set Value = 12 where ModifierId = 'TSIKHE_FAITH_GOLDEN_AGE' and Name = 'Amount';
+-- 每级城墙+1魅力
+insert or ignore into TraitModifiers (TraitType, ModifierId) select
+	'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS', 'HD_GEORGIA_' || BuildingType || '_APPEAL'
+from Buildings where OuterDefenseHitPoints is not NULL
+	and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces)
+	and exists (select TraitType from Traits where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS');
 
--- LA : each level of walls +1 culture and +1 faith
-insert or replace into TraitModifiers	(TraitType,	ModifierId)
-select 'TRAIT_LEADER_RELIGION_CITY_STATES',	BuildingType || '_TAMAR_CULTURE' from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into TraitModifiers	(TraitType,	ModifierId)
-select 'TRAIT_LEADER_RELIGION_CITY_STATES',	BuildingType || '_TAMAR_FAITH' from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into Modifiers	(ModifierId,	ModifierType,	SubjectRequirementSetId)
-select BuildingType || '_TAMAR_CULTURE',	'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_CHANGE',	'CITY_HAS_' || BuildingType || '_REQUIREMENTS' from Buildings
-where  BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into Modifiers	(ModifierId,	ModifierType,	SubjectRequirementSetId)
-select BuildingType || '_TAMAR_FAITH',		'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_CHANGE',	'CITY_HAS_' || BuildingType || '_REQUIREMENTS' from Buildings
-where  BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
--- insert or replace into ModifierArguments	(ModifierId,	Name,	Value)
--- select BuildingType || '_TAMAR_CULTURE',	'BuildingType',	BuildingType	from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into ModifierArguments	(ModifierId,	Name,	Value)
-select BuildingType || '_TAMAR_CULTURE',	'YieldType',	'YIELD_CULTURE'	from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into ModifierArguments	(ModifierId,	Name,	Value)
-select BuildingType || '_TAMAR_CULTURE',	'Amount',    	1				from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
--- insert or replace into ModifierArguments	(ModifierId,	Name,	Value)
--- select BuildingType || '_TAMAR_FAITH',		'BuildingType',	BuildingType	from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into ModifierArguments	(ModifierId,	Name,	Value)
-select BuildingType || '_TAMAR_FAITH',		'YieldType',	'YIELD_FAITH'	from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-insert or replace into ModifierArguments	(ModifierId,	Name,	Value)
-select BuildingType || '_TAMAR_FAITH',		'Amount',    	1				from Buildings	where BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
+insert or ignore into Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) select
+	'HD_GEORGIA_' || BuildingType || '_APPEAL', 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_APPEAL', 'CITY_HAS_' || BuildingType || '_REQUIREMENTS'
+from Buildings where OuterDefenseHitPoints is not NULL and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces);
 
-insert or replace into RequirementSets	(RequirementSetId,	RequirementSetType)
-select 'CITY_HAS_' || BuildingType || '_REQUIREMENTS', 'REQUIREMENTSET_TEST_ALL' from Buildings
-where  BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_GEORGIA_' || BuildingType || '_APPEAL', 'Amount', 1
+from Buildings where OuterDefenseHitPoints is not NULL and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces);
 
-insert or replace into RequirementSetRequirements	(RequirementSetId,	RequirementId)
-select 'CITY_HAS_' || BuildingType || '_REQUIREMENTS', 'REQUIRES_CITY_HAS_' || BuildingType from Buildings
-where  BuildingType != 'BUILDING_STAR_FORT' and OuterDefenseHitPoints is not NULL;
-
--- UA 
-update ModifierArguments set Value = 100 where Name = 'Amount' and (ModifierId = 'TRAIT_WALLS_PRODUCTION' or ModifierId = 'TRAIT_CASTLE_PRODUCTION' or ModifierId = 'TRAIT_TSIKHE_PRODUCTION' or ModifierId = 'TRAIT_STAR_FORT_PRODUCTION');
-
-delete from TraitModifiers where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS' and ModifierId = 'TRAIT_ALLOW_QUESTS_IN_GOLDEN_AGE';
-insert or replace into TraitModifiers
-	(TraitType,									ModifierId)
-select
-	'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',	'TRAIT_GOLDEN_AGE_WILDCARD_SLOT'
+-- 建造者可以种植资源
+insert or ignore into TraitModifiers (TraitType, ModifierId) select
+	'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS', 'HD_GEORGIA_BUILDER_ABILITY'
 where exists (select TraitType from Traits where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS');
 
-insert or replace into TraitModifiers
-	(TraitType,									ModifierId)
-select
-	'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',	'TRAIT_GOLDEN_AGE_UNLOCK_DARK_POLICIES'
-where exists (select TraitType from Traits where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS');
+insert or ignore into Modifiers (ModifierId, ModifierType) values
+	('HD_GEORGIA_BUILDER_ABILITY', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY');
 
-insert or ignore into Modifiers
-    (ModifierId,                            	ModifierType,												Permanent,	SubjectRequirementSetId,	SubjectStackLimit)
-values
-    ('TRAIT_GOLDEN_AGE_WILDCARD_SLOT',			'MODIFIER_PLAYER_CULTURE_ADJUST_GOVERNMENT_SLOTS_MODIFIER',	1,			'PLAYER_HAS_GOLDEN_AGE',	1),
-	('TRAIT_GOLDEN_AGE_UNLOCK_DARK_POLICIES',	'MODIFIER_PLAYER_ADJUST_PROPERTY',							0,			'PLAYER_HAS_GOLDEN_AGE',	NULL);
+insert or ignore into ModifierArguments (ModifierId, Name, Value) values
+	('HD_GEORGIA_BUILDER_ABILITY', 'AbilityType',	'ABILITY_HD_GEORGIA_BUILDER_GROW_PLANTS');
 
-insert or ignore into ModifierArguments
-    (ModifierId,                            	Name,          			 Value)
-values
-    ('TRAIT_GOLDEN_AGE_WILDCARD_SLOT',			'GovernmentSlotType',	'SLOT_WILDCARD'),
-	('TRAIT_GOLDEN_AGE_UNLOCK_DARK_POLICIES',	'Key',					'CanSlotDarkPolicies'),
-	('TRAIT_GOLDEN_AGE_UNLOCK_DARK_POLICIES',	'Amount',				1);
-----------------------------------------------------------------------------------------------------------------------------
+-- 历史时刻加产
+insert or ignore into HD_Binary_Compress_Keys (Key, MaxExp) values
+	('HD_PLOT_BINARY_COMPRESS_TAMAR_DEVELOPMENT_MOMENT', 	6),
+	('HD_PLOT_BINARY_COMPRESS_TAMAR_MILITARY_MOMENT', 		6),
+	('HD_PLOT_BINARY_COMPRESS_TAMAR_EXPLORATION_MOMENT', 	6),
+	('HD_PLOT_BINARY_COMPRESS_TAMAR_DIPLOMACY_MOMENT', 		6),
+	('HD_PLOT_BINARY_COMPRESS_TAMAR_RELIGION_MOMENT', 		6);
+
+	-- 发展 -> 余粮
+insert or ignore into BuildingModifiers (BuildingType, ModifierId) select
+	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES', 'HD_TAMAR_DEVELOPMENT_MOMENT_' || Exp
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_TAMAR_DEVELOPMENT_MOMENT_' || Exp, 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_GROWTH', 'HD_PLOT_BINARY_COMPRESS_TAMAR_DEVELOPMENT_MOMENT_' || Exp || '_REQUIREMENTS'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_DEVELOPMENT_MOMENT_' || Exp, 'Amount', Amount
+from HD_Binary_Compress where Exp < 7;
+
+	-- 军事 -> 生产力
+insert or ignore into BuildingModifiers (BuildingType, ModifierId) select
+	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES', 'HD_TAMAR_MILITARY_MOMENT_' || Exp
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_TAMAR_MILITARY_MOMENT_' || Exp, 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_MODIFIER', 'HD_PLOT_BINARY_COMPRESS_TAMAR_MILITARY_MOMENT_' || Exp || '_REQUIREMENTS'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_MILITARY_MOMENT_' || Exp, 'YieldType', 'YIELD_PRODUCTION'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_MILITARY_MOMENT_' || Exp, 'Amount', Amount
+from HD_Binary_Compress where Exp < 7;
+
+	-- 发展 -> 科技值
+insert or ignore into BuildingModifiers (BuildingType, ModifierId) select
+	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES', 'HD_TAMAR_EXPLORATION_MOMENT_' || Exp
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_TAMAR_EXPLORATION_MOMENT_' || Exp, 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_MODIFIER', 'HD_PLOT_BINARY_COMPRESS_TAMAR_EXPLORATION_MOMENT_' || Exp || '_REQUIREMENTS'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_EXPLORATION_MOMENT_' || Exp, 'YieldType', 'YIELD_SCIENCE'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_EXPLORATION_MOMENT_' || Exp, 'Amount', Amount
+from HD_Binary_Compress where Exp < 7;
+
+	-- 外交 -> 文化值
+insert or ignore into BuildingModifiers (BuildingType, ModifierId) select
+	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES', 'HD_TAMAR_DIPLOMACY_MOMENT_' || Exp
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_TAMAR_DIPLOMACY_MOMENT_' || Exp, 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_MODIFIER', 'HD_PLOT_BINARY_COMPRESS_TAMAR_DIPLOMACY_MOMENT_' || Exp || '_REQUIREMENTS'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_DIPLOMACY_MOMENT_' || Exp, 'YieldType', 'YIELD_CULTURE'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_DIPLOMACY_MOMENT_' || Exp, 'Amount', Amount
+from HD_Binary_Compress where Exp < 7;
+
+	-- 宗教 -> 信仰值
+insert or ignore into BuildingModifiers (BuildingType, ModifierId) select
+	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES', 'HD_TAMAR_RELIGION_MOMENT_' || Exp
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_TAMAR_RELIGION_MOMENT_' || Exp, 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_MODIFIER', 'HD_PLOT_BINARY_COMPRESS_TAMAR_RELIGION_MOMENT_' || Exp || '_REQUIREMENTS'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_RELIGION_MOMENT_' || Exp, 'YieldType', 'YIELD_FAITH'
+from HD_Binary_Compress where Exp < 7;
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TAMAR_RELIGION_MOMENT_' || Exp, 'Amount', Amount
+from HD_Binary_Compress where Exp < 7;
+-- =====================================================================================================================================
 -- 印加
+-- =====================================================================================================================================
 update ModifierArguments set Value = 1 where ModifierId = 'TRAIT_PRODUCTION_MOUNTAIN' and Name = 'Amount';
 delete from TraitModifiers where TraitType = 'TRAIT_CIVILIZATION_GREAT_MOUNTAINS' and (ModifierId = 'TRAIT_PRODUCTION_MOUNTAIN_LATE' or ModifierId like 'TRAIT_TERRACE_%_MOUNTAIN');
 delete from TraitModifiers where TraitType = 'TRAIT_LEADER_PACHACUTI_QHAPAQ_NAN';

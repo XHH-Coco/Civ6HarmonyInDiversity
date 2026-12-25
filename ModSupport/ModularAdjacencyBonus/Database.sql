@@ -117,3 +117,49 @@ insert or replace into Ruivo_New_Adjacency (ID, DistrictType, ProvideType, Yield
   'TRAIT_LEADER_HOLY_ROMAN_EMPEROR',
   'COLLECTION_PLAYER_DISTRICTS'
 );
+
+-- =====================================================================================================================================
+-- 格鲁吉亚
+-- =====================================================================================================================================
+update Traits set Description = 'LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION_MAB' where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS';
+
+insert or replace into Ruivo_New_Adjacency (ID, DistrictType, ProvideType, YieldType, YieldChange, AdjacencyType, DistrictModifiers, ModifierOwner, WhoIsTheOwner, CollectionType) select
+  'HD_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_' || DistrictType || '_' || YieldType || '_FROM_UI_SELF_APPEAL',
+  DistrictType,
+  'SelfBonus',
+  YieldType,
+  0.5,
+  'FROM_UI_SELF_APPEAL',
+  1,
+  'TraitModifiers',
+  'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',
+  'COLLECTION_PLAYER_DISTRICTS'
+from DistrictCorrespondingYieldType_HD where HasAdjacency = 1 and exists (select TraitType from Traits where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS');
+
+insert or replace into Ruivo_New_Adjacency (ID, DistrictType, ProvideType, YieldType, YieldChange, AdjacencyType, DistrictModifiers, ModifierOwner, WhoIsTheOwner, CollectionType) select
+  'HD_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_' || DistrictType || '_' || GreatPersonClassType || '_FROM_UI_SELF_APPEAL',
+  DistrictType,
+  'GreatPersonPoints',
+  GreatPersonClassType,
+  0.5,
+  'FROM_UI_SELF_APPEAL',
+  1,
+  'TraitModifiers',
+  'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',
+  'COLLECTION_PLAYER_DISTRICTS'
+from DistrictCorrespondingGPP_HD where exists (select TraitType from Traits where TraitType = 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS');
+
+-- UB
+update Buildings set Description = 'LOC_BUILDING_TSIKHE_DESCRIPTION_MAB' where BuildingType = 'BUILDING_TSIKHE';
+insert or replace into Ruivo_New_Adjacency (ID, DistrictType, ProvideType, YieldType, YieldChange, AdjacencyType, DistrictModifiers, ModifierOwner, WhoIsTheOwner, CollectionType) select
+  'HD_TSIKHE_' || YieldType || '_FROM_CITY_DEFENSE_STRENGTH',
+  'DISTRICT_CITY_CENTER',
+  'SelfBonus',
+  YieldType,
+  0.2,
+  'FROM_CITY_DEFENSE_STRENGTH',
+  0,
+  'BuildingModifiers',
+  'BUILDING_TSIKHE',
+  'COLLECTION_CITY_DISTRICTS'
+from Yields where YieldType in ('YIELD_PRODUCTION', 'YIELD_CULTURE', 'YIELD_FAITH');

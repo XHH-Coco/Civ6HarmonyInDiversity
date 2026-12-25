@@ -158,3 +158,8 @@ where exists (select LeaderType from Players where LeaderType = 'LEADER_WU_ZETIA
 insert or ignore into PlayerItems (Domain, CivilizationType, LeaderType, Type, Icon, Name, Description, SortIndex) select
     "Players:Expansion2_Players", "CIVILIZATION_BRAZIL", LeaderType, "UNIT_HD_BANDEIRANTES", "ICON_UNIT_HD_BANDEIRANTES", "LOC_UNIT_HD_BANDEIRANTES_NAME", "LOC_UNIT_HD_BANDEIRANTES_DESCRIPTION", 1
 from Players where CivilizationType = "CIVILIZATION_BRAZIL";
+
+-- 格鲁吉亚
+insert or ignore into PlayerItems (Domain, CivilizationType, LeaderType, Type, Icon, Name, Description, SortIndex) select
+    "Players:Expansion2_Players", "CIVILIZATION_GEORGIA", LeaderType, "BUILDING_HD_MARANI_CELLAR", "ICON_BUILDING_HD_MARANI_CELLAR", "LOC_BUILDING_HD_MARANI_CELLAR_NAME", "LOC_BUILDING_HD_MARANI_CELLAR_DESCRIPTION", 20
+from Players where CivilizationType = "CIVILIZATION_GEORGIA";

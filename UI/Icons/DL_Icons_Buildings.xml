@@ -39,6 +39,8 @@
 		<Row Name="ICON_BUILDING_HD_POLICE_STATION_FOW"													Atlas="ATLAS_HD_Buildings" Index="1"/>
 		<Row Name="ICON_BUILDING_HD_TABLES_OF_LAW" 															Atlas="ATLAS_HD_Buildings" Index="43"/>
 		<Row Name="ICON_BUILDING_HD_TABLES_OF_LAW_FOW"													Atlas="ATLAS_HD_Buildings" Index="43"/>
+		<Row Name="ICON_BUILDING_HD_MARANI_CELLAR" 															Atlas="ATLAS_HD_Buildings" Index="45"/>
+		<Row Name="ICON_BUILDING_HD_MARANI_CELLAR_FOW"													Atlas="ATLAS_HD_Buildings" Index="45"/>
 
 		<Row Name="ICON_BUILDING_HD_ALCHEMY_ROOM" 															Atlas="ATLAS_HD_Buildings" Index="2"/>
 		<Row Name="ICON_BUILDING_HD_ALCHEMY_ROOM_FOW" 													Atlas="ATLAS_HD_Buildings" Index="2"/>

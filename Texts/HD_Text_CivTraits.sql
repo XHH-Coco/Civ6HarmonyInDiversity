@@ -494,8 +494,13 @@ values
 -- =====================================================================================================================================
 -- 格鲁吉亚
 -- =====================================================================================================================================
-	("LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",                 "Receives a permanent extra Wildcard Policy Slot once if enters a Golden Age or Heroic Age for the first time. May use Dark Age Policies during a Golden Age or Heroic Age. +100% construction speed towards defensive buildings. +1 [ICON_CULTURE] Culture and +1 [ICON_Faith] Faith per level of Walls."),
-	("LOC_TRAIT_LEADER_RELIGION_CITY_STATES_DESCRIPTION",                    "Each [ICON_ENVOY] Envoy you send to a city-state following your majority Religion counts as two [ICON_ENVOY] Envoys (if you have a majority Religion). Combat victories provide [ICON_FAITH] Faith equal to 100% of the Combat Strength of the defeated unit. +100% [ICON_FAITH] Faith for 10 turns after declaring a Protectorate War."),
+	("LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME",          			 				"God's Backyard"),
+	("LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          			"Each tier of walls provides +1 Appeal to all plots in the city. Builders can consume 1 [ICON_MOVEMENT] Movement to plant a random Brewing resource in a plot adjacent to fresh water or Hydraulic facilities."),
+	("LOC_ABILITY_HD_GEORGIA_BUILDER_GROW_PLANTS_DESCRIPTION",        			"Can consume 1 [ICON_MOVEMENT] Movement to plant a random Brewing resource in a plot adjacent to fresh water or Hydraulic facilities."),
+	("LOC_GEORGIA_BUILDER_GROW_PLANTS_TOOLTIP",        							 				"Plant Brewing Resources[NEWLINE][NEWLINE]Remaining times of planting: {1_Num} {1_Num : plural 1?time; other?times;}."),
+	("LOC_GEORGIA_BUILDER_GROW_PLANTS_DISABLED",        							 			"[COLOR:Red]Must plant in a plot adjacent to fresh water or Hydraulic facilities.[ENDCOLOR]"),
+	("LOC_TRAIT_LEADER_RELIGION_CITY_STATES_NAME",             			 				"Holy Righteous Queen"),
+	("LOC_TRAIT_LEADER_RELIGION_CITY_STATES_DESCRIPTION",             			"After entering a Golden Age, each time in the previous era of completing a Historic Moment of Development, Military, Exploration, Diplomacy, or Religion, all cities receive +1% Growth rate, [ICON_PRODUCTION] Production, [ICON_SCIENCE] Science, [ICON_Culture] Culture, or [ICON_FAITH] Faith, respectively. Each [ICON_ENVOY] Envoy you send to a city-state following your majority Religion counts as 2 [ICON_ENVOY] Envoys."),
 -- =====================================================================================================================================
 -- 印加
 -- =====================================================================================================================================
@@ -1086,7 +1091,7 @@ values
 -- =====================================================================================================================================
 -- 埃塞俄比亚
 -- =====================================================================================================================================
-	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_ETHIOPIA_DESCRIPTION",                   "城市拥有的每个资源为从本城出发的贸易路线提供+0.5 [ICON_FAITH] 信仰值。城市的每个已改良的资源会为城市提供信仰，其数值等同于本城改良的该种资源的份数。可用信仰值购买考古博物馆和考古学家。"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_ETHIOPIA_DESCRIPTION",                   "城市拥有的每个资源为从本城出发的贸易路线提供+0.5 [ICON_FAITH] 信仰值。城市的每个已改良的资源会为城市提供信仰，其数值等同于本城改良的该种资源的份数。可用 [ICON_FAITH] 信仰值购买考古博物馆和考古学家。"),
 	("zh_Hans_CN",  "LOC_TRAIT_LEADER_MENELIK_DESCRIPTION",                          "获得等同于建在丘陵上的城市所产生 [ICON_FAITH] 信仰值15%的 [ICON_SCIENCE] 科技值和 [ICON_CULTURE] 文化值。单位在丘陵上时+4 [ICON_STRENGTH] 战斗力。"),
 -- =====================================================================================================================================
 -- 越南
@@ -1121,8 +1126,13 @@ values
 -- =====================================================================================================================================
 -- 格鲁吉亚
 -- =====================================================================================================================================
-	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          "首次进入黄金或英雄时代时获得一个永久的通配符政策槽位。进入黄金或英雄时代后，可以使用黑暗时代政策。所有城墙+100%建造速度。每级城墙+1 [ICON_CULTURE] 文化值和 [ICON_FAITH] 信仰值。"),
-	("zh_Hans_CN",  "LOC_TRAIT_LEADER_RELIGION_CITY_STATES_DESCRIPTION",             "派遣使者到主流宗教与你相同的城邦时，每名 [ICON_ENVOY] 使者将视为2名。战斗胜利时，获得被击杀单位战斗力100%的 [ICON_FAITH] 信仰值。宣布保卫城邦战争后的10回合内+100% [ICON_FAITH] 信仰值。"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME",          			 "上帝的后花园"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          "每级城墙为所在城市的单元格+1魅力。建造者可以消耗1点 [ICON_MOVEMENT] 移动力在相邻淡水或水利工程的单元格种植一种随机的酿造资源。"),
+	("zh_Hans_CN",  "LOC_ABILITY_HD_GEORGIA_BUILDER_GROW_PLANTS_DESCRIPTION",        "可以消耗1点 [ICON_MOVEMENT] 移动力在相邻淡水或水利工程的单元格种植一种随机的酿造资源。"),
+	("zh_Hans_CN",  "LOC_GEORGIA_BUILDER_GROW_PLANTS_TOOLTIP",        							 "种植酿造资源[NEWLINE][NEWLINE]还可以种植{1_Num}次。"),
+	("zh_Hans_CN",  "LOC_GEORGIA_BUILDER_GROW_PLANTS_DISABLED",        							 "[COLOR:Red]必须在与淡水或水利工程相邻的单元格种植。[ENDCOLOR]"),
+	("zh_Hans_CN",  "LOC_TRAIT_LEADER_RELIGION_CITY_STATES_NAME",             			 "圣洁公义女王"),
+	("zh_Hans_CN",  "LOC_TRAIT_LEADER_RELIGION_CITY_STATES_DESCRIPTION",             "进入黄金时代后，上一个时代每完成一次发展、军事、探索、外交或宗教类历史时刻，所有城市分别获得+1%余粮、[ICON_PRODUCTION] 生产力、[ICON_SCIENCE] 科技值、[ICON_Culture] 文化值或 [ICON_FAITH] 信仰值。派遣使者到主流宗教与你相同的城邦时，每名 [ICON_ENVOY] 使者将视为2名。"),
 -- =====================================================================================================================================
 -- 印加
 -- =====================================================================================================================================

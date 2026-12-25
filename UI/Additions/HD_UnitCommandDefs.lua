@@ -31,8 +31,21 @@ local CITY_ALLOW_EXTRA_TAG = 'HD_CITY_ALLOW_EXTRA_';
 
 local COAST_INDEX = GameInfo.Terrains['TERRAIN_COAST'].Index;
 local OCEAN_INDEX = GameInfo.Terrains['TERRAIN_OCEAN'].Index;
+local DESERT_INDEX = GameInfo.Terrains['TERRAIN_DESERT'].Index;
+local DESERT_HILLS_INDEX = GameInfo.Terrains['TERRAIN_DESERT_HILLS'].Index;
+local SNOW_INDEX = GameInfo.Terrains['TERRAIN_SNOW'].Index;
+local SNOW_HILLS_INDEX = GameInfo.Terrains['TERRAIN_SNOW_HILLS'].Index;
 
 local JUNGLE_INDEX = GameInfo.Features['FEATURE_JUNGLE'].Index;
+local OASIS_INDEX = GameInfo.Features['FEATURE_OASIS'].Index;
+local GEOTHERMAL_FISSURE_INDEX = GameInfo.Features['FEATURE_GEOTHERMAL_FISSURE'].Index;
+local VOLCANIC_SOIL_INDEX = GameInfo.Features['FEATURE_VOLCANIC_SOIL'].Index;
+local BURNING_FOREST_INDEX = GameInfo.Features['FEATURE_BURNING_FOREST'].Index;
+local BURNT_FOREST_INDEX = GameInfo.Features['FEATURE_BURNT_FOREST'].Index;
+local BURNING_JUNGLE_INDEX = GameInfo.Features['FEATURE_BURNING_JUNGLE'].Index;
+local BURNT_JUNGLE_INDEX = GameInfo.Features['FEATURE_BURNT_JUNGLE'].Index;
+local JNR_BURNING_SAVANNAH_INFO = GameInfo.Features['FEATURE_JNR_BURNING_SAVANNAH'];
+local JNR_BURNT_SAVANNAH_INFO = GameInfo.Features['FEATURE_JNR_BURNT_SAVANNAH'];
 
 local ANTIQUITY_SITE_INDEX = GameInfo.Resources['RESOURCE_ANTIQUITY_SITE'].Index;
 -- ======================================================================================================================================================
@@ -272,7 +285,6 @@ end
 -- ======================================================================================================================================================
 -- 工程单位挖火山土 （原婆罗浮屠能力）
 -- ======================================================================================================================================================
-local VOLCANIC_SOIL_INDEX = GameInfo.Features['FEATURE_VOLCANIC_SOIL'].Index
 local MILITARY_ENGINEER_EXCAVATE_TIMES_TAG = 'HD_MILITARY_ENGINEER_EXCAVATE_TIMES';
 local MILITARY_ENGINEER_EXCAVATE_MAX_TIMES = GlobalParameters.HD_MILITARY_ENGINEER_EXCAVATE_MAX_TIMES or 0;
 
@@ -1711,4 +1723,89 @@ function m_HDUnitCommands.ZIMBABWE_PATHFINDER_FOUND_CITY.IsVisible(unit)
 	return hasFounded == 0
 		and unit:GetMovesRemaining() > 0
 		and Utils.IsValidFoundCity(unit:GetOwner(), unit:GetX(), unit:GetY());
+end
+
+-- ======================================================================================================================================================
+-- 格鲁吉亚 UA
+-- ======================================================================================================================================================
+local GEORGIA_BUILDER_GROW_PLANTS_TAG = 'HD_GEORGIA_BUILDER_GROW_PLANTS';
+
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS = {};
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.Properties = {};
+
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.EventName = "HD_GeorgiaBuilderGrowPlants";
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.CategoryInUI = "SPECIFIC";
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.Icon = "ICON_UNITCOMMAND_GEORGIA_BUILDER_GROW_PLANTS";
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.GetToolTipString = function (unit)
+	if not unit then return ''; end
+	local num = unit:GetProperty(GEORGIA_BUILDER_GROW_PLANTS_TAG) or 0;
+	return Locale.Lookup('LOC_GEORGIA_BUILDER_GROW_PLANTS_TOOLTIP', num);
+end
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.DisabledToolTipString = Locale.Lookup('LOC_GEORGIA_BUILDER_GROW_PLANTS_DISABLED');
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.VisibleInUI = true;
+m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.DoNotDelete = true;
+
+function m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.CanUse(unit)
+	if not unit then return false; end
+	local canUse = unit:GetProperty(GEORGIA_BUILDER_GROW_PLANTS_TAG) or 0;
+	return canUse > 0;
+end
+
+function m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.IsVisible(unit)
+	if not unit then return false; end
+	local player = Players[unit:GetOwner()];
+	if not player then return false; end
+	local plot = Map.GetPlot(unit:GetX(), unit:GetY());
+	if not plot then return false; end
+	
+	if plot:IsWater() then return false; end
+	if plot:GetDistrictType() ~= -1 then return false; end
+	if plot:GetImprovementType() ~= -1 then return false; end
+	if plot:IsNaturalWonder() then return false; end
+	if plot:IsNationalPark() then return false; end
+	if plot:IsImpassable() then return false; end
+	if plot:GetResourceType() ~= -1 and player:GetResources():IsResourceVisible(plot:GetResourceTypeHash()) then return false; end
+	if plot:GetOwner() ~= -1 and plot:GetOwner() ~= unit:GetOwner() then return false; end
+	
+	local terrainId = plot:GetTerrainType();
+	local featureId = plot:GetFeatureType();
+	-- 地热、燃烧地貌不可以种植
+	if featureId == GEOTHERMAL_FISSURE_INDEX then return false; end
+	if featureId == BURNING_FOREST_INDEX then return false; end
+	if featureId == BURNT_FOREST_INDEX then return false; end
+	if featureId == BURNING_JUNGLE_INDEX then return false; end
+	if featureId == BURNT_JUNGLE_INDEX then return false; end
+	if JNR_BURNING_SAVANNAH_INFO and featureId == JNR_BURNING_SAVANNAH_INFO.Index then return false; end
+	if JNR_BURNT_SAVANNAH_INFO and featureId == JNR_BURNT_SAVANNAH_INFO.Index then return false; end
+	-- 雪地不可以种植
+	if terrainId == SNOW_INDEX or terrainId == SNOW_HILLS_INDEX then return false; end
+	-- 无地貌沙漠不可以种植
+		-- 泛滥、绿洲、火山土、稀树草原可以
+	if featureId == -1 and (terrainId == DESERT_INDEX or terrainId == DESERT_HILLS_INDEX) then return false; end
+	
+	return unit:GetMovesRemaining() > 0;
+end
+
+function m_HDUnitCommands.GEORGIA_BUILDER_GROW_PLANTS.IsDisabled(unit)
+	if not unit then return true; end
+	local plot = Map.GetPlot(unit:GetX(), unit:GetY());
+	if not plot then return true; end
+
+	-- 如果是绿洲 则可以直接种
+	if plot:GetFeatureType() == OASIS_INDEX then return false; end
+	-- 判断淡水
+	if plot:IsFreshWater() then return false; end
+	-- 判断水利工程
+	for direction = 0, 5 do
+    local adjacentPlot = Map.GetAdjacentPlot(plot:GetX(), plot:GetY(), direction);
+    if adjacentPlot then
+			local districtId = adjacentPlot:GetDistrictType();
+			if Utils.IsDistrictHasClassification(districtId, 'DISTRICT_CLASSIFICATION_HYDRAULIC') then return false; end
+
+			local improvementId = adjacentPlot:GetImprovementType();
+			if Utils.IsImprovementHasClassification(improvementId, 'IMPROVEMENT_CLASSIFICATION_HYDRAULIC') then return false; end
+		end
+	end
+
+	return true;
 end

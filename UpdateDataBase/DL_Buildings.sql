@@ -100,7 +100,6 @@ update Buildings set PrereqTech = NULL, PrereqCivic = 'CIVIC_MEDIEVAL_FAIRES' wh
 update Buildings set PrereqTech = 'TECH_REFRIGERATION_HD', PrereqCivic = NULL, RegionalRange = 0 where BuildingType = 'BUILDING_FOOD_MARKET';
 update Buildings set PrereqTech = NULL, PrereqCivic = 'CIVIC_CAPITALISM', Entertainment = 0, RegionalRange = 0 where BuildingType = 'BUILDING_SHOPPING_MALL';
 update Buildings set PrereqTech = 'TECH_IRON_WORKING', PrereqCivic = NULL where BuildingType = 'BUILDING_BARRACKS';
-update Buildings set PrereqTech = 'TECH_BUTTRESS', PrereqCivic = NULL where BuildingType = 'BUILDING_TSIKHE';
 update Buildings set PrereqTech = 'TECH_SADDLE_HD' where PrereqTech = 'TECH_HORSEBACK_RIDING';
 
 -- Regional Range
@@ -179,6 +178,8 @@ values
 	('BUILDING_SEWER',			'YIELD_PRODUCTION',		3),
 	('BUILDING_HD_POLICE_STATION',			'YIELD_CULTURE',		2),
 	('BUILDING_HD_POLICE_STATION',			'YIELD_PRODUCTION',		2),
+	('BUILDING_HD_MARANI_CELLAR',			'YIELD_FOOD',		2),
+	('BUILDING_HD_MARANI_CELLAR',			'YIELD_PRODUCTION',		2),
 	-- Holy Site
 	('BUILDING_CATHEDRAL',			'YIELD_FAITH',		8),
 	('BUILDING_GURDWARA',			'YIELD_FAITH',		8),
@@ -245,6 +246,10 @@ values
 	('BUILDING_SEWER',						'SEWER_GROWTH_RATE'),
 	('BUILDING_HD_TABLES_OF_LAW',						'HD_TABLES_OF_LAW_POP_CULTURE'),
 	('BUILDING_HD_TABLES_OF_LAW',						'HD_TABLES_OF_LAW_POP_PRODUCTION'),
+	('BUILDING_HD_MARANI_CELLAR',						'HD_MARANI_CELLAR_RESOURCE_YIELDS'),
+	('BUILDING_HD_MARANI_CELLAR',						'HD_MARANI_CELLAR_DISTRICT_FOOD'),
+	('BUILDING_HD_MARANI_CELLAR',						'HD_MARANI_CELLAR_DISTRICT_PRODUCTION'),
+	('BUILDING_HD_MARANI_CELLAR',						'HD_MARANI_CELLAR_IMPROVEMENT_YIELDS'),
 	-- Campus
 	('BUILDING_RESEARCH_LAB',				'RESEARCH_LAB_SCIENCE_PERCENTAGE_BOOST'),
 	('BUILDING_RESEARCH_LAB',				'POWERED_RESEARCH_LAB_SCIENCE_PERCENTAGE_BOOST'),
@@ -310,6 +315,10 @@ insert or replace into Modifiers
 values
 	('HD_TABLES_OF_LAW_POP_CULTURE',		'MODIFIER_SINGLE_CITY_ADJUST_CITY_YIELD_PER_POPULATION',	NULL),
 	('HD_TABLES_OF_LAW_POP_PRODUCTION',		'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_PER_POPULATION',	'REQUIRES_CITY_HAS_DISTRICT_GOVERNMENT_UDMET'),
+	('HD_MARANI_CELLAR_RESOURCE_YIELDS',			'MODIFIER_CITY_PLOT_YIELDS_ADJUST_PLOT_YIELD',	'HD_PLOT_HAS_RESOURCE_CLASSIFICATION_HD_BREWING_REQUIREMENTS'),
+	('HD_MARANI_CELLAR_DISTRICT_FOOD',				'MODIFIER_CITY_DISTRICTS_ADJUST_YIELD_CHANGE',	'DISTRICT_IS_DISTRICT_CLASSIFICATION_HYDRAULIC_REQUIREMENTS'),
+	('HD_MARANI_CELLAR_DISTRICT_PRODUCTION',	'MODIFIER_CITY_DISTRICTS_ADJUST_YIELD_CHANGE',	'DISTRICT_IS_DISTRICT_CLASSIFICATION_HYDRAULIC_REQUIREMENTS'),
+	('HD_MARANI_CELLAR_IMPROVEMENT_YIELDS',		'MODIFIER_CITY_PLOT_YIELDS_ADJUST_PLOT_YIELD',	'PLOT_HAS_IMPROVEMENT_CLASSIFICATION_HYDRAULIC_REQUIREMENTS'),
 	('POWERED_RESEARCH_LAB_SCIENCE_PERCENTAGE_BOOST',		'MODIFIER_SINGLE_CITY_ADJUST_CITY_YIELD_MODIFIER',	'CITY_IS_POWERED'),
 	('POWERED_BROADCAST_CENTER_CULTURE_PERCENTAGE_BOOST',	'MODIFIER_SINGLE_CITY_ADJUST_CITY_YIELD_MODIFIER',	'CITY_IS_POWERED');
 
@@ -330,6 +339,14 @@ values
 	('HD_TABLES_OF_LAW_POP_PRODUCTION',															'YieldType',						'YIELD_PRODUCTION'),
 	('HD_TABLES_OF_LAW_POP_PRODUCTION',															'Amount',								0.3),
 	('SEWER_GROWTH_RATE',																						'Amount',								20),
+	('HD_MARANI_CELLAR_RESOURCE_YIELDS',														'YieldType',						'YIELD_CULTURE'),
+	('HD_MARANI_CELLAR_RESOURCE_YIELDS',														'Amount',								1),
+	('HD_MARANI_CELLAR_DISTRICT_FOOD',															'YieldType',						'YIELD_FOOD'),
+	('HD_MARANI_CELLAR_DISTRICT_FOOD',															'Amount',								1),
+	('HD_MARANI_CELLAR_DISTRICT_PRODUCTION',												'YieldType',						'YIELD_PRODUCTION'),
+	('HD_MARANI_CELLAR_DISTRICT_PRODUCTION',												'Amount',								1),
+	('HD_MARANI_CELLAR_IMPROVEMENT_YIELDS',													'YieldType',						'YIELD_FOOD,YIELD_PRODUCTION'),
+	('HD_MARANI_CELLAR_IMPROVEMENT_YIELDS',													'Amount',								'1,1'),
 	-- Campus
 	('RESEARCH_LAB_SCIENCE_PERCENTAGE_BOOST',												'YieldType',						'YIELD_SCIENCE'),
 	('RESEARCH_LAB_SCIENCE_PERCENTAGE_BOOST',												'Amount',								5),
@@ -380,7 +397,7 @@ update Buildings set Maintenance = 1,	Cost = 80	where BuildingType = 'BUILDING_P
 update Buildings set Maintenance = 0,	Cost = 60	where BuildingType = 'BUILDING_WALLS';
 update Buildings set Maintenance = 1,	Cost = 180	where BuildingType = 'BUILDING_CASTLE';
 update Buildings set Maintenance = 2,	Cost = 300	where BuildingType = 'BUILDING_STAR_FORT';
-update Buildings set Maintenance = 2,	Cost = 140	where BuildingType = 'BUILDING_TSIKHE';
+update Buildings set Maintenance = 1,	Cost = 180	where BuildingType = 'BUILDING_TSIKHE';
 update Buildings set Maintenance = 5,	Cost = 200	where BuildingType = 'BUILDING_SEWER';
 update Buildings set PrereqTech = 'TECH_INDUSTRIAL_AUTOMATION_HD'	where BuildingType = 'BUILDING_FLOOD_BARRIER';
 -- Campus
@@ -2348,3 +2365,51 @@ insert or replace into ModifierArguments (ModifierId, Name, Value) select
 insert or replace into GlobalParameters (Name, Value) values
   ('HD_MADRASA_CAMPUS_ADJACENCY_NUM', 	1),
   ('HD_MADRASA_THEATER_ADJACENCY_NUM', 	2);
+
+-- 格鲁吉亚UB 堡垒
+update BuildingReplaces set ReplacesBuildingType = 'BUILDING_CASTLE' where CivUniqueBuildingType = 'BUILDING_TSIKHE';
+update BuildingPrereqs set PrereqBuilding = 'BUILDING_WALLS' where Building = 'BUILDING_TSIKHE';
+update Buildings set PrereqTech = 'TECH_CASTLES', PrereqCivic = NULL where BuildingType = 'BUILDING_TSIKHE';
+delete from Building_YieldChanges where BuildingType = 'BUILDING_TSIKHE';
+delete from BuildingModifiers where BuildingType = 'BUILDING_TSIKHE';
+
+	-- 城墙、宫殿城堡类奇观加产
+insert or ignore into TraitModifiers (TraitType, ModifierId) select
+	'TRAIT_CIVILIZATION_BUILDING_TSIKHE', 'HD_TSIKHE_' || BuildingType || '_' || YieldType
+from Buildings, Yields where
+	(BuildingType in (select BuildingType from HD_Building_Classification where BuildingClassificationType = 'BUILDING_CLASSIFICATION_PALACE_AND_CASTLE')
+	or OuterDefenseHitPoints is not NULL)
+	and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces)
+	and YieldType in ('YIELD_PRODUCTION', 'YIELD_CULTURE', 'YIELD_FAITH');
+
+insert or ignore into Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) select
+	'HD_TSIKHE_' || BuildingType || '_' || YieldType, 'MODIFIER_PLAYER_CITIES_ADJUST_BUILDING_YIELD_CHANGE', 'CITY_HAS_BUILDING_TSIKHE_REQUIREMENTS'
+from Buildings, Yields where
+	(BuildingType in (select BuildingType from HD_Building_Classification where BuildingClassificationType = 'BUILDING_CLASSIFICATION_PALACE_AND_CASTLE')
+	or OuterDefenseHitPoints is not NULL)
+	and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces)
+	and YieldType in ('YIELD_PRODUCTION', 'YIELD_CULTURE', 'YIELD_FAITH');
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TSIKHE_' || BuildingType || '_' || YieldType, 'YieldType', YieldType
+from Buildings, Yields where
+	(BuildingType in (select BuildingType from HD_Building_Classification where BuildingClassificationType = 'BUILDING_CLASSIFICATION_PALACE_AND_CASTLE')
+	or OuterDefenseHitPoints is not NULL)
+	and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces)
+	and YieldType in ('YIELD_PRODUCTION', 'YIELD_CULTURE', 'YIELD_FAITH');
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TSIKHE_' || BuildingType || '_' || YieldType, 'Amount', 2
+from Buildings, Yields where
+	(BuildingType in (select BuildingType from HD_Building_Classification where BuildingClassificationType = 'BUILDING_CLASSIFICATION_PALACE_AND_CASTLE')
+	or OuterDefenseHitPoints is not NULL)
+	and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces)
+	and YieldType in ('YIELD_PRODUCTION', 'YIELD_CULTURE', 'YIELD_FAITH');
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_TSIKHE_' || BuildingType || '_' || YieldType, 'BuildingType', BuildingType
+from Buildings, Yields where
+	(BuildingType in (select BuildingType from HD_Building_Classification where BuildingClassificationType = 'BUILDING_CLASSIFICATION_PALACE_AND_CASTLE')
+	or OuterDefenseHitPoints is not NULL)
+	and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces)
+	and YieldType in ('YIELD_PRODUCTION', 'YIELD_CULTURE', 'YIELD_FAITH');

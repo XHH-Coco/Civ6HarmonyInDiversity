@@ -66,13 +66,13 @@ PageLayouts["Building" ] = function(page)
 		end
 	end
 
-	local replaces;			-- building this one replaces.
+	local replaces = {};			-- building this one replaces.
 	local replaced_by = {};	-- buildings replaced by this building.
 	for row in GameInfo.BuildingReplaces() do
 		if(row.CivUniqueBuildingType == buildingType) then
 			local b = GameInfo.Buildings[row.ReplacesBuildingType];
 			if(b) then
-				replaces = b;
+				table.insert(replaces, b);
 			end
 		end
 			
@@ -468,10 +468,12 @@ PageLayouts["Building" ] = function(page)
 					s:AddSeparator();
 			end
 
-			if(replaces or #replaced_by > 0) then
-					if(replaces) then
+			if(#replaces > 0 or #replaced_by > 0) then
+					if(#replaces > 0) then
 							s:AddHeader("LOC_UI_PEDIA_REPLACES");
-							s:AddIconLabel({"ICON_" .. replaces.BuildingType, replaces.Name, replaces.BuildingType}, replaces.Name);
+							for _, item in ipairs(replaces) do
+								s:AddIconLabel({"ICON_" .. item.BuildingType, item.Name, item.BuildingType}, item.Name);
+							end
 					end
 
 					if(#replaced_by > 0) then

@@ -86,6 +86,21 @@ local DISTRICT_SEOWON_INDEX = GameInfo.Districts['DISTRICT_SEOWON'].Index;
 -- 建筑
 local BUILDING_PALACE_INDEX = GameInfo.Buildings['BUILDING_PALACE'].Index;
 
+-- 地形
+local FEATURE_JNR_SAVANNAH_INFO = GameInfo.Features['FEATURE_JNR_SAVANNAH']
+local TERRAIN_GRASS_INDEX = GameInfo.Terrains['TERRAIN_GRASS'].Index
+local TERRAIN_GRASS_HILLS_INDEX = GameInfo.Terrains['TERRAIN_GRASS_HILLS'].Index
+local TERRAIN_PLAINS_INDEX = GameInfo.Terrains['TERRAIN_PLAINS'].Index
+local TERRAIN_PLAINS_HILLS_INDEX = GameInfo.Terrains['TERRAIN_PLAINS_HILLS'].Index
+local TERRAIN_DESERT_INDEX = GameInfo.Terrains['TERRAIN_DESERT'].Index
+local TERRAIN_DESERT_HILLS_INDEX = GameInfo.Terrains['TERRAIN_DESERT_HILLS'].Index
+local TERRAIN_TUNDRA_INDEX = GameInfo.Terrains['TERRAIN_TUNDRA'].Index
+local TERRAIN_TUNDRA_HILLS_INDEX = GameInfo.Terrains['TERRAIN_TUNDRA_HILLS'].Index
+
+-- 地貌
+local VOLCANIC_SOIL_INDEX = GameInfo.Features['FEATURE_VOLCANIC_SOIL'].Index;
+local OASIS_INDEX = GameInfo.Features['FEATURE_OASIS'].Index;
+
 -- Property Tag
 local Player_Extra_Tech_Boost_Tag = 'HD_Player_Extra_Tech_Boost';
 local Player_Extra_Civic_Boost_Tag = 'HD_Player_Extra_Civic_Boost';
@@ -3747,13 +3762,6 @@ local OUTBACK_STATION_INFO = GameInfo.Improvements['IMPROVEMENT_OUTBACK_STATION'
 local OUTBACK_STATION_TAG = "HD_OUTBACK_STATION"
 local HD_OUTBACK_STATION_IMPORTED_RESOURCE_FLAG = "HD_OUTBACK_STATION_IMPORTED_RESOURCE"
 
-local FEATURE_JNR_SAVANNAH_INFO = GameInfo.Features['FEATURE_JNR_SAVANNAH']
-local TERRAIN_GRASS_INDEX = GameInfo.Terrains['TERRAIN_GRASS'].Index
-local TERRAIN_GRASS_HILLS_INDEX = GameInfo.Terrains['TERRAIN_GRASS_HILLS'].Index
-local TERRAIN_PLAINS_INDEX = GameInfo.Terrains['TERRAIN_PLAINS'].Index
-local TERRAIN_PLAINS_HILLS_INDEX = GameInfo.Terrains['TERRAIN_PLAINS_HILLS'].Index
-local TERRAIN_DESERT_INDEX = GameInfo.Terrains['TERRAIN_DESERT'].Index
-local TERRAIN_DESERT_HILLS_INDEX = GameInfo.Terrains['TERRAIN_DESERT_HILLS'].Index
 function OutbackStationImprovementAddedToMap(x, y, improvementId, playerId, resourceId, isPillaged, isWorked)
 	if OUTBACK_STATION_COPY_RESOURCE == 1 and OUTBACK_STATION_INFO ~= nil and improvementId == OUTBACK_STATION_INFO.Index then
 		local plot = Map.GetPlot(x, y);
@@ -4407,6 +4415,111 @@ function HolyRomanEmperorGovernorAppointed(playerId, governorId)
 	end
 end
 Events.GovernorAppointed.Add(HolyRomanEmperorGovernorAppointed);
+
+-- =====================================================================================================================================
+-- 格鲁吉亚
+-- =====================================================================================================================================
+-- UA
+local GEORGIA_BUILDER_GROW_PLANTS_TAG = 'HD_GEORGIA_BUILDER_GROW_PLANTS';
+function GeorgiaBuilderGrowPlants(playerId, unitId)
+  local unit = UnitManager.GetUnit(playerId, unitId);
+  if not unit then return; end
+
+  local plot = Map.GetPlot(unit:GetX(), unit:GetY());
+  if not plot then return; end
+
+	local timesRemaining = unit:GetProperty(GEORGIA_BUILDER_GROW_PLANTS_TAG) or 0;
+	if timesRemaining <= 0 then return; end
+	unit:SetProperty(GEORGIA_BUILDER_GROW_PLANTS_TAG, timesRemaining - 1);
+
+	local terrainId = plot:GetTerrainType();
+	local featureId = plot:GetFeatureType();
+
+	-- 去除不可见资源
+	if plot:GetResourceType() ~= -1 then
+		ResourceBuilder.SetResourceType(plot, -1);
+	end
+
+	local totalList = Utils.Classification_Resource_Map['RESOURCE_CLASSIFICATION_HD_BREWING'] or {};
+	local validList = {};
+	print("============================================");
+	print("格鲁吉亚 可用资源：");
+	for _, resourceType in ipairs(totalList) do
+		local resourceInfo = GameInfo.Resources[resourceType];
+		local resourceId = resourceInfo and resourceInfo.Index or -1;
+		if resourceInfo then
+			-- 火山土、绿洲上可以种植出所有酿造资源
+				-- 需要排除虚拟资源
+			if featureId == VOLCANIC_SOIL_INDEX or featureId == OASIS_INDEX then
+				if resourceInfo.Frequency > 0 or resourceInfo.SeaFrequency > 0 then
+					table.insert(validList, resourceId);
+					print(Locale.Lookup(resourceInfo.Name));
+				end
+			-- 其他地形地貌只能生成合法资源
+				-- 但是葡萄是通用的
+			elseif resourceType == 'RESOURCE_WINE' or ResourceBuilder.CanHaveResource(plot, resourceId) then
+				table.insert(validList, resourceId);
+				print(Locale.Lookup(resourceInfo.Name));
+			end
+		end
+	end
+	print("============================================");
+
+	local randomIndex = Game.GetRandNum(#validList, "Random Resource for Player " .. playerId) + 1;
+	local randomResourceId = validList[randomIndex];
+	-- 生成资源
+	Utils.GenerateResource(plot, randomResourceId);
+
+	local movesRemaining = Utils.GetUnitMovesRemaining(playerId, unitId);
+	unit:ChangeMovesRemaining(-math.min(movesRemaining, 1));
+end
+GameEvents.HD_GeorgiaBuilderGrowPlants.Add(GeorgiaBuilderGrowPlants);
+
+-- LA
+local PLAYER_MOMENT_NUM_TAG = 'HD_PLAYER_MOMENT_NUM_';
+local TAMAR_MOMENT_NUM_TAG = 'HD_TAMAR_MOMENT_NUM_';
+function TamarGameEraChanged(previousEraIndex, newEraIndex)
+	local alivePlayers = PlayerManager.GetAliveMajorIDs()
+	for _, playerId in ipairs(alivePlayers) do
+		local player = Players[playerId];
+		if player and LeaderHasTrait(playerId, 'TRAIT_LEADER_RELIGION_CITY_STATES') then
+			local momentList = {
+				'EXPLORATION',
+				'MILITARY',
+				'DEVELOPMENT',
+				'DIPLOMACY',
+				'RELIGION'
+			};
+
+			-- 首都单元格
+			local capital = player:GetCities():GetCapitalCity();
+			local capitalPlot;
+			if capital then
+				capitalPlot = Map.GetPlot(capital:GetX(), capital:GetY());
+			end
+
+			for _, momentTag in ipairs(momentList) do
+				local prevNum = player:GetProperty(TAMAR_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag) or 0;
+				local totalNum = player:GetProperty(PLAYER_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag) or 0;
+				local num = totalNum - prevNum;
+				print("格鲁吉亚 历史时刻", momentTag, prevNum, totalNum, num);
+				player:SetProperty(TAMAR_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag, totalNum);
+
+				if capitalPlot then
+					-- 判断是否是黄金时代
+					if Utils.PlayerHasHeroicGoldenAge(playerId) or Utils.PlayerHasGoldenAge(playerId) then
+						-- 黄金时代 设置参数
+						Utils.BinaryCompress(num, capitalPlot, 'HD_PLOT_BINARY_COMPRESS_TAMAR_' .. momentTag .. '_MOMENT');
+					else
+						-- 非黄金时代 归零参数
+						Utils.BinaryCompress(0, capitalPlot, 'HD_PLOT_BINARY_COMPRESS_TAMAR_' .. momentTag .. '_MOMENT');
+					end
+				end
+			end
+		end
+	end
+end
+Events.GameEraChanged.Add(TamarGameEraChanged)
 
 --------------------------------------------------------------
 -- Initialize
