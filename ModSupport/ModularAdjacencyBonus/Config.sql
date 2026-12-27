@@ -8,5 +8,5 @@ update Players set CivilizationAbilityDescription = 'LOC_TRAIT_CIVILIZATION_SCOT
 update Players set LeaderAbilityDescription = 'LOC_TRAIT_LEADER_HOLY_ROMAN_EMPEROR_DESCRIPTION_MAB' where LeaderType = 'LEADER_BARBAROSSA';
 
 -- 格鲁吉亚
-update Players set CivilizationAbilityDescription = 'LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION_MAB' where CivilizationType = 'CIVILIZATION_GEORGIA';
-update PlayerItems set Description = 'LOC_BUILDING_TSIKHE_DESCRIPTION_MAB' where Type = 'BUILDING_TSIKHE';
+-- update Players set CivilizationAbilityDescription = 'LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION_MAB' where CivilizationType = 'CIVILIZATION_GEORGIA';
+-- update PlayerItems set Description = 'LOC_BUILDING_TSIKHE_DESCRIPTION_MAB' where Type = 'BUILDING_TSIKHE';

@@ -4420,8 +4420,48 @@ Events.GovernorAppointed.Add(HolyRomanEmperorGovernorAppointed);
 -- 格鲁吉亚
 -- =====================================================================================================================================
 -- UA
+-- 城市总魅力值给市中心建筑加产
+local GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE = GlobalParameters.HD_GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE or 0;
+function GeorgiaCityTotalAppeal(playerId, cityId)
+	local city = CityManager.GetCity(playerId, cityId);
+	if not city then return; end
+
+	local amount = Utils.GetCityTotalAppeal(playerId, cityId);
+	print("格鲁吉亚 城市总魅力 " .. Locale.Lookup(city:GetName()) .. amount);
+	amount = math.floor(math.max(0, amount) * GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE / 100);
+	print("格鲁吉亚 市中心建筑加产 " .. Locale.Lookup(city:GetName()) .. amount);
+
+	local plot = Map.GetPlot(city:GetX(), city:GetY());
+	if not plot then return; end
+	Utils.BinaryCompress(amount, plot, 'HD_PLOT_BINARY_COMPRESS_GEORGIA_CITY_TOTAL_APPEAL');
+end
+
+function GeorgiaRefreshSingleCity(playerId, cityId)
+	if CivilizationHasTrait(playerId, 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS') then
+		GeorgiaCityTotalAppeal(playerId, cityId)
+	end
+end
+Events.CitySelectionChanged.Add(GeorgiaRefreshSingleCity);
+
+function GeorgiaRefreshAllCities(playerId)
+	if CivilizationHasTrait(playerId, 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS') then
+		local player = Players[playerId];
+    if not player then return; end
+
+    for _, city in player:GetCities():Members() do
+      GeorgiaCityTotalAppeal(playerId, city:GetID());
+    end
+	end
+end
+GameEvents.PlayerTurnStarted.Add(GeorgiaRefreshAllCities);
+GameEvents.OnPlayerTurnEnded.Add(GeorgiaRefreshAllCities);
+
+-- 种植酿造资源
 local GEORGIA_BUILDER_GROW_PLANTS_TAG = 'HD_GEORGIA_BUILDER_GROW_PLANTS';
 function GeorgiaBuilderGrowPlants(playerId, unitId)
+	local player = Players[playerId];
+	if not player then return; end
+
   local unit = UnitManager.GetUnit(playerId, unitId);
   if not unit then return; end
 
@@ -4470,6 +4510,12 @@ function GeorgiaBuilderGrowPlants(playerId, unitId)
 	-- 生成资源
 	Utils.GenerateResource(plot, randomResourceId);
 
+	-- 为UB玛拉尼酒窖加产
+	if player:GetProperty(GEORGIA_BUILDER_GROW_PLANTS_TAG .. '_' .. randomResourceId) ~= 1 then
+		player:SetProperty(GEORGIA_BUILDER_GROW_PLANTS_TAG .. '_' .. randomResourceId, 1);
+		player:AttachModifierByID('HD_MARANI_CELLAR_PRODUCTION');
+	end
+
 	local movesRemaining = Utils.GetUnitMovesRemaining(playerId, unitId);
 	unit:ChangeMovesRemaining(-math.min(movesRemaining, 1));
 end
@@ -4477,7 +4523,7 @@ GameEvents.HD_GeorgiaBuilderGrowPlants.Add(GeorgiaBuilderGrowPlants);
 
 -- LA
 local PLAYER_MOMENT_NUM_TAG = 'HD_PLAYER_MOMENT_NUM_';
-local TAMAR_MOMENT_NUM_TAG = 'HD_TAMAR_MOMENT_NUM_';
+-- local TAMAR_MOMENT_NUM_TAG = 'HD_TAMAR_MOMENT_NUM_';
 function TamarGameEraChanged(previousEraIndex, newEraIndex)
 	local alivePlayers = PlayerManager.GetAliveMajorIDs()
 	for _, playerId in ipairs(alivePlayers) do
@@ -4499,17 +4545,17 @@ function TamarGameEraChanged(previousEraIndex, newEraIndex)
 			end
 
 			for _, momentTag in ipairs(momentList) do
-				local prevNum = player:GetProperty(TAMAR_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag) or 0;
+				-- local prevNum = player:GetProperty(TAMAR_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag) or 0;
 				local totalNum = player:GetProperty(PLAYER_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag) or 0;
-				local num = totalNum - prevNum;
-				print("格鲁吉亚 历史时刻", momentTag, prevNum, totalNum, num);
-				player:SetProperty(TAMAR_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag, totalNum);
+				-- local num = totalNum - prevNum;
+				-- print("格鲁吉亚 历史时刻", momentTag, prevNum, totalNum, num);
+				-- player:SetProperty(TAMAR_MOMENT_NUM_TAG .. 'MOMENT_CLASSIFICATION_' .. momentTag, totalNum);
 
 				if capitalPlot then
 					-- 判断是否是黄金时代
 					if Utils.PlayerHasHeroicGoldenAge(playerId) or Utils.PlayerHasGoldenAge(playerId) then
 						-- 黄金时代 设置参数
-						Utils.BinaryCompress(num, capitalPlot, 'HD_PLOT_BINARY_COMPRESS_TAMAR_' .. momentTag .. '_MOMENT');
+						Utils.BinaryCompress(totalNum, capitalPlot, 'HD_PLOT_BINARY_COMPRESS_TAMAR_' .. momentTag .. '_MOMENT');
 					else
 						-- 非黄金时代 归零参数
 						Utils.BinaryCompress(0, capitalPlot, 'HD_PLOT_BINARY_COMPRESS_TAMAR_' .. momentTag .. '_MOMENT');
@@ -4520,6 +4566,40 @@ function TamarGameEraChanged(previousEraIndex, newEraIndex)
 	end
 end
 Events.GameEraChanged.Add(TamarGameEraChanged)
+
+-- UB
+local TSIKHE_FROM_CITY_DEFENSE_STRENGTH_TRANSFER_PERCENTAGE = GlobalParameters.HD_TSIKHE_FROM_CITY_DEFENSE_STRENGTH_TRANSFER_PERCENTAGE or 0;
+function TsikheCityDefenseStrength(playerId, cityId)
+	local city = CityManager.GetCity(playerId, cityId);
+	if not city then return; end
+
+	local has = city:GetProperty('HD_CITY_HAS_TSIKHE') or 0;
+	if has == 0 then return; end
+
+	local district = city:GetDistricts():GetDistrictByIndex(0);
+	if district then
+		local amount = math.floor(district:GetDefenseStrength() + 0.5);
+		print("格鲁吉亚 要塞防御力 " .. Locale.Lookup(city:GetName()) .. amount);
+		amount = math.floor(amount * TSIKHE_FROM_CITY_DEFENSE_STRENGTH_TRANSFER_PERCENTAGE / 100);
+		print("格鲁吉亚 堡垒转产 " .. Locale.Lookup(city:GetName()) .. amount);
+
+		local plot = Map.GetPlot(city:GetX(), city:GetY());
+		if not plot then return; end
+		Utils.BinaryCompress(amount, plot, 'HD_PLOT_BINARY_COMPRESS_TSIKHE_FROM_CITY_DEFENSE_STRENGTH');
+	end
+end
+Events.CitySelectionChanged.Add(TsikheCityDefenseStrength);
+
+function TsikheRefreshAllCities(playerId)
+	local player = Players[playerId];
+	if not player then return; end
+
+	for _, city in player:GetCities():Members() do
+		TsikheCityDefenseStrength(playerId, city:GetID());
+	end
+end
+GameEvents.PlayerTurnStarted.Add(TsikheRefreshAllCities);
+GameEvents.OnPlayerTurnEnded.Add(TsikheRefreshAllCities);
 
 --------------------------------------------------------------
 -- Initialize

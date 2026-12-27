@@ -9,7 +9,7 @@ from Building_GreatWorks where GreatWorkSlotType = 'GREATWORKSLOT_MUSIC';
 insert or replace into Modifiers
 	(ModifierId,																							ModifierType,																		Permanent)
 select
-	'HD_SU_ZHI_PO_' || BuildingType || '_CULTURE_BONUS',			'MODIFIER_SINGLE_CITY_ADJUST_BUILDING_YIELD',		1
+	'HD_SU_ZHI_PO_' || BuildingType || '_CULTURE_BONUS',			'MODIFIER_BUILDING_YIELD_CHANGE',		1
 from Building_GreatWorks where GreatWorkSlotType = 'GREATWORKSLOT_MUSIC';
 
 insert or replace into ModifierArguments

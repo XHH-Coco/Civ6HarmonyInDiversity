@@ -45,6 +45,7 @@ insert or ignore into Types (Type, Kind) values
 	-- 格鲁吉亚虚拟/特色建筑
 	('BUILDING_HD_MARANI_CELLAR',	      															'KIND_BUILDING'),
 	('TRAIT_CIVILIZATION_BUILDING_HD_MARANI_CELLAR',									'KIND_TRAIT'),
+	('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',	      					'KIND_BUILDING'),
 	('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',	      						'KIND_BUILDING');
 
 insert or ignore into Buildings (BuildingType, Name, Description, TraitType, PrereqTech, PrereqCivic, PrereqDistrict,
@@ -71,16 +72,20 @@ insert or ignore into Building_GreatWorks (BuildingType, GreatWorkSlotType, NumS
 -- 虚拟建筑
 -- ==============================================================================================================================================
 insert or ignore into Buildings (BuildingType, Name, Cost, Maintenance, AdvisorType, MustPurchase, InternalOnly) values
-  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     'LOC_TRAIT_LEADER_RELIGION_CITY_STATES_NAME',  0, 0, 'ADVISOR_GENERIC', 1, 1);
+  ('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',  'LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME',  	0, 0, 'ADVISOR_GENERIC', 1, 1),
+  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     'LOC_TRAIT_LEADER_RELIGION_CITY_STATES_NAME',  		0, 0, 'ADVISOR_GENERIC', 1, 1);
 
 insert or ignore into Buildings_XP2 (BuildingType, Pillage) values
-  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     0);
+  ('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',   0),
+  ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     	0);
 
 insert or ignore into HD_DUMMY_BUILDINGS (BuildingType) values
+  ('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS'),
   ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
 
 insert or ignore into HD_Trait_Unique_Dummy_Buildings (TraitType, BuildingType) values
-  ('TRAIT_LEADER_RELIGION_CITY_STATES',    'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
+  ('TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',	'BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS'),
+  ('TRAIT_LEADER_RELIGION_CITY_STATES',    	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
 
 -- ==============================================================================================================================================
 insert or replace into Buildings (BuildingType, Name, Cost, Description, InternalOnly, OuterDefenseHitPoints) values
@@ -444,7 +449,6 @@ insert or ignore into BuildingReplaces
 	(CivUniqueBuildingType,												ReplacesBuildingType)
 values
 	('BUILDING_HD_MARANI_CELLAR',	'BUILDING_GRANARY'),
-	('BUILDING_HD_MARANI_CELLAR',	'BUILDING_WATER_MILL'),
 	('BUILDING_HD_WORLD_PARLIAMENT_HEADQUARTERS',	'BUILDING_HD_REGIONAL_COUNCIL_CENTER');
 
 -- 开启外交区则改为外交区建筑

@@ -1101,3 +1101,36 @@ insert or ignore into RequirementArguments (RequirementId, Name, Value)
 	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'PropertyName', 'HD_POLDER_PLOT_NEGA_' || YieldType from HD_Polder_YieldChanges where Amount < 0;
 insert or ignore into RequirementArguments (RequirementId, Name, Value)
 	select distinct 'REQUIRES_HD_PLOT_IS_' || YieldType || '_' || Amount || '_PROPERTY', 'PropertyMinimum', -Amount from HD_Polder_YieldChanges where Amount < 0;
+
+-------------------------------------------------------------------
+-- 格鲁吉亚
+-- 总魅力值为市中心建筑加产
+insert or ignore into BuildingModifiers (BuildingType, ModifierId) select
+	'BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS', 'HD_GEORGIA_' || BuildingType || '_' || YieldType || '_' || Exp
+from Building_YieldChanges, HD_Binary_Compress where Exp < 11
+  and BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_CITY_CENTER')
+  and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces where ReplacesBuildingType in (select BuildingType from Building_YieldChanges));
+
+insert or ignore into Modifiers (ModifierId, ModifierType, OwnerRequirementSetId) select
+	'HD_GEORGIA_' || BuildingType || '_' || YieldType || '_' || Exp, 'MODIFIER_BUILDING_YIELD_CHANGE', 'HD_PLOT_BINARY_COMPRESS_GEORGIA_CITY_TOTAL_APPEAL_' || Exp || '_REQUIREMENTS'
+from Building_YieldChanges, HD_Binary_Compress where Exp < 11
+  and BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_CITY_CENTER')
+  and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces where ReplacesBuildingType in (select BuildingType from Building_YieldChanges));
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_GEORGIA_' || BuildingType || '_' || YieldType || '_' || Exp, 'YieldType', YieldType
+from Building_YieldChanges, HD_Binary_Compress where Exp < 11
+  and BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_CITY_CENTER')
+  and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces where ReplacesBuildingType in (select BuildingType from Building_YieldChanges));
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_GEORGIA_' || BuildingType || '_' || YieldType || '_' || Exp, 'Amount', Amount
+from Building_YieldChanges, HD_Binary_Compress where Exp < 11
+  and BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_CITY_CENTER')
+  and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces where ReplacesBuildingType in (select BuildingType from Building_YieldChanges));
+
+insert or ignore into ModifierArguments (ModifierId, Name, Value) select
+	'HD_GEORGIA_' || BuildingType || '_' || YieldType || '_' || Exp, 'BuildingType', BuildingType
+from Building_YieldChanges, HD_Binary_Compress where Exp < 11
+  and BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_CITY_CENTER')
+  and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces where ReplacesBuildingType in (select BuildingType from Building_YieldChanges));

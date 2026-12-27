@@ -1391,6 +1391,13 @@ insert or ignore into ModifierArguments (ModifierId, Name, Value) select
 	'HD_GEORGIA_' || BuildingType || '_APPEAL', 'Amount', 1
 from Buildings where OuterDefenseHitPoints is not NULL and BuildingType not in (select CivUniqueBuildingType from BuildingReplaces);
 
+-- 总魅力值为市中心建筑加产
+insert or ignore into HD_Binary_Compress_Keys (Key, MaxExp) values
+	('HD_PLOT_BINARY_COMPRESS_GEORGIA_CITY_TOTAL_APPEAL',	10);
+
+insert or replace into GlobalParameters (Name, Value) values
+  ('HD_GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE',	10);
+
 -- 建造者可以种植资源
 insert or ignore into TraitModifiers (TraitType, ModifierId) select
 	'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS', 'HD_GEORGIA_BUILDER_ABILITY'
@@ -3088,7 +3095,7 @@ from IkandaBuildings left outer join IkandaYields;
 insert or replace into Modifiers
 	(ModifierId,										ModifierType)
 select
-	'HD_IKANDA_' || BuildingType || '_' || YieldType,	'MODIFIER_SINGLE_CITY_ADJUST_BUILDING_YIELD'
+	'HD_IKANDA_' || BuildingType || '_' || YieldType,	'MODIFIER_BUILDING_YIELD_CHANGE'
 from IkandaBuildings left outer join IkandaYields;
 
 insert or replace into ModifierArguments

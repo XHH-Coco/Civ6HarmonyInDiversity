@@ -226,7 +226,21 @@ function GetCityPlots(playerId, cityId)
   end
   return {};
 end
-Utils.GetCityPlots = GetCityPlots
+Utils.GetCityPlots = GetCityPlots;
+
+-- 获取城市单元格总魅力值
+local function GetCityTotalAppeal(playerId, cityId)
+  local cityPlots = Utils.GetCityPlots(playerId, cityId);
+  local amount = 0;
+  for _, plotId in pairs(cityPlots) do
+    local plot = Map.GetPlotByIndex(plotId);
+    if plot then
+      amount = amount + plot:GetAppeal();
+    end
+  end
+  return amount;
+end
+Utils.GetCityTotalAppeal = GetCityTotalAppeal;
 
 -- 城市购买单元格
 function CityPurchasePlot(playerId, cityId, x, y)
@@ -1402,3 +1416,11 @@ local function GetCulturalProgress(playerId, civicId)
   end
 end
 Utils.GetCulturalProgress = GetCulturalProgress;
+
+-- 获取单元格产出
+local function GetPlotYield(x, y, yieldIndex)
+  local plot = Map.GetPlot(x, y);
+  if not plot then return 0; end
+  return plot:GetYield(yieldIndex);
+end
+Utils.GetPlotYield = GetPlotYield;
