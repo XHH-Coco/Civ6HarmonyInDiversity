@@ -58,6 +58,11 @@ insert or replace into EnglishText (Tag, Text) values
   ("LOC_05003a81c381411c8aec4759bd0c0ec4", "[COLOR:ResFaithLabelCS][Mechanism Fix][ENDCOLOR] Great Work Lag Fix"),
   ("LOC_2789f86dacae497294c5e365f117eacb", "[COLOR:ResFaithLabelCS][Mechanism Fix][ENDCOLOR] Policy Obsolescence Tweaks"),
   ("LOC_00000000FDC7F40AF2D2DA4A5407A33A", "[COLOR:ResFaithLabelCS][Mechanism Fix][ENDCOLOR] No wait for Pantheon"),
+  ("LOC_b7db378412e5484794afd82f02d88b6d", "[COLOR:ResFaithLabelCS][Mechanism Fix][ENDCOLOR] Base Game Bug Fixes"),
+  ("LOC_943f27a78a7b4cbcaac50496de1c119a", "[COLOR:ResFaithLabelCS][Mechanism Fix][ENDCOLOR] c6se Plugin Bridge"),
+  ("LOC_7598d7cd22e847569794d38aee9c9743", "[COLOR:64,224,208,255][Performance][ENDCOLOR] Civ6 Performance (Compatible)"),
+  ("LOC_cc967a9a8d4c47c1963d18bcd27b37a2", "[COLOR:64,224,208,255][Performance][ENDCOLOR] Civ6 Performance (Full)"),
+  ("LOC_1d8b4ecd5e2141bfb5f8a4b3355ee97c", "[COLOR:160,190,255,255][Data Analysis][ENDCOLOR] Game Data Recorder"),
   ("LOC_7d155dc34a944923a306d8fd40fb0003", "[COLOR:ResScienceLabelCS][Civs & Leaders][ENDCOLOR][ICON_GREATPERSON] Australian Rework"),
   ("LOC_d3cbeba52100475d8c4774573c80d406", "[COLOR:ResScienceLabelCS][Civs & Leaders][ENDCOLOR][ICON_GREATPERSON] France: Charlemagne"),
   ("LOC_ff430ab554c14dae8f946d4c55cfefa5", "[COLOR:ResScienceLabelCS][Civs & Leaders][ENDCOLOR][ICON_GREATPERSON] Germany: Charlemagne"),
@@ -119,6 +124,7 @@ insert or replace into EnglishText (Tag, Text) values
   ("LOC_8446e6e97703434dba100bd70a291d28", "[COLOR:255,102,178,255][UI][ENDCOLOR] Tech Civic Progress Plus"),
   ("LOC_ae166b3bfe6b48488a66a48d91bc2966", "[COLOR:255,102,178,255][UI][ENDCOLOR] Notifications Clear Button"),
   ("LOC_60092bddce394319aef6baea505c7c45", "[COLOR:255,102,178,255][UI][ENDCOLOR] Better Civ Selection Screen"),
+  ("LOC_ffb2ddfbbc944f38bed35cb48ac7bd58", "[COLOR:255,102,178,255][UI][ENDCOLOR] Policy Card Yields"),
   ("LOC_b8fb5dd4d2da4a7196c0858913f9c610", "[COLOR:Civ6Red][Cheat][ENDCOLOR] Cheat Map Editor"),
   ("LOC_f1e02dd36a9447c4a2d71d5219d8a40e", "[COLOR:Civ6Red][Cheat][ENDCOLOR] Cheat Menu Panel");
 
@@ -183,6 +189,11 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_05003a81c381411c8aec4759bd0c0ec4", "[COLOR:ResFaithLabelCS]【机制修复】[ENDCOLOR]巨作过回合卡顿修复"),
   ("zh_Hans_CN", "LOC_2789f86dacae497294c5e365f117eacb", "[COLOR:ResFaithLabelCS]【机制修复】[ENDCOLOR]政策卡过期修复"),
   ("zh_Hans_CN", "LOC_00000000FDC7F40AF2D2DA4A5407A33A", "[COLOR:ResFaithLabelCS]【机制修复】[ENDCOLOR]万神殿不排队"),
+  ("zh_Hans_CN", "LOC_b7db378412e5484794afd82f02d88b6d", "[COLOR:ResFaithLabelCS]【机制修复】[ENDCOLOR]原版bug修复"),
+  ("zh_Hans_CN", "LOC_943f27a78a7b4cbcaac50496de1c119a", "[COLOR:ResFaithLabelCS]【机制修复】[ENDCOLOR]c6se 插件桥接"),
+  ("zh_Hans_CN", "LOC_7598d7cd22e847569794d38aee9c9743", "[COLOR:64,224,208,255]【性能优化】[ENDCOLOR]文明6性能优化（兼容版）"),
+  ("zh_Hans_CN", "LOC_cc967a9a8d4c47c1963d18bcd27b37a2", "[COLOR:64,224,208,255]【性能优化】[ENDCOLOR]文明6性能优化（完整版）"),
+  ("zh_Hans_CN", "LOC_1d8b4ecd5e2141bfb5f8a4b3355ee97c", "[COLOR:160,190,255,255]【数据分析】[ENDCOLOR]对局数据记录"),
   ("zh_Hans_CN", "LOC_7d155dc34a944923a306d8fd40fb0003", "[COLOR:ResScienceLabelCS]【文明领袖】[ENDCOLOR][ICON_GREATPERSON] 澳大利亚重置"),
   ("zh_Hans_CN", "LOC_d3cbeba52100475d8c4774573c80d406", "[COLOR:ResScienceLabelCS]【文明领袖】[ENDCOLOR][ICON_GREATPERSON] 法国：查理曼"),
   ("zh_Hans_CN", "LOC_ff430ab554c14dae8f946d4c55cfefa5", "[COLOR:ResScienceLabelCS]【文明领袖】[ENDCOLOR][ICON_GREATPERSON] 德国：查理曼"),
@@ -244,5 +255,6 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_8446e6e97703434dba100bd70a291d28", "[COLOR:255,102,178,255]【界面优化】[ENDCOLOR]详细科文进度显示"),
   ("zh_Hans_CN", "LOC_ae166b3bfe6b48488a66a48d91bc2966", "[COLOR:255,102,178,255]【界面优化】[ENDCOLOR]通知栏消息快速清理"),
   ("zh_Hans_CN", "LOC_60092bddce394319aef6baea505c7c45", "[COLOR:255,102,178,255]【界面优化】[ENDCOLOR]更好的文明选择界面"),
+  ("zh_Hans_CN", "LOC_ffb2ddfbbc944f38bed35cb48ac7bd58", "[COLOR:255,102,178,255]【界面优化】[ENDCOLOR]政策卡产出显示补全"),
   ("zh_Hans_CN", "LOC_b8fb5dd4d2da4a7196c0858913f9c610", "[COLOR:Civ6Red]【作弊工具】[ENDCOLOR]地图修改作弊器"),
   ("zh_Hans_CN", "LOC_f1e02dd36a9447c4a2d71d5219d8a40e", "[COLOR:Civ6Red]【作弊工具】[ENDCOLOR]常用作弊菜单");
