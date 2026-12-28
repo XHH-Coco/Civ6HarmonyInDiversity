@@ -176,13 +176,13 @@ function RefreshCitySpecialistData(playerId, cityId)
       -- 计算专家产出
       for YieldType, YieldData in pairs(data.YieldMap) do
         local amount = totalData.Yields[YieldType] or 0;
-        amount = amount + (YieldData.BaseAmount + YieldData.ExtraAmount) * YieldData.ScalingFactor - YieldData.BaseAmount;
+        amount = amount + ((YieldData.BaseAmount + YieldData.ExtraAmount) * YieldData.ScalingFactor - YieldData.BaseAmount) * data.WorkerAmount;
         totalData.Yields[YieldType] = amount;
       end
       -- 计算专家伟人点
       for GreatPersonClassType, GPPData in pairs(data.GPPMap) do
         local amount = totalData.GPPs[GreatPersonClassType] or 0;
-        amount = amount + (GPPData.BaseAmount + GPPData.ExtraAmount) * GPPData.ScalingFactor - GPPData.BaseAmount;
+        amount = amount + ((GPPData.BaseAmount + GPPData.ExtraAmount) * GPPData.ScalingFactor - GPPData.BaseAmount) * data.WorkerAmount;
         totalData.GPPs[GreatPersonClassType] = amount;
       end
     end
