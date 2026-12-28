@@ -11,27 +11,31 @@ insert or replace into EnglishText (Tag, Text) values
 	("LOC_CIV_EXTENSION_NAME",       		 "HD Civilization Extensions"),
 	("LOC_ART_RESOURCES_NAME",       		 "HD Art Resources"),
 	("LOC_HD_UI_MODS_NAME",              "HD UI Optimization"),
+	("LOC_HD_PERFORMANCE_MODS_NAME",     "HD Performance"),
+	("LOC_HD_DATA_MODS_NAME",            "HD Data Analysis"),
 
 	("LOC_HD_FULL_MODS_NAME",            "HD Full Set"),
 	("LOC_HD_OPTIONAL_MODS_NAME",        "HD Optional Set"),
 	("LOC_OFFICIAL_SCENARIO_NAME",       "Official Scenario (Recommended to disable)"),
 	("LOC_HD_NON_COMPATIBLE_MODS_NAME",  "HD Known [COLOR_Red]NOT Compatible[ENDCOLOR]"),
 	
-	("LOC_FF16_NUMOF_CUSTOM_FILTERS",           "14"),
+	("LOC_FF16_NUMOF_CUSTOM_FILTERS",           "16"),
 	("LOC_FF16_CUSTOM_FILTER_1",                "{LOC_HD_CORE_MODS_NAME};{LOC_HD_CORE_MODS_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_2",                "{LOC_HD_NECESSARY_PREREQ_NAME};{LOC_HD_NECESSARY_PREREQ_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_3",                "{LOC_DISTRICTS_EXTENSION_NAME};{LOC_DISTRICTS_EXTENSION_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_4",                "{LOC_WONDERS_MODS_NAME};{LOC_WONDERS_MODS_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_5",                "{LOC_ECOLOGY_EXTENSION_NAME};{LOC_ECOLOGY_EXTENSION_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_6",                "{LOC_CONTENT_EXTENSION_NAME};{LOC_CONTENT_EXTENSION_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_7",                "{LOC_MECHANISM_FIX_NAME};{LOC_MECHANISM_FIX_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_7",                "{LOC_MECHANISM_FIX_NAME};{LOC_MECHANISM_FIX_LIST},{LOC_MECHANISM_FIX_DLL_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_8",                "{LOC_CIV_EXTENSION_NAME};{LOC_CIV_EXTENSION_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_9",                "{LOC_ART_RESOURCES_NAME};{LOC_ART_RESOURCES_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_10",               "{LOC_HD_UI_MODS_NAME};{LOC_HD_UI_MODS_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_11",               "{LOC_HD_FULL_MODS_NAME};{LOC_HD_FULL_MODS_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_12",               "{LOC_HD_OPTIONAL_MODS_NAME};{LOC_HD_OPTIONAL_MODS_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_13",               "{LOC_OFFICIAL_SCENARIO_NAME};{LOC_OFFICIAL_SCENARIO_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_14",               "{LOC_HD_NON_COMPATIBLE_MODS_NAME};{LOC_HD_NON_COMPATIBLE_MODS_LIST}");
+	("LOC_FF16_CUSTOM_FILTER_11",               "{LOC_HD_PERFORMANCE_MODS_NAME};{LOC_HD_PERFORMANCE_MODS_LIST},{LOC_HD_PERFORMANCE_DLL_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_12",               "{LOC_HD_DATA_MODS_NAME};{LOC_HD_DATA_MODS_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_13",               "{LOC_HD_FULL_MODS_NAME};{LOC_HD_FULL_MODS_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_14",               "{LOC_HD_OPTIONAL_MODS_NAME};{LOC_HD_OPTIONAL_MODS_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_15",               "{LOC_OFFICIAL_SCENARIO_NAME};{LOC_OFFICIAL_SCENARIO_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_16",               "{LOC_HD_NON_COMPATIBLE_MODS_NAME};{LOC_HD_NON_COMPATIBLE_MODS_LIST}");
 
 -- Language: zh_Hans_CN
 insert or replace into LocalizedText (Language, Tag, Text) values
@@ -45,6 +49,8 @@ insert or replace into LocalizedText (Language, Tag, Text) values
 	("zh_Hans_CN",  "LOC_CIV_EXTENSION_NAME",       	  "和而不同：文明拓展"),
 	("zh_Hans_CN",  "LOC_ART_RESOURCES_NAME",       	  "和而不同：美术资源"),
 	("zh_Hans_CN",  "LOC_HD_UI_MODS_NAME",              "和而不同：界面优化"),
+	("zh_Hans_CN",  "LOC_HD_PERFORMANCE_MODS_NAME",     "和而不同：性能优化"),
+	("zh_Hans_CN",  "LOC_HD_DATA_MODS_NAME",            "和而不同：数据分析"),
 
 	("zh_Hans_CN",  "LOC_HD_FULL_MODS_NAME",            "和而不同：全集"),
 	("zh_Hans_CN",  "LOC_HD_OPTIONAL_MODS_NAME",        "和而不同：可选集"),
@@ -155,6 +161,11 @@ insert or replace into EnglishText (Tag, Text) values
 		2789f86d-acae-4972-94c5-e365f117eacb,
 		00000000-FDC7-F40A-F2D2-DA4A5407A33A
 	"),
+	-- 机制修复：带 DLL 的模组（只进可选集，不进全集）
+	("LOC_MECHANISM_FIX_DLL_LIST", "
+		b7db3784-12e5-4847-94af-d82f02d88b6d,
+		943f27a7-8a7b-4cbc-aac5-0496de1c119a
+	"),
 	-- 文明拓展
 	("LOC_CIV_EXTENSION_LIST", "
 		7d155dc3-4a94-4923-a306-d8fd40fb0003,
@@ -223,7 +234,20 @@ insert or replace into EnglishText (Tag, Text) values
 		6a18ae19-df93-4322-a3d5-33c5a5087b36,
 		8446e6e9-7703-434d-ba10-0bd70a291d28,
 		ae166b3b-fe6b-4848-8a66-a48d91bc2966,
-		60092bdd-ce39-4319-aef6-baea505c7c45
+		60092bdd-ce39-4319-aef6-baea505c7c45,
+		ffb2ddfb-bc94-4f38-bed3-5cb48ac7bd58
+	"),
+	-- 性能优化：兼容版（不带 DLL，进全集）
+	("LOC_HD_PERFORMANCE_MODS_LIST", "
+		7598d7cd-22e8-4756-9794-d38aee9c9743
+	"),
+	-- 性能优化：完整版（带 DLL，只进可选集，不进全集）
+	("LOC_HD_PERFORMANCE_DLL_LIST", "
+		cc967a9a-8d4c-47c1-963d-18bcd27b37a2
+	"),
+	-- 数据分析（带 DLL，只进可选集，不进全集）
+	("LOC_HD_DATA_MODS_LIST", "
+		1d8b4ecd-5e21-41bf-b5f8-a4b3355ee97c
 	"),
 	-- 可选集
 	("LOC_HD_OPTIONAL_MODS_LIST", "
@@ -254,7 +278,10 @@ insert or replace into EnglishText (Tag, Text) values
 		de7af20f-843f-4a69-b32a-136af6fb2115,
 		be5b6091-8219-4d62-8b75-e2492adbccd8,
 		473fa987-2dee-44d7-bfc7-5bcfd69b8784,
-		5b14c25c-0b9c-4f03-b22b-4c744bc8f9ea
+		5b14c25c-0b9c-4f03-b22b-4c744bc8f9ea,
+		{LOC_MECHANISM_FIX_DLL_LIST},
+		{LOC_HD_PERFORMANCE_DLL_LIST},
+		{LOC_HD_DATA_MODS_LIST}
 	"),
 	-- 全集
 	("LOC_HD_FULL_MODS_LIST", "
@@ -267,7 +294,8 @@ insert or replace into EnglishText (Tag, Text) values
 		{LOC_MECHANISM_FIX_LIST},
 		{LOC_CIV_EXTENSION_LIST},
 		{LOC_ART_RESOURCES_LIST},
-		{LOC_HD_UI_MODS_LIST}
+		{LOC_HD_UI_MODS_LIST},
+		{LOC_HD_PERFORMANCE_MODS_LIST}
 	"),
 	-- 不兼容
 	("LOC_HD_NON_COMPATIBLE_MODS_LIST", "
