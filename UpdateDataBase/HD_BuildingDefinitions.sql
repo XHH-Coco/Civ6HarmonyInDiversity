@@ -84,7 +84,6 @@ insert or ignore into HD_DUMMY_BUILDINGS (BuildingType) values
   ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
 
 insert or ignore into HD_Trait_Unique_Dummy_Buildings (TraitType, BuildingType) values
-  ('TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',	'BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS'),
   ('TRAIT_LEADER_RELIGION_CITY_STATES',    	'BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
 
 -- ==============================================================================================================================================

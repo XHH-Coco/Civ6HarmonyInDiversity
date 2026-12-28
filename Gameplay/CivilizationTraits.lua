@@ -4422,6 +4422,7 @@ Events.GovernorAppointed.Add(HolyRomanEmperorGovernorAppointed);
 -- UA
 -- 城市总魅力值给市中心建筑加产
 local GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE = GlobalParameters.HD_GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE or 0;
+local	BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_INFO = GameInfo.Buildings['BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS'];
 function GeorgiaCityTotalAppeal(playerId, cityId)
 	local city = CityManager.GetCity(playerId, cityId);
 	if not city then return; end
@@ -4430,6 +4431,12 @@ function GeorgiaCityTotalAppeal(playerId, cityId)
 	print("格鲁吉亚 城市总魅力 " .. Locale.Lookup(city:GetName()) .. amount);
 	amount = math.floor(math.max(0, amount) * GEORGIA_CITY_TOTAL_APPEAL_TRANSFER_PERCENTAGE / 100);
 	print("格鲁吉亚 市中心建筑加产 " .. Locale.Lookup(city:GetName()) .. amount);
+
+	-- 首次判定 建造虚拟建筑
+	if BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_INFO and not city:GetBuildings():HasBuilding(BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_INFO.Index) then
+		city:GetBuildQueue():CreateBuilding(BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_INFO.Index);
+		print("建造虚拟建筑：" .. Locale.Lookup(BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_INFO.Name));
+	end
 
 	local plot = Map.GetPlot(city:GetX(), city:GetY());
 	if not plot then return; end
