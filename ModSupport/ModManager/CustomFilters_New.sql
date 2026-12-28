@@ -26,11 +26,11 @@ insert or replace into EnglishText (Tag, Text) values
 	("LOC_FF16_CUSTOM_FILTER_4",                "{LOC_WONDERS_MODS_NAME};{LOC_WONDERS_MODS_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_5",                "{LOC_ECOLOGY_EXTENSION_NAME};{LOC_ECOLOGY_EXTENSION_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_6",                "{LOC_CONTENT_EXTENSION_NAME};{LOC_CONTENT_EXTENSION_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_7",                "{LOC_MECHANISM_FIX_NAME};{LOC_MECHANISM_FIX_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_7",                "{LOC_MECHANISM_FIX_NAME};{LOC_MECHANISM_FIX_LIST},{LOC_MECHANISM_FIX_DLL_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_8",                "{LOC_CIV_EXTENSION_NAME};{LOC_CIV_EXTENSION_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_9",                "{LOC_ART_RESOURCES_NAME};{LOC_ART_RESOURCES_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_10",               "{LOC_HD_UI_MODS_NAME};{LOC_HD_UI_MODS_LIST}"),
-	("LOC_FF16_CUSTOM_FILTER_11",               "{LOC_HD_PERFORMANCE_MODS_NAME};{LOC_HD_PERFORMANCE_MODS_LIST}"),
+	("LOC_FF16_CUSTOM_FILTER_11",               "{LOC_HD_PERFORMANCE_MODS_NAME};{LOC_HD_PERFORMANCE_MODS_LIST},{LOC_HD_PERFORMANCE_DLL_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_12",               "{LOC_HD_DATA_MODS_NAME};{LOC_HD_DATA_MODS_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_13",               "{LOC_HD_FULL_MODS_NAME};{LOC_HD_FULL_MODS_LIST}"),
 	("LOC_FF16_CUSTOM_FILTER_14",               "{LOC_HD_OPTIONAL_MODS_NAME};{LOC_HD_OPTIONAL_MODS_LIST}"),
@@ -159,7 +159,10 @@ insert or replace into EnglishText (Tag, Text) values
 		850b838e-bb79-49ee-b61e-e71ee75296f9,
 		05003a81-c381-411c-8aec-4759bd0c0ec4,
 		2789f86d-acae-4972-94c5-e365f117eacb,
-		00000000-FDC7-F40A-F2D2-DA4A5407A33A,
+		00000000-FDC7-F40A-F2D2-DA4A5407A33A
+	"),
+	-- 机制修复：带 DLL 的模组（只进可选集，不进全集）
+	("LOC_MECHANISM_FIX_DLL_LIST", "
 		b7db3784-12e5-4847-94af-d82f02d88b6d,
 		943f27a7-8a7b-4cbc-aac5-0496de1c119a
 	"),
@@ -234,12 +237,15 @@ insert or replace into EnglishText (Tag, Text) values
 		60092bdd-ce39-4319-aef6-baea505c7c45,
 		ffb2ddfb-bc94-4f38-bed3-5cb48ac7bd58
 	"),
-	-- 性能优化（两个版本只能启用一个，所以不放进全集；可选集只放完整版）
+	-- 性能优化：兼容版（不带 DLL，进全集）
 	("LOC_HD_PERFORMANCE_MODS_LIST", "
-		7598d7cd-22e8-4756-9794-d38aee9c9743,
+		7598d7cd-22e8-4756-9794-d38aee9c9743
+	"),
+	-- 性能优化：完整版（带 DLL，只进可选集，不进全集）
+	("LOC_HD_PERFORMANCE_DLL_LIST", "
 		cc967a9a-8d4c-47c1-963d-18bcd27b37a2
 	"),
-	-- 数据分析（开发和测试用，不放进全集，放进可选集）
+	-- 数据分析（带 DLL，只进可选集，不进全集）
 	("LOC_HD_DATA_MODS_LIST", "
 		1d8b4ecd-5e21-41bf-b5f8-a4b3355ee97c
 	"),
@@ -273,11 +279,9 @@ insert or replace into EnglishText (Tag, Text) values
 		be5b6091-8219-4d62-8b75-e2492adbccd8,
 		473fa987-2dee-44d7-bfc7-5bcfd69b8784,
 		5b14c25c-0b9c-4f03-b22b-4c744bc8f9ea,
-		b7db3784-12e5-4847-94af-d82f02d88b6d,
-		943f27a7-8a7b-4cbc-aac5-0496de1c119a,
-		ffb2ddfb-bc94-4f38-bed3-5cb48ac7bd58,
-		cc967a9a-8d4c-47c1-963d-18bcd27b37a2,
-		1d8b4ecd-5e21-41bf-b5f8-a4b3355ee97c
+		{LOC_MECHANISM_FIX_DLL_LIST},
+		{LOC_HD_PERFORMANCE_DLL_LIST},
+		{LOC_HD_DATA_MODS_LIST}
 	"),
 	-- 全集
 	("LOC_HD_FULL_MODS_LIST", "
@@ -290,7 +294,8 @@ insert or replace into EnglishText (Tag, Text) values
 		{LOC_MECHANISM_FIX_LIST},
 		{LOC_CIV_EXTENSION_LIST},
 		{LOC_ART_RESOURCES_LIST},
-		{LOC_HD_UI_MODS_LIST}
+		{LOC_HD_UI_MODS_LIST},
+		{LOC_HD_PERFORMANCE_MODS_LIST}
 	"),
 	-- 不兼容
 	("LOC_HD_NON_COMPATIBLE_MODS_LIST", "
