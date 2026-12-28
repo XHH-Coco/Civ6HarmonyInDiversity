@@ -1884,6 +1884,7 @@
       <File>Gameplay/BinaryCompress.lua</File>
       <File>Gameplay/UnitAbilities.lua</File>
       <File>Gameplay/ResourceClassification.lua</File>
+      <File>Gameplay/MapRegionResources.lua</File>
       <File>Gameplay/Governors.lua</File>
     </AddGameplayScripts>
     <AddGameplayScripts id="DL_Scripts_Gameplay_Late" criteria="Expansion2">
@@ -2404,6 +2405,7 @@
     <File>Gameplay/RegionalYields.lua</File>
     <File>Gameplay/SpecialistYields.lua</File>
     <File>Gameplay/ResourceClassification.lua</File>
+    <File>Gameplay/MapRegionResources.lua</File>
     <File>Gameplay/Governors.lua</File>
 
     <!-- UI Overwrites -->
