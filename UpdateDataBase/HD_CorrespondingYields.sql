@@ -162,3 +162,25 @@ insert or ignore into AllianceCorrespondingGPP_HD (AllianceType, GreatPersonClas
   ('ALLIANCE_CULTURAL',   'GREAT_PERSON_CLASS_MUSICIAN',      1),
   ('ALLIANCE_MILITARY',   'GREAT_PERSON_CLASS_GENERAL',       1),
   ('ALLIANCE_MILITARY',   'GREAT_PERSON_CLASS_ADMIRAL',       1);
+
+-- 建筑对应产出
+create table if not exists BuildingCorrespondingYieldType_HD(
+  BuildingType        TEXT    not NULL,
+  YieldType           TEXT    not NULL,
+  Amount              INT     DEFAULT 1,
+  UniqueReplication   BOOLEAN DEFAULT 0,
+  PrereqDistrict      TEXT    DEFAULT NULL,
+PRIMARY KEY('BuildingType'));
+
+insert or ignore into BuildingCorrespondingYieldType_HD (BuildingType, YieldType, Amount, UniqueReplication, PrereqDistrict) values
+  ('BUILDING_PALACE',             'YIELD_PRODUCTION', 1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_MONUMENT',           'YIELD_CULTURE',    1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_GRANARY',            'YIELD_FOOD',       1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_WATER_MILL',         'YIELD_PRODUCTION', 1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_NILOMETER_HD',       'YIELD_SCIENCE',    1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_HD_TABLES_OF_LAW',   'YIELD_CULTURE',    1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_HD_POLICE_STATION',  'YIELD_PRODUCTION', 1, 0, 'DISTRICT_CITY_CENTER'),
+  -- UB
+  ('BUILDING_TSIKHE',             'YIELD_FAITH',      1, 0, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_PALGUM',             'YIELD_PRODUCTION', 1, 1, 'DISTRICT_CITY_CENTER'),
+  ('BUILDING_HD_MARANI_CELLAR',   'YIELD_FOOD',       1, 1, 'DISTRICT_CITY_CENTER');

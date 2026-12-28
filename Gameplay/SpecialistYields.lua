@@ -1,21 +1,25 @@
 Utils = ExposedMembers.DLHD.Utils;
 
 -- 专家产出 固定值 (只支持正值)
-local SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_';
-local PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_';
-local PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG = 'HD_PLAYER_ALL_SPECIALIST_YIELD_BONUS_';
+local SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_'; -- 单城某个区域某项产出
+local PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_'; -- 境内某个区域某项产出
+local PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG = 'HD_PLAYER_ALL_SPECIALIST_YIELD_BONUS_'; -- 境内所有区域某项产出
 -- 专家产出 百分比
-local SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_';
-local PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_';
-local PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_TAG = 'HD_PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_';
+local SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_'; -- 单城某个区域某项产出
+local PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_'; -- 境内某个区域某项产出
+local PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_TAG = 'HD_PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_'; -- 境内所有区域某项产出
+local CITY_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG = 'HD_CITY_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR';  -- 单城所有区域全部产出
+local PLAYER_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG = 'HD_PLAYER_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR'; -- 境内所有区域全部产出
 -- 专家伟人点 固定值 (只支持正值)
-local SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_';
-local PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_';
-local PLAYER_ALL_SPECIALIST_GPP_BONUS_TAG = 'HD_PLAYER_ALL_SPECIALIST_GPP_BONUS_';
+local SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_'; -- 单城某个区域某项伟人点
+local PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_'; -- 境内某个区域某项伟人点
+local PLAYER_ALL_SPECIALIST_GPP_BONUS_TAG = 'HD_PLAYER_ALL_SPECIALIST_GPP_BONUS_'; -- 境内所有区域某项伟人点
 -- 专家伟人点 百分比
-local SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_';
-local PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_';
-local PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_TAG = 'HD_PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_';
+local SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_'; -- 单城某个区域某项伟人点
+local PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_'; -- 境内某个区域某项伟人点
+local PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_TAG = 'HD_PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_'; -- 境内所有区域某项伟人点
+local CITY_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG = 'HD_CITY_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR';  -- 单城所有区域全部伟人点
+local PLAYER_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG = 'HD_PLAYER_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR'; -- 境内所有区域全部伟人点
 -- 二进制键
 local PLOT_BINARY_COMPRESS_YIELD_TAG = 'HD_PLOT_BINARY_COMPRESS_SPECIALIST_YIELD_';
 local PLOT_BINARY_COMPRESS_GPP_TAG = 'HD_PLOT_BINARY_COMPRESS_SPECIALIST_GPP_';
@@ -80,14 +84,16 @@ function GetDistrictSpecialistData(district)
     yieldData.BaseAmount = Utils.GetPlotYield(plot:GetX(), plot:GetY(), row.Index);
     -- 获取额外产出/每人
     local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local extra2 = city:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local extra3 = city:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
+    local extra2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
+    local extra3 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
     yieldData.ExtraAmount = math.max(0, extra1 + extra2 + extra3);
     -- 获取百分比
     local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local scalingFactor2 = city:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local scalingFactor3 = city:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. row.YieldType) or 0;
-    yieldData.ScalingFactor = math.max(0, 1 + scalingFactor1 + scalingFactor2 + scalingFactor3);
+    local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
+    local scalingFactor3 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. row.YieldType) or 0;
+    local scalingFactor4 = city:GetProperty(CITY_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG) or 0;
+    local scalingFactor5 = player:GetProperty(PLAYER_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG) or 0;
+    yieldData.ScalingFactor = math.max(0, 1 + scalingFactor1 + scalingFactor2 + scalingFactor3 + scalingFactor4 + scalingFactor5);
 
     data.YieldMap[row.YieldType] = yieldData;
 
@@ -118,14 +124,16 @@ function GetDistrictSpecialistData(district)
     local GPPData = data.GPPMap[row.GreatPersonClassType] or {BaseAmount = 0};
     -- 获取额外伟人点/每人
     local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
-    local extra2 = city:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
-    local extra3 = city:GetProperty(PLAYER_ALL_SPECIALIST_GPP_BONUS_TAG .. row.GreatPersonClassType) or 0;
+    local extra2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
+    local extra3 = player:GetProperty(PLAYER_ALL_SPECIALIST_GPP_BONUS_TAG .. row.GreatPersonClassType) or 0;
     GPPData.ExtraAmount = math.max(0, extra1 + extra2 + extra3);
     -- 获取百分比
     local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
-    local scalingFactor2 = city:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
-    local scalingFactor3 = city:GetProperty(PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_TAG .. row.GreatPersonClassType) or 0;
-    GPPData.ScalingFactor = math.max(0, 1 + scalingFactor1 + scalingFactor2 + scalingFactor3);
+    local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
+    local scalingFactor3 = player:GetProperty(PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_TAG .. row.GreatPersonClassType) or 0;
+    local scalingFactor4 = city:GetProperty(CITY_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG) or 0;
+    local scalingFactor5 = player:GetProperty(PLAYER_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG) or 0;
+    GPPData.ScalingFactor = math.max(0, 1 + scalingFactor1 + scalingFactor2 + scalingFactor3 + scalingFactor4 + scalingFactor5);
 
     data.GPPMap[row.GreatPersonClassType] = GPPData;
 

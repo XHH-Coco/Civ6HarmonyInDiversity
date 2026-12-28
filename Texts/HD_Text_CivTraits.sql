@@ -495,7 +495,7 @@ values
 -- 格鲁吉亚
 -- =====================================================================================================================================
 	("LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME",          			 				"God's Backyard"),
-	("LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          			"Each tier of walls provides +1 Appeal to all plots in the city. Each 10 total Appeal of all plots within the city provides +1 base yields to City Center buildings. Builders can consume 1 [ICON_MOVEMENT] Movement to plant a random Brewing resource in a plot adjacent to fresh water or Hydraulic facilities."),
+	("LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          			"Each tier of walls provides +1 Appeal to all plots in the city. Each 10 total Appeal of all plots within the city provides +1 corresponding yield to City Center buildings. Builders can consume 1 [ICON_MOVEMENT] Movement to plant a random Brewing resource in a plot adjacent to fresh water or Hydraulic facilities."),
 	("LOC_ABILITY_HD_GEORGIA_BUILDER_GROW_PLANTS_DESCRIPTION",        			"Can consume 1 [ICON_MOVEMENT] Movement to plant a random Brewing resource in a plot adjacent to fresh water or Hydraulic facilities."),
 	("LOC_GEORGIA_BUILDER_GROW_PLANTS_TOOLTIP",        							 				"Plant Brewing Resources[NEWLINE][NEWLINE]Remaining times of planting: {1_Num} {1_Num : plural 1?time; other?times;}."),
 	("LOC_GEORGIA_BUILDER_GROW_PLANTS_DISABLED",        							 			"[COLOR:Red]Must plant in a plot adjacent to fresh water or Hydraulic facilities.[ENDCOLOR]"),
@@ -1127,7 +1127,7 @@ values
 -- 格鲁吉亚
 -- =====================================================================================================================================
 	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME",          			 "上帝的后花园"),
-	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          "每级城墙为所在城市的单元格+1魅力。城市境内每10点总魅力值使市中心建筑的基础产出+1。建造者可以消耗1点 [ICON_MOVEMENT] 移动力在相邻淡水或水利工程的单元格种植一种随机的酿造资源。"),
+	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_DESCRIPTION",          "每级城墙为所在城市的单元格+1魅力。城市境内每10点总魅力值为市中心建筑+1对应产出。建造者可以消耗1点 [ICON_MOVEMENT] 移动力在相邻淡水或水利工程的单元格种植一种随机的酿造资源。"),
 	("zh_Hans_CN",  "LOC_ABILITY_HD_GEORGIA_BUILDER_GROW_PLANTS_DESCRIPTION",        "可以消耗1点 [ICON_MOVEMENT] 移动力在相邻淡水或水利工程的单元格种植一种随机的酿造资源。"),
 	("zh_Hans_CN",  "LOC_GEORGIA_BUILDER_GROW_PLANTS_TOOLTIP",        							 "种植酿造资源[NEWLINE][NEWLINE]还可以种植{1_Num}次。"),
 	("zh_Hans_CN",  "LOC_GEORGIA_BUILDER_GROW_PLANTS_DISABLED",        							 "[COLOR:Red]必须在与淡水或水利工程相邻的单元格种植。[ENDCOLOR]"),

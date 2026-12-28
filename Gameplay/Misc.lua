@@ -922,9 +922,22 @@ GameEvents.OnGameTurnEnded.Add(DetectCityOnGameTurnEnded);
 -- 	end
 -- end
 
+-- 建造通用虚拟建筑
+local BUILDING_HD_CITY_DUMMY_INDEX = GameInfo.Buildings['BUILDING_HD_CITY_DUMMY'].Index;
+function BuildDummyBuildings(playerId, cityId)
+	local city = CityManager.GetCity(playerId, cityId);
+	if not city then return; end
+
+	if not city:GetBuildings():HasBuilding(BUILDING_HD_CITY_DUMMY_INDEX) then
+		print(Locale.Lookup(city:GetName()) .. " 建造虚拟建筑");
+		city:GetBuildQueue():CreateBuilding(BUILDING_HD_CITY_DUMMY_INDEX);
+	end
+end
+
 -- Initialize
 function initialize()
 	Events.CityAddedToMap.Add(StrategicCityAddedToMap);
+	Events.CityAddedToMap.Add(BuildDummyBuildings);
 	-- Events.ImprovementAddedToMap.Add(CityImprovementAddedToMap);
 	-- Events.ImprovementRemovedFromMap.Add(CityImprovementRemovedFromMap);
 	Events.ImprovementRemovedFromMap.Add(ClearBarbarianCamp);

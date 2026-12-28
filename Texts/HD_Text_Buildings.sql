@@ -3,6 +3,8 @@
 insert or replace into EnglishText
     (Tag,                                                         Text)
 values
+    -- Dummy Buildings
+    ("LOC_BUILDING_HD_CITY_DUMMY_NAME",                           "Just Ignore It"),
     -- City Center Buildings
     ("LOC_BUILDING_MONUMENT_EXPANSION1_DESCRIPTION",              "Provides +1 Loyalty per turn in this city. After Calendar is researched, provides an additional +1 [ICON_CULTURE] Culture."),
     ("LOC_BUILDING_WALLS_EARLY_NAME",                             "Simple Ancient Wall"),
@@ -179,6 +181,8 @@ values
 insert or replace into LocalizedText
     (Language,      Tag,                                                         Text)
 values
+    -- 虚拟建筑
+    ("zh_Hans_CN",  "LOC_BUILDING_HD_CITY_DUMMY_NAME",                           "请忽略"),
     -- 市中心建筑
     ("zh_Hans_CN",  "LOC_BUILDING_MONUMENT_EXPANSION1_DESCRIPTION",              "使此城每回合的忠诚度+1。解锁“历法”科技后，纪念碑额外+1 [ICON_Culture] 文化值。"),
     ("zh_Hans_CN",  "LOC_BUILDING_WALLS_EARLY_NAME",                             "简易远古城墙"),

@@ -32,6 +32,8 @@ insert or ignore into Types (Type, Kind) values
 	('BUILDING_HD_REGIONAL_COUNCIL_CENTER',		          							'KIND_BUILDING'),
 	('BUILDING_HD_HUMAN_RIGHTS_COUNCIL',		            							'KIND_BUILDING'),
 	('BUILDING_HD_MINISTRY_OF_NATIONAL_DEFENSE',	      							'KIND_BUILDING'),
+	-- 虚拟建筑
+	('BUILDING_HD_CITY_DUMMY',																				'KIND_BUILDING'),
 
 	-- 巴西虚拟建筑
 	('BUILDING_HD_STREET_CARNIVAL_INTERNAL',													'KIND_BUILDING'),
@@ -72,14 +74,17 @@ insert or ignore into Building_GreatWorks (BuildingType, GreatWorkSlotType, NumS
 -- 虚拟建筑
 -- ==============================================================================================================================================
 insert or ignore into Buildings (BuildingType, Name, Cost, Maintenance, AdvisorType, MustPurchase, InternalOnly) values
+  ('BUILDING_HD_CITY_DUMMY',  											 'LOC_BUILDING_HD_CITY_DUMMY_NAME',  								0, 0, 'ADVISOR_GENERIC', 1, 1),
   ('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',  'LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME',  	0, 0, 'ADVISOR_GENERIC', 1, 1),
   ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     'LOC_TRAIT_LEADER_RELIGION_CITY_STATES_NAME',  		0, 0, 'ADVISOR_GENERIC', 1, 1);
 
 insert or ignore into Buildings_XP2 (BuildingType, Pillage) values
+  ('BUILDING_HD_CITY_DUMMY',   												0),
   ('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS',   0),
   ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES',     	0);
 
 insert or ignore into HD_DUMMY_BUILDINGS (BuildingType) values
+  ('BUILDING_HD_CITY_DUMMY'),
   ('BUILDING_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS'),
   ('BUILDING_TRAIT_LEADER_RELIGION_CITY_STATES');
 
