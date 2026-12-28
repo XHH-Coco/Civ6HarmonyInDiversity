@@ -1378,7 +1378,7 @@ function m_HDUnitCommands.BUILD_BONUS_CORPORATION.IsDisabled(unit)
 end
 
 -- ======================================================================================================================================================
--- 海外投资人 选择城邦
+-- 特产商 选择城邦
 -- ======================================================================================================================================================
 m_HDUnitCommands.OVERSEAS_INVESTOR_CHOOSE_CITYSTATE = {};
 m_HDUnitCommands.OVERSEAS_INVESTOR_CHOOSE_CITYSTATE.Properties = {};

@@ -284,7 +284,7 @@ end
 -- ===========================================================================
 --	Custom Functions
 -- ===========================================================================
--- 海外投资人 选择城邦专属资源 唤起面板
+-- 特产商 选择城邦专属资源 唤起面板
 function CallOverseasInvestorSelectCityStateEvent(param)
   local sendParam = {
     PlayerId = param.PlayerId,
