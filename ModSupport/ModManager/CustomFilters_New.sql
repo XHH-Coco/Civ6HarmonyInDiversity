@@ -234,12 +234,12 @@ insert or replace into EnglishText (Tag, Text) values
 		60092bdd-ce39-4319-aef6-baea505c7c45,
 		ffb2ddfb-bc94-4f38-bed3-5cb48ac7bd58
 	"),
-	-- 性能优化（两个版本只能启用一个，所以不放进全集）
+	-- 性能优化（两个版本只能启用一个，所以不放进全集；可选集只放完整版）
 	("LOC_HD_PERFORMANCE_MODS_LIST", "
 		7598d7cd-22e8-4756-9794-d38aee9c9743,
 		cc967a9a-8d4c-47c1-963d-18bcd27b37a2
 	"),
-	-- 数据分析（开发和测试用，不放进全集）
+	-- 数据分析（开发和测试用，不放进全集，放进可选集）
 	("LOC_HD_DATA_MODS_LIST", "
 		1d8b4ecd-5e21-41bf-b5f8-a4b3355ee97c
 	"),
@@ -275,7 +275,9 @@ insert or replace into EnglishText (Tag, Text) values
 		5b14c25c-0b9c-4f03-b22b-4c744bc8f9ea,
 		b7db3784-12e5-4847-94af-d82f02d88b6d,
 		943f27a7-8a7b-4cbc-aac5-0496de1c119a,
-		ffb2ddfb-bc94-4f38-bed3-5cb48ac7bd58
+		ffb2ddfb-bc94-4f38-bed3-5cb48ac7bd58,
+		cc967a9a-8d4c-47c1-963d-18bcd27b37a2,
+		1d8b4ecd-5e21-41bf-b5f8-a4b3355ee97c
 	"),
 	-- 全集
 	("LOC_HD_FULL_MODS_LIST", "
