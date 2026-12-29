@@ -47,7 +47,7 @@ function GenerateMap()
 	elseif (world_age == 3) then
 		world_age = world_age_old;
 	else
-		world_age = 1 + TerrainBuilder.GetRandomNumber(3, "Random World Age - Lua");
+		world_age = 2 + TerrainBuilder.GetRandomNumber(6, "Random World Age - Lua");
 	end
 --------------------------------------------------------------------------
 
