@@ -34,17 +34,17 @@ function GenerateMap()
 	g_iW, g_iH = Map.GetGridSize();
 	g_iFlags = TerrainBuilder.GetFractalFlags();
 	local temperature = MapConfiguration.GetValue("temperature"); -- Default setting is Temperate.
-	if temperature == 2 then
-		temperature  =  1 + TerrainBuilder.GetRandomNumber(2, "Random Temperature- Lua");
+	if temperature == 4 then
+		temperature  =  1 + TerrainBuilder.GetRandomNumber(3, "Random Temperature- Lua");
 	end
 	
 	--	local world_age
 	local world_age = MapConfiguration.GetValue("world_age");
 	if (world_age == 1) then
 		world_age = world_age_new;
-	elseif (world_age == 3) then
+	elseif (world_age == 2) then
 		world_age = world_age_normal;
-	elseif (world_age == 5) then
+	elseif (world_age == 3) then
 		world_age = world_age_old;
 	else
 		world_age = 2 + TerrainBuilder.GetRandomNumber(4, "Random World Age - Lua");
@@ -146,7 +146,7 @@ function GeneratePlotTypes(world_age)
 		water_percent_modifier = 4;
 	else
 		water_percent = TerrainBuilder.GetRandomNumber(sea_level_high - sea_level_low + 1, "Random Sea Level - Lua") + sea_level_low;
-		water_percent_modifier = TerrainBuilder.GetRandomNumber(4, "Random Sea Level - Lua") - 4;
+		water_percent_modifier = TerrainBuilder.GetRandomNumber(9, "Random Sea Level - Lua") - 4;
 	end
 
 	-- Set values for hills and mountains according to World Age chosen by user.

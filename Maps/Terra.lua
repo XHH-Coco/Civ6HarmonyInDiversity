@@ -131,7 +131,7 @@ function GenerateMap()
         START_MAX_Y = 49,
         START_MIN_X = 19,
         START_MAX_X = 43,
-        START_CONFIG = startconfig,
+        START_CONFIG = startConfig,
 		START_LARGEST_LANDMASS_ONLY = true,
 		WATER = true,
 		--LAND = true,
@@ -147,9 +147,9 @@ function GeneratePlotTypes(world_age)
 	local sea_level_low = 39;
 	local sea_level_normal = 45;
 	local sea_level_high = 66;
-	local world_age_new = 5;
-	local world_age_normal = 3;
-	local world_age_old = 2;
+	local world_age_new = 3;
+	local world_age_normal = 2;
+	local world_age_old = 1;
 
 	local extra_mountains = 0;
 	local grain_amount = 3;
@@ -179,6 +179,15 @@ function GeneratePlotTypes(world_age)
 	-- Set values for hills and mountains according to World Age chosen by user.
 	local adjustment = world_age;
 	local world_age = MapConfiguration.GetValue("world_age");
+	if (world_age == 1) then
+		world_age = world_age_new;
+	elseif (world_age == 2) then
+		world_age = world_age_normal;
+	elseif (world_age == 3) then
+		world_age = world_age_old;
+	else
+		world_age = 1 + TerrainBuilder.GetRandomNumber(3, "Random World Age - Lua");
+	end
 	if world_age <= world_age_old  then -- 5 Billion Years
 		adjust_plates = adjust_plates * 0.75;
 	elseif world_age >= world_age_new then -- 3 Billion Years

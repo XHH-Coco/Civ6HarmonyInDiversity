@@ -93,7 +93,7 @@ function GenerateMap()
 	--end
 	AddVolcanicSoil();--火山土开局生成必要语句
 	local resourcesConfig = MapConfiguration.GetValue("resources");
-	local startconfig = MapConfiguration.GetValue("start"); -- Get the start config
+	local startConfig = MapConfiguration.GetValue("start"); -- Get the start config
 	local args = {
 	    iWaterLux = 3,
 	    iWaterBonus = 1.6,
@@ -116,7 +116,7 @@ function GenerateMap()
         START_MIN_X = 35,
         START_MAX_X = 43,
         WATER = true,
-		START_CONFIG = startconfig,
+		START_CONFIG = startConfig,
 	};
 	local start_plot_database = AssignStartingPlots.Create(args)
 
@@ -144,13 +144,14 @@ function GeneratePlotTypes(world_age)
 	local water_percent;
 	local water_percent_modifier = 0;
 	if sea_level == 1 then -- Low Sea Level
-		water_percent = 20
-		water_percent_modifier = -4
+		water_percent = sea_level_low
+		water_percent_modifier = 4
 	elseif sea_level == 2 then -- Normal Sea Level
-		water_percent = 22
-		water_percent_modifier = 4;
+		water_percent = sea_level_normal
+		water_percent_modifier = 0;
 	elseif sea_level == 3 then -- High Sea Level
-		water_percent = 45
+		water_percent = sea_level_high
+		water_percent_modifier = -4;
 	else
 		water_percent = TerrainBuilder.GetRandomNumber(sea_level_high - sea_level_low + 1, "Random Sea Level - Lua") + sea_level_low;
 		water_percent_modifier = TerrainBuilder.GetRandomNumber(9, "Random Sea Level - Lua") - 4;
