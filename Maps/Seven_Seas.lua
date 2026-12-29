@@ -144,13 +144,14 @@ function GeneratePlotTypes(world_age)
 	local water_percent;
 	local water_percent_modifier = 0;
 	if sea_level == 1 then -- Low Sea Level
-		water_percent = 20
-		water_percent_modifier = -4
+		water_percent = sea_level_low
+		water_percent_modifier = 4
 	elseif sea_level == 2 then -- Normal Sea Level
-		water_percent = 22
-		water_percent_modifier = 4;
+		water_percent = sea_level_normal
+		water_percent_modifier = 0;
 	elseif sea_level == 3 then -- High Sea Level
-		water_percent = 45
+		water_percent = sea_level_high
+		water_percent_modifier = -4;
 	else
 		water_percent = TerrainBuilder.GetRandomNumber(sea_level_high - sea_level_low + 1, "Random Sea Level - Lua") + sea_level_low;
 		water_percent_modifier = TerrainBuilder.GetRandomNumber(9, "Random Sea Level - Lua") - 4;
