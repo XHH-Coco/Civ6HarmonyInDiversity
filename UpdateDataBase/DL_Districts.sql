@@ -5,7 +5,7 @@
 -------------------------------------------------------------------------------
 -- Expert yield & great person points
 -------------------------------------------------------------------------------
--- Add citizen great person points yields (NOTE: 1 represents 2 points).
+-- Add citizen great person points yields (NOTE: 1 represents 2 points, see HD_BaseGameFix_Adapt.sql).
 insert or replace into District_CitizenGreatPersonPoints
 	(DistrictType,						GreatPersonClassType,				PointsPerTurn)
 values

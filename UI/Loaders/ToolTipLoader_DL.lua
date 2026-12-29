@@ -15,6 +15,10 @@ function ConcatReqStr(list, separator, lastSeparator)
   return result;
 end
 
+-- Mod 兼容：没开“原版bug修复”时，专家伟人点表里填的是一半（见 HD_BaseGameFix_Adapt.sql）
+local specialistCountFixed = GlobalParameters.BASEGAMEFIX_SPECIALIST_COUNT or 0;
+local CITIZEN_GPP_MULTIPLIER = specialistCountFixed == 1 and 1 or 2;
+
 -------------------------------------------------------------------------------
 Base_GetDistrictToolTip = ToolTipHelper.GetDistrictToolTip;
 ToolTipHelper.GetDistrictToolTip = function(districtType)
@@ -133,7 +137,7 @@ ToolTipHelper.GetDistrictToolTip = function(districtType)
   for row in GameInfo.District_CitizenGreatPersonPoints() do
     if(row.DistrictType == districtType) then
       local gpClass = GameInfo.GreatPersonClasses[row.GreatPersonClassType];
-      local amount = row.PointsPerTurn * 2
+      local amount = row.PointsPerTurn * CITIZEN_GPP_MULTIPLIER
       if(gpClass) then
         table.insert(citizen_yields, "[ICON_Bullet] " .. Locale.Lookup("LOC_TYPE_TRAIT_GREAT_PERSON_POINTS", amount, gpClass.IconString, gpClass.Name));
       end
