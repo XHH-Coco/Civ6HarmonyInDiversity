@@ -51,11 +51,6 @@ function GenerateMap()
 		world_age = 4 + TerrainBuilder.GetRandomNumber(5, "Random World Age - Lua");
 	end
 	
-	local temperature = MapConfiguration.GetValue("temperature"); -- Default setting is Temperate.
-	if temperature == 4 then
-		temperature  =  1 + TerrainBuilder.GetRandomNumber(3, "Random Temperature- Lua");
-	end
-	
 	plotTypes = GeneratePlotTypes(world_age);
 	terrainTypes = GenerateTerrainTypes(plotTypes, g_iW, g_iH, g_iFlags, true, temperature, 0, 0, 6, 0.05, 0.1, -0.05, 0.0, 0.0);
 	ApplyBaseTerrain(plotTypes, terrainTypes, g_iW, g_iH);
