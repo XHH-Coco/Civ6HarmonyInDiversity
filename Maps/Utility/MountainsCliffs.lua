@@ -256,18 +256,20 @@ end
 -- 前者会沿大陆交界再撒一遍丘陵，放在它前面会被抵消。
 -- args.maxNeighbors：一格丘陵周围最多留几格丘陵，默认 2。
 -- args.move：true 时把多出来的丘陵挪到 2～4 格外的空旷平地，丘陵总量基本不变；false 时直接改成平地。
+-- args.maxCluster：连成一片的丘陵最多几格，默认不限。超过的从中间切断，切下来的那格同样按 args.move 处理。
 -- 从最密的开始处理，同样密的顺序由地图随机数决定。不动水面和山脉。
 -- 直接改地图上的地形；plotTypes 和 terrainTypes 一起更新，后面的悬崖要用。
 function ScatterHills(plotTypes, terrainTypes, args)
 	args = args or {};
 	local iMax = args.maxNeighbors or 2;
 	local bMove = args.move;
+	local iMaxCluster = args.maxCluster;
 	local iW, iH = Map.GetGridSize();
 	local iNumPlots = iW * iH;
 	local tNeighbors = {};
 	local tHills = {};
 	local tFlat = {};
-	local iMoved, iFlattened = 0, 0;
+	local iMoved, iFlattened, iCuts = 0, 0, 0;
 
 	for i = 0, iNumPlots - 1 do
 		local pPlot = Map.GetPlotByIndex(i);
@@ -304,14 +306,37 @@ function ScatterHills(plotTypes, terrainTypes, args)
 		return iCount;
 	end
 
+	-- 和 index 连成一片的丘陵；tAllowed 给出时只在它里面找
+	local function GetCluster(index, tAllowed)
+		local tSeen = {[index] = true};
+		local list = {index};
+		local k = 1;
+		while list[k] ~= nil do
+			for _, j in ipairs(Neighbors(list[k])) do
+				if tHills[j] and not tSeen[j] and (tAllowed == nil or tAllowed[j]) then
+					tSeen[j] = true;
+					table.insert(list, j);
+				end
+			end
+			k = k + 1;
+		end
+		return list;
+	end
+
 	-- 平地、旁边最多 1 格丘陵，而且放上去以后旁边的丘陵也不超标
-	local function CanPlace(index)
+	-- bCheckCluster：接上旁边那一片以后也不能超过 iMaxCluster
+	local function CanPlace(index, bCheckCluster)
 		if not tFlat[index] or CountHills(index) > 1 then
 			return false;
 		end
 		for _, j in ipairs(Neighbors(index)) do
-			if tHills[j] and CountHills(j) >= iMax then
-				return false;
+			if tHills[j] then
+				if CountHills(j) >= iMax then
+					return false;
+				end
+				if bCheckCluster and #GetCluster(j) >= iMaxCluster then
+					return false;
+				end
 			end
 		end
 		return true;
@@ -323,7 +348,7 @@ function ScatterHills(plotTypes, terrainTypes, args)
 	end
 
 	-- 由近到远找一圈，近的一圈有合适的就在里面随机挑一格
-	local function FindNewPlace(index)
+	local function FindNewPlace(index, bCheckCluster)
 		local tSeen = {[index] = true};
 		local ring = {index};
 		for iDistance = 1, 4 do
@@ -334,7 +359,7 @@ function ScatterHills(plotTypes, terrainTypes, args)
 					if not tSeen[j] then
 						tSeen[j] = true;
 						table.insert(nextRing, j);
-						if iDistance >= 2 and CanPlace(j) then
+						if iDistance >= 2 and CanPlace(j, bCheckCluster) then
 							table.insert(candidates, j);
 						end
 					end
@@ -348,6 +373,21 @@ function ScatterHills(plotTypes, terrainTypes, args)
 		return nil;
 	end
 
+	-- 拿掉一格丘陵：挪到附近，或者改成平地
+	local function RemoveHills(index, bCheckCluster)
+		SetHills(index, false);
+		local iNew = nil;
+		if bMove then
+			iNew = FindNewPlace(index, bCheckCluster);
+		end
+		if iNew ~= nil then
+			SetHills(iNew, true);
+			iMoved = iMoved + 1;
+		else
+			iFlattened = iFlattened + 1;
+		end
+	end
+
 	for iLevel = 6, iMax + 1, -1 do
 		local crowded = {};
 		for i = 0, iNumPlots - 1 do
@@ -358,16 +398,76 @@ function ScatterHills(plotTypes, terrainTypes, args)
 		for _, i in ipairs(GetShuffledCopyOfTable(crowded)) do
 			-- 旁边的刚被处理过，可能已经不挤了；还超标的留给下一档
 			if CountHills(i) == iLevel then
-				SetHills(i, false);
-				local iNew = nil;
-				if bMove then
-					iNew = FindNewPlace(i);
+				RemoveHills(i, false);
+			end
+		end
+	end
+
+	-- 切断长条：拿掉一格，让剩下的最大一段尽量短，直到每一片都不超过 iMaxCluster
+	if iMaxCluster ~= nil then
+		local queue = {};
+		local tDone = {};
+		for i = 0, iNumPlots - 1 do
+			if tHills[i] and not tDone[i] then
+				local cluster = GetCluster(i);
+				for _, j in ipairs(cluster) do
+					tDone[j] = true;
 				end
-				if iNew ~= nil then
-					SetHills(iNew, true);
-					iMoved = iMoved + 1;
-				else
-					iFlattened = iFlattened + 1;
+				if #cluster > iMaxCluster then
+					table.insert(queue, cluster);
+				end
+			end
+		end
+
+		-- 拿掉 iCut 以后最大的一段有几格
+		local function LargestPiece(cluster, iCut)
+			local tRest = {};
+			for _, j in ipairs(cluster) do
+				tRest[j] = true;
+			end
+			tRest[iCut] = nil;
+			local iLargest = 0;
+			for _, j in ipairs(Neighbors(iCut)) do
+				if tRest[j] then
+					local piece = GetCluster(j, tRest);
+					for _, k in ipairs(piece) do
+						tRest[k] = nil;
+					end
+					iLargest = math.max(iLargest, #piece);
+				end
+			end
+			return iLargest;
+		end
+
+		local iNext = 1;
+		while queue[iNext] ~= nil do
+			local cluster = queue[iNext];
+			iNext = iNext + 1;
+			local best = {};
+			local iBest = #cluster;
+			for _, i in ipairs(cluster) do
+				local iLargest = LargestPiece(cluster, i);
+				if iLargest < iBest then
+					iBest = iLargest;
+					best = {i};
+				elseif iLargest == iBest then
+					table.insert(best, i);
+				end
+			end
+			local iCut = best[1 + TerrainBuilder.GetRandomNumber(#best, "Scatter Hills Cut - Lua")];
+			RemoveHills(iCut, true);
+			iCuts = iCuts + 1;
+
+			local tChecked = {};
+			for _, j in ipairs(Neighbors(iCut)) do
+				if tHills[j] and not tChecked[j] then
+					local piece = GetCluster(j);
+					for _, k in ipairs(piece) do
+						tChecked[k] = true;
+					end
+					if #piece > iMaxCluster then
+						table.insert(queue, piece);
+					end
 				end
 			end
 		end
@@ -387,7 +487,7 @@ function ScatterHills(plotTypes, terrainTypes, args)
 		end
 	end
 
-	print("Scatter Hills: moved ", iMoved, " flattened ", iFlattened);
+	print("Scatter Hills: moved ", iMoved, " flattened ", iFlattened, " cuts ", iCuts);
 
 	return plotTypes;
 end

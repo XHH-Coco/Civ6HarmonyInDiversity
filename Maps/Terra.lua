@@ -70,7 +70,7 @@ function GenerateMap()
 		end
 	end
 	ApplyTerrain(plotTypes, terrainTypes);
-	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = true});
+	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = true, maxCluster = 6});
 	
 	-- Temp
 	AreaBuilder.Recalculate();

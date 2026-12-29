@@ -63,7 +63,7 @@ function GenerateMap()
 	local biggest_area = Areas.FindBiggestArea(false);
 	print("After Adding Hills: ", biggest_area:GetPlotCount());
 	AddTerrainFromContinents(plotTypes, terrainTypes, world_age, g_iW, g_iH, iContinentBoundaryPlots, true); -- Remove Coastal Mountains.
-	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = false});
+	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = false, maxCluster = 6});
 
 	AreaBuilder.Recalculate();
 	TerrainBuilder.AnalyzeChokepoints();
