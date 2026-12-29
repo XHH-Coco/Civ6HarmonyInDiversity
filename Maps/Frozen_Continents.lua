@@ -42,9 +42,9 @@ function GenerateMap()
 	local world_age = MapConfiguration.GetValue("world_age");
 	if (world_age == 1) then
 		world_age = world_age_new;
-	elseif (world_age == 3) then
+	elseif (world_age == 2) then
 		world_age = world_age_normal;
-	elseif (world_age == 5) then
+	elseif (world_age == 3) then
 		world_age = world_age_old;
 	else
 		world_age = 2 + TerrainBuilder.GetRandomNumber(4, "Random World Age - Lua");
