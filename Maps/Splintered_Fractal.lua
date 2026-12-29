@@ -62,6 +62,7 @@ function GenerateMap()
 	local biggest_area = Areas.FindBiggestArea(false);
 	print("After Adding Hills: ", biggest_area:GetPlotCount());
 	AddTerrainFromContinents(plotTypes, terrainTypes, world_age, g_iW, g_iH, iContinentBoundaryPlots, true); --添加true削掉分裂碎片的大陆边界山山
+	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = true});
 
 	AreaBuilder.Recalculate();
 
