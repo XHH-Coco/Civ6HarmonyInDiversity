@@ -34,8 +34,8 @@ function GenerateMap()
 	g_iW, g_iH = Map.GetGridSize();
 	g_iFlags = TerrainBuilder.GetFractalFlags();
 	local temperature = MapConfiguration.GetValue("temperature"); -- Default setting is Temperate.
-	if temperature == 2 then
-		temperature  =  1 + TerrainBuilder.GetRandomNumber(2, "Random Temperature- Lua");
+	if temperature == 4 then
+		temperature  =  1 + TerrainBuilder.GetRandomNumber(3, "Random Temperature- Lua");
 	end
 	
 	--	local world_age
