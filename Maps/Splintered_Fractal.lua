@@ -92,7 +92,7 @@ function GenerateMap()
 	--end
 	AddVolcanicSoil();--火山土开局生成必要语句
 	local resourcesConfig = MapConfiguration.GetValue("resources");
-	local startconfig = MapConfiguration.GetValue("start"); -- Get the start config
+	local startConfig = MapConfiguration.GetValue("start"); -- Get the start config
 	local args = {
 	        iWaterLux = 3,
         iWaterBonus = 1.6,  
@@ -115,7 +115,7 @@ function GenerateMap()
         START_MIN_X = 31,
         START_MAX_X = 43,
         WATER = true,
-		START_CONFIG = startconfig,
+		START_CONFIG = startConfig,
 	};
 	local start_plot_database = AssignStartingPlots.Create(args)
 

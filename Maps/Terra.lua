@@ -131,7 +131,7 @@ function GenerateMap()
         START_MAX_Y = 49,
         START_MIN_X = 19,
         START_MAX_X = 43,
-        START_CONFIG = startconfig,
+        START_CONFIG = startConfig,
 		START_LARGEST_LANDMASS_ONLY = true,
 		WATER = true,
 		--LAND = true,
