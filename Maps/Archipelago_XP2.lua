@@ -351,8 +351,8 @@ function AddFeatures()
 
     -- Get Rainfall setting input by user.
     local rainfall = MapConfiguration.GetValue("rainfall");
-    if rainfall == 5 then
-        rainfall = 3 + TerrainBuilder.GetRandomNumber(5, "Random Rainfall - Lua");
+    if rainfall == 4 then
+        rainfall = 1 + TerrainBuilder.GetRandomNumber(3, "Random Rainfall - Lua");
     end
     
     local args = {rainfall = rainfall}
