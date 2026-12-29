@@ -150,6 +150,7 @@ function GeneratePlotTypes(world_age)
 		water_percent_modifier = 4;
 	elseif sea_level == 3 then -- High Sea Level
 		water_percent = sea_level_high
+		water_percent_modifier = 4;
 	else
 		water_percent = TerrainBuilder.GetRandomNumber(sea_level_high - sea_level_low + 1, "Random Sea Level - Lua") + sea_level_low;
 		water_percent_modifier = TerrainBuilder.GetRandomNumber(9, "Random Sea Level - Lua") - 4;
