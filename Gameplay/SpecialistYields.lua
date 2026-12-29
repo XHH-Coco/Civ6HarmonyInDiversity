@@ -156,7 +156,16 @@ function GetDistrictSpecialistData(district)
 
   dprint("=======================================");
   dprint("专家数量: " .. data.WorkerAmount);
+
+  return data;
 end
+
+-- 根据单元格坐标获取
+function GetDistrictSpecialistDataByPlotXY(x, y)
+  local district = CityManager.GetDistrictAt(x, y);
+  return GetDistrictSpecialistData(district);
+end
+Utils.GetDistrictSpecialistDataByPlotXY = GetDistrictSpecialistDataByPlotXY;
 
 -- 刷新城市专家产出
 function RefreshCitySpecialistData(playerId, cityId)
@@ -174,11 +183,14 @@ function RefreshCitySpecialistData(playerId, cityId)
     GPPs = {}
   };
 
+  local cityData = {};
+
   local districtsNum = city:GetDistricts():GetNumDistricts();
   for index = 0, districtsNum - 1 do
     local district = city:GetDistricts():GetDistrictByIndex(index);
     local data = GetDistrictSpecialistData(district);
     if data then
+      table.insert(cityData, data);
       -- 计算专家产出
       for YieldType, YieldData in pairs(data.YieldMap) do
         local amount = totalData.Yields[YieldType] or 0;
@@ -193,6 +205,9 @@ function RefreshCitySpecialistData(playerId, cityId)
       end
     end
   end
+
+  -- 记录城市数据 用于UI界面展示
+  city:SetProperty(CITY_SPECIALIST_YIELDS_RECORD_TAG, cityData);
 
   dprint("=======================================");
   dprint(Locale.Lookup(city:GetName()) .. " 专家额外产出：");
