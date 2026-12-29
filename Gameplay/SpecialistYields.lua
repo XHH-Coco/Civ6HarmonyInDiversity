@@ -26,6 +26,12 @@ local PLOT_BINARY_COMPRESS_GPP_TAG = 'HD_PLOT_BINARY_COMPRESS_SPECIALIST_GPP_';
 -- 数据记录 用于UI界面展示
 local CITY_SPECIALIST_YIELDS_RECORD_TAG = 'HD_CITY_SPECIALIST_YIELDS_RECORD';
 
+-- Mod 兼容
+-- 原版引擎把手动锁定的专家算两次伟人点，所以表里填一半。
+-- 开启“原版bug修复”后每个专家只算一次，HD_BaseGameFix_Adapt.sql 已把表改成完整数值。
+local specialistCountFixed = GlobalParameters.BASEGAMEFIX_SPECIALIST_COUNT or 0;
+local CITIZEN_GPP_MULTIPLIER = specialistCountFixed == 1 and 1 or 2;
+
 -- Debug 打印信息
 local SPECIALIST_YIELDS_DEBUG_PRINT = false;
 local function dprint(...)
@@ -113,7 +119,7 @@ function GetDistrictSpecialistData(district)
     GPPMap = {};
     for row in GameInfo.District_CitizenGreatPersonPoints() do
       if row.DistrictType == districtInfo.DistrictType then
-        GPPMap[row.GreatPersonClassType] = {BaseAmount = row.PointsPerTurn * 2};
+        GPPMap[row.GreatPersonClassType] = {BaseAmount = row.PointsPerTurn * CITIZEN_GPP_MULTIPLIER};
       end
     end
     Cache_District_GPPMap[districtInfo.DistrictType] = GPPMap;

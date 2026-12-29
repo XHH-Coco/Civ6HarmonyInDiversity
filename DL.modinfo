@@ -1838,6 +1838,11 @@
       <Properties><LoadOrder>30000</LoadOrder></Properties>
       <File>UpdateDataBase/HD_Last.sql</File>
     </UpdateDatabase>
+    <!-- 适配“原版bug修复”，要排在合集子模组之后 -->
+    <UpdateDatabase id="HD_BaseGameFix_Adapt" criteria="Expansion2">
+      <Properties><LoadOrder>1000000</LoadOrder></Properties>
+      <File>UpdateDataBase/HD_BaseGameFix_Adapt.sql</File>
+    </UpdateDatabase>
     <UpdateIcons id="DL_Icons" criteria="Expansion2">
       <Properties><LoadOrder>16016</LoadOrder></Properties>
       <File>UI/Icons/DL_Icons_Beliefs.xml</File>
@@ -2792,6 +2797,7 @@
     <File>UpdateDataBase/DL_Governments.sql</File>
     <File>UpdateDataBase/DL_Commemorations.sql</File>
     <File>UpdateDataBase/DL_PostProcess.sql</File>
+    <File>UpdateDataBase/HD_BaseGameFix_Adapt.sql</File>
     <File>UpdateDataBase/HD_Last.sql</File>
     <File>UpdateDataBase/DL_Projects.sql</File>
     <File>UpdateDataBase/DL_RandomEvents.sql</File>
