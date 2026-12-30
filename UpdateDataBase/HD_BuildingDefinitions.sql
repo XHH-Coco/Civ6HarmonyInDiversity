@@ -1,6 +1,7 @@
 -- 虚拟建筑记录表
 create table if not exists HD_DUMMY_BUILDINGS (
 	BuildingType TEXT not null,
+	HasGreatWorkSlot Boolean Default 0,
 	primary key (BuildingType)
 );
 

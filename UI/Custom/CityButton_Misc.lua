@@ -26,6 +26,12 @@ function MiscButtonReset()
       local toolTipStr = "";
       local textList = {};
 
+      -- 格鲁吉亚 城市总魅力值
+      if Utils.CivilizationHasTrait(playerId, 'TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS') then
+        local amount = Utils.GetCityTotalAppeal(playerId, city:GetID());
+        table.insert(textList, Locale.Lookup('LOC_TRAIT_CIVILIZATION_GOLDEN_AGE_QUESTS_NAME') .. '[NEWLINE][ICON_BULLET]' .. Locale.Lookup('LOC_TOOLTIP_CITY_TOTAL_APPEAL', amount));
+      end
+
       -- 巴西 免费区域建造次数
       if Utils.LeaderHasTrait(playerId, 'TRAIT_LEADER_MAGNANIMOUS') then
         local times = Utils.GetPlayerProperty(playerId, MAGNANIMOUS_COMPLETE_DISTRICT_BUILDING_TAG) or 0;

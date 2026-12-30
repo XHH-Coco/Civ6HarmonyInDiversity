@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <GameData>
   <IconTextureAtlases>
-    <Row Name="HD_CITYBUTTONS" IconSize="32" IconsPerRow="3" IconsPerColumn="3" Filename="CityButtons_32.dds"/>
+    <Row Name="HD_CITYBUTTONS" IconSize="44" IconsPerRow="3" IconsPerColumn="3" Filename="CityButtons_44.dds"/>
   </IconTextureAtlases>
   <IconDefinitions>
     <Row Name="ICON_HD_CITYBUTTONS_RESOURCE_CLASSIFICATION" Atlas="HD_CITYBUTTONS" Index="0"/>
     <Row Name="ICON_HD_CITYBUTTONS_REGIONAL_YIELDS" Atlas="HD_CITYBUTTONS" Index="1"/>
     <Row Name="ICON_HD_CITYBUTTONS_MAGNANIMOUS" Atlas="HD_CITYBUTTONS" Index="2"/>
     <Row Name="ICON_HD_CITYBUTTONS_MISC" Atlas="HD_CITYBUTTONS" Index="3"/>
+    <Row Name="ICON_HD_CITYBUTTONS_SPECIALIST_YIELDS" Atlas="HD_CITYBUTTONS" Index="4"/>
+    <Row Name="ICON_HD_CITYBUTTONS_AMERICA" Atlas="HD_CITYBUTTONS" Index="5"/>
   </IconDefinitions>
 </GameData>

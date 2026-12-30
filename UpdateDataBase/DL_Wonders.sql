@@ -1009,153 +1009,46 @@ values
 update Buildings set PrereqCivic = 'CIVIC_DIVINE_RIGHT' where BuildingType = 'BUILDING_MEENAKSHI_TEMPLE';
 delete from BuildingModifiers where BuildingType = 'BUILDING_MEENAKSHI_TEMPLE' and ModifierId != 'MEENAKSHITEMPLE_FREE_GURU';
 update UnitAbilities set Inactive = 0 where UnitAbilityType = 'ABILITY_SAGE_COMBAT_AOE_RELIGIOUS' or UnitAbilityType = 'ABILITY_GUIDE_MOVEMENT_AOE_RELIGIOUS';
-insert or replace into Building_GreatWorks
-	(BuildingType,					GreatWorkSlotType,			NumSlots)
-values 
-	('BUILDING_MEENAKSHI_TEMPLE',	'GREATWORKSLOT_ART',		3);
 
-create temporary table HD_Meenakshi_DistrictBonus (
-	DistrictType text not null primary key
-);
-insert or replace into HD_Meenakshi_DistrictBonus (DistrictType)
-select DistrictType from Districts where CitizenSlots is not NULL and CitizenSlots > 0 and TraitType is null;
-insert or replace into Types
-	(Type,											Kind)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	'KIND_BUILDING'
-from HD_Meenakshi_DistrictBonus;
--- 记录虚拟建筑
-insert or replace into HD_DUMMY_BUILDINGS (BuildingType)
-	select 'BUILDING_MEENAKSHI_DUMMY_' || DistrictType from HD_Meenakshi_DistrictBonus;
-insert or replace into Buildings
-	(BuildingType, Name, Description, PrereqDistrict, Cost, MustPurchase, CitizenSlots)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,
-	'LOC_BUILDING_MEENAKSHI_DUMMY_' || DistrictType || '_NAME',
-	'LOC_BUILDING_MEENAKSHI_DUMMY_' || DistrictType || '_DESCRIPTION',
-	DistrictType,
-	0, 1, 1
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Buildings_XP2
-	(BuildingType,									Pillage)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	0
-from HD_Meenakshi_DistrictBonus;
-insert or ignore into Types
-	(Type,										Kind)
-values
-	('BUILDING_MEENAKSHI_DUMMY_INTERNAL_ONLY',	'KIND_BUILDING');
-insert or replace into HD_DUMMY_BUILDINGS (BuildingType)
-	values ('BUILDING_MEENAKSHI_DUMMY_INTERNAL_ONLY');
-insert or ignore into Buildings
-	(BuildingType,								Cost,	Name,												InternalOnly)
-values
-	('BUILDING_MEENAKSHI_DUMMY_INTERNAL_ONLY',	0,		'LOC_BUILDING_MEENAKSHI_DUMMY_INTERNAL_ONLY_NAME',	1);
-insert or replace into BuildingPrereqs
-	(Building,										PrereqBuilding)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	'BUILDING_MEENAKSHI_DUMMY_INTERNAL_ONLY'
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Building_CitizenYieldChanges
-	(BuildingType,									YieldType,		YieldChange)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	'YIELD_FAITH',	1
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Building_CitizenYieldChanges
-	(BuildingType,									YieldType,			YieldChange)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	'YIELD_CULTURE',	1
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Building_CitizenYieldChanges
-	(BuildingType,									YieldType,			YieldChange)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	'YIELD_FOOD',	1
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Building_CitizenYieldChanges
-	(BuildingType,									YieldType,			YieldChange)
-select
-	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType,	'YIELD_GOLD',	-2
-from HD_Meenakshi_DistrictBonus;
-insert or replace into BuildingModifiers
-	(BuildingType,					ModifierId)
-select
-	'BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_' || DistrictType || '_EXPERT_ATTACH'
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Modifiers
-	(ModifierId,										ModifierType,									SubjectRequirementSetId)
-select
-	'MEENAKSHI_' || DistrictType || '_EXPERT_ATTACH',	'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'
-from HD_Meenakshi_DistrictBonus;
-insert or replace into ModifierArguments
-	(ModifierId,										Name,			Value)
-select
-	'MEENAKSHI_' || DistrictType || '_EXPERT_ATTACH',	'ModifierId',	'MEENAKSHI_' || DistrictType || '_EXPERT'
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Modifiers
-	(ModifierId,										ModifierType,									SubjectRequirementSetId)
-select
-	'MEENAKSHI_' || DistrictType || '_EXPERT',			'MODIFIER_CITY_DISTRICTS_ATTACH_MODIFIER',		NULL
-from HD_Meenakshi_DistrictBonus;
-insert or replace into ModifierArguments
-	(ModifierId,										Name,			Value)
-select
-	'MEENAKSHI_' || DistrictType || '_EXPERT',			'ModifierId',	'MEENAKSHI_' || DistrictType || '_EXPERT_YIELD'
-from HD_Meenakshi_DistrictBonus;
-insert or replace into Modifiers
-	(ModifierId,										ModifierType,											OwnerRequirementSetId)
-select
-	'MEENAKSHI_' || DistrictType || '_EXPERT_YIELD',	'MODIFIER_SINGLE_CITY_GRANT_BUILDING_IN_CITY_IGNORE',	'DISTRICT_IS_' || DistrictType || '_REQUIREMENTS'
-from HD_Meenakshi_DistrictBonus;
-insert or replace into ModifierArguments
-	(ModifierId,										Name,			Value)
-select
-	'MEENAKSHI_' || DistrictType || '_EXPERT_YIELD',	'BuildingType',	'BUILDING_MEENAKSHI_DUMMY_' || DistrictType
-from HD_Meenakshi_DistrictBonus;
-insert or replace into BuildingModifiers
-	(BuildingType,					ModifierId)
-values
+insert or replace into Building_GreatWorks (BuildingType, GreatWorkSlotType, NumSlots) values 
+	('BUILDING_MEENAKSHI_TEMPLE', 'GREATWORKSLOT_ART', 3);
+
+insert or replace into BuildingModifiers (BuildingType, ModifierId) values
 	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_HOUSING'),
 	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_SCULPTURE_TOURISM'),
 	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_PORTRAIT_TOURISM'),
-	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_ART_TOURISM'),
 	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_RELIGIOUS_TOURISM'),
-	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_LANDSCAPE_TOURISM');
-insert or replace into Modifiers
-	(ModifierId,					ModifierType,									OwnerRequirementSetId,				SubjectRequirementSetId, 						OwnerStackLimit)
-values
-	('MEENAKSHI_HOUSING',			'MODIFIER_PLAYER_DISTRICTS_ADJUST_HOUSING',		null,								'DISTRICT_IS_DISTRICT_HOLY_SITE_REQUIREMENTS',	null),
-	('MEENAKSHI_SCULPTURE_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		null,								'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS',	null),
-	('MEENAKSHI_PORTRAIT_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		null,								'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS',	null),
-	-- ('MEENAKSHI_ART_TOURISM',		'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		null,								'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS',	null),
-	('MEENAKSHI_RELIGIOUS_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		null,								'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS',	null),
-	('MEENAKSHI_LANDSCAPE_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		null,								'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS',	null);
-	-- ('MEENAKSHI_HOUSING',			'MODIFIER_PLAYER_DISTRICTS_ATTACH_MODIFIER',	null,								'REQUIRE_PLOT_ADJACENT_TO_OWNER',				null),
-	-- ('MEENAKSHI_HOUSING_MODIFIER',	'MODIFIER_ADJUST_HOUSING_IN_DISTRICT',			'DISTRICT_HAS_NO_CITIZEN_SLOT',		null,											1);
-insert or replace into ModifierArguments
-	(ModifierId,									Name,					Value)
-values
-	-- ('MEENAKSHI_HOUSING_ATTACH',	'ModifierId',	'MEENAKSHI_HOUSING'),
-	-- ('MEENAKSHI_HOUSING',			'ModifierId',	'MEENAKSHI_HOUSING_MODIFIER'),
-	('MEENAKSHI_HOUSING',							'Amount',				2),
-	('MEENAKSHI_SCULPTURE_TOURISM',					'GreatWorkObjectType',	'GREATWORKOBJECT_SCULPTURE'),
-	('MEENAKSHI_SCULPTURE_TOURISM',					'ScalingFactor',		150),
-	('MEENAKSHI_PORTRAIT_TOURISM',					'GreatWorkObjectType',	'GREATWORKOBJECT_PORTRAIT'),
-	('MEENAKSHI_PORTRAIT_TOURISM',					'ScalingFactor',		150),
-	-- ('MEENAKSHI_ART_TOURISM',						'GreatWorkObjectType',	'GREATWORKOBJECT_ARTIFACT'),
-	-- ('MEENAKSHI_ART_TOURISM',						'ScalingFactor',		150),
-	('MEENAKSHI_RELIGIOUS_TOURISM',					'GreatWorkObjectType',	'GREATWORKOBJECT_RELIGIOUS'),
-	('MEENAKSHI_RELIGIOUS_TOURISM',					'ScalingFactor',		150),	
-	('MEENAKSHI_LANDSCAPE_TOURISM',					'GreatWorkObjectType',	'GREATWORKOBJECT_LANDSCAPE'),
-	('MEENAKSHI_LANDSCAPE_TOURISM',					'ScalingFactor',		150);
--- insert or replace into RequirementSets
--- 	(RequirementSetId,					RequirementSetType)
--- values
--- 	('DISTRICT_HAS_NO_CITIZEN_SLOT',	'REQUIREMENTSET_TEST_ANY');
--- insert or replace into RequirementSetRequirements
--- 	(RequirementSetId,					RequirementId)
--- select
--- 	'DISTRICT_HAS_NO_CITIZEN_SLOT',		'REQUIRES_DISTRICT_IS_' || DistrictType
--- from Districts where (CitizenSlots is null or CitizenSlots = 0) and TraitType is null and DistrictType != 'DISTRICT_CITY_CENTER' and DistrictType != 'DISTRICT_WONDER';
+	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_LANDSCAPE_TOURISM'),
+	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_SPECIALIST_FOOD'),
+	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_SPECIALIST_CULTURE'),
+	('BUILDING_MEENAKSHI_TEMPLE',	'MEENAKSHI_SPECIALIST_FAITH');
+
+insert or replace into Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) values
+	('MEENAKSHI_HOUSING',						'MODIFIER_PLAYER_DISTRICTS_ADJUST_HOUSING',	'DISTRICT_IS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_SCULPTURE_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_PORTRAIT_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_RELIGIOUS_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_LANDSCAPE_TOURISM',	'MODIFIER_PLAYER_CITIES_ADJUST_TOURISM',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_SPECIALIST_FOOD',		'MODIFIER_PLAYER_CITIES_ADJUST_PROPERTY',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_SPECIALIST_CULTURE','MODIFIER_PLAYER_CITIES_ADJUST_PROPERTY',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS'),
+	('MEENAKSHI_SPECIALIST_FAITH',	'MODIFIER_PLAYER_CITIES_ADJUST_PROPERTY',		'CITY_HAS_DISTRICT_HOLY_SITE_REQUIREMENTS');
+
+insert or replace into ModifierArguments (ModifierId, Name, Value) values
+	('MEENAKSHI_HOUSING',						'Amount',								2),
+	('MEENAKSHI_SCULPTURE_TOURISM',	'GreatWorkObjectType',	'GREATWORKOBJECT_SCULPTURE'),
+	('MEENAKSHI_SCULPTURE_TOURISM',	'ScalingFactor',				150),
+	('MEENAKSHI_PORTRAIT_TOURISM',	'GreatWorkObjectType',	'GREATWORKOBJECT_PORTRAIT'),
+	('MEENAKSHI_PORTRAIT_TOURISM',	'ScalingFactor',				150),
+	('MEENAKSHI_RELIGIOUS_TOURISM',	'GreatWorkObjectType',	'GREATWORKOBJECT_RELIGIOUS'),
+	('MEENAKSHI_RELIGIOUS_TOURISM',	'ScalingFactor',				150),	
+	('MEENAKSHI_LANDSCAPE_TOURISM',	'GreatWorkObjectType',	'GREATWORKOBJECT_LANDSCAPE'),
+	('MEENAKSHI_LANDSCAPE_TOURISM',	'ScalingFactor',				150),	
+	('MEENAKSHI_SPECIALIST_FOOD',		'Key',									'HD_CITY_ALL_SPECIALIST_YIELD_BONUS_YIELD_FOOD'),
+	('MEENAKSHI_SPECIALIST_FOOD',		'Amount',								1),	
+	('MEENAKSHI_SPECIALIST_CULTURE','Key',									'HD_CITY_ALL_SPECIALIST_YIELD_BONUS_YIELD_CULTURE'),
+	('MEENAKSHI_SPECIALIST_CULTURE','Amount',								1),	
+	('MEENAKSHI_SPECIALIST_FAITH',	'Key',									'HD_CITY_ALL_SPECIALIST_YIELD_BONUS_YIELD_FAITH'),
+	('MEENAKSHI_SPECIALIST_FAITH',	'Amount',								1);
 
 -- Taj Mahal
 update Buildings set PrereqCivic = null, PrereqTech = 'TECH_PHYSICS_HD' where BuildingType = 'BUILDING_TAJ_MAHAL';
@@ -1306,102 +1199,25 @@ values
 
 -- Estádio do Maracanã
 update Buildings set RegionalRange = 9 where BuildingType = 'BUILDING_ESTADIO_DO_MARACANA';
-insert or ignore into Building_YieldChangesBonusWithPower
-	(BuildingType,						YieldType,			YieldChange)
-values
-	('BUILDING_ESTADIO_DO_MARACANA',	'YIELD_GOLD',		12);
-insert or ignore into Buildings_XP2
-	(BuildingType,						RequiredPower,	EntertainmentBonusWithPower)
-values
-	('BUILDING_ESTADIO_DO_MARACANA',	6,				2);
-insert or replace into BuildingModifiers
-	(BuildingType,						ModifierId)
-values
-	('BUILDING_ESTADIO_DO_MARACANA',	'MARACANA_CITIES_GPP_BOOST');
-insert or replace into Modifiers
-	(ModifierId,					ModifierType,												OwnerRequirementSetId,	SubjectRequirementSetId)
-values
-	('MARACANA_CITIES_GPP_BOOST',	'MODIFIER_PLAYER_CITIES_ADJUST_GREAT_PERSON_POINT_BONUS',	'CITY_IS_POWERED',		NULL);
-insert or replace into ModifierArguments
-	(ModifierId,					Name,		Value)
-values
-	('MARACANA_CITIES_GPP_BOOST',	'Amount',	50);
-create temporary table HD_Maracana_DistrictBonus (
-    'DistrictType' text not null primary key,
-    'YieldType' text not null
-);
-insert or replace into HD_Maracana_DistrictBonus (DistrictType, YieldType)
-	select DistrictType, YieldType
-from DistrictCorrespondingYieldType_HD where RequiresPopulation = 1 and HasAdjacency = 1;
+insert or ignore into Building_YieldChangesBonusWithPower (BuildingType, YieldType, YieldChange) values
+	('BUILDING_ESTADIO_DO_MARACANA', 'YIELD_GOLD', 12);
 
-insert or replace into Types
-    (Type,                                      Kind)
-select
-    'BUILDING_MARACANA_DUMMY_' || DistrictType, 'KIND_BUILDING'
-from HD_Maracana_DistrictBonus;
--- 记录虚拟建筑
-insert or replace into HD_DUMMY_BUILDINGS (BuildingType)
-	select 'BUILDING_MARACANA_DUMMY_' || DistrictType from HD_Maracana_DistrictBonus;
-insert or replace into Buildings 
-    (BuildingType, Name, Description, PrereqDistrict, Cost, MustPurchase) 
-select
-	'BUILDING_MARACANA_DUMMY_' || DistrictType,
-	'LOC_BUILDING_MARACANA_DUMMY_' || DistrictType || '_NAME',
-	'LOC_BUILDING_MARACANA_DUMMY_' || DistrictType || '_DESCRIPTION',
-	DistrictType,
-	0, 1
-from HD_Maracana_DistrictBonus;
-insert or replace into Buildings_XP2
-	(BuildingType,									Pillage)
-select
-	'BUILDING_MARACANA_DUMMY_' || DistrictType,		0
-from HD_Maracana_DistrictBonus;
-insert or ignore into Types
-	(Type,										Kind)
-values
-	('BUILDING_MARACANA_DUMMY_INTERNAL_ONLY',	'KIND_BUILDING');
--- 记录虚拟建筑
-insert or replace into HD_DUMMY_BUILDINGS (BuildingType)
-	values ('BUILDING_MARACANA_DUMMY_INTERNAL_ONLY');
-insert or ignore into Buildings
-	(BuildingType,								Cost,	Name,												InternalOnly)
-values
-	('BUILDING_MARACANA_DUMMY_INTERNAL_ONLY',	0,		'LOC_BUILDING_MARACANA_DUMMY_INTERNAL_ONLY_NAME',	1);
-insert or replace into BuildingPrereqs
-	(Building,										PrereqBuilding)
-select
-	'BUILDING_MARACANA_DUMMY_' || DistrictType,		'BUILDING_MARACANA_DUMMY_INTERNAL_ONLY'
-from HD_Maracana_DistrictBonus;
-insert or replace into Building_CitizenYieldChanges
-	(BuildingType,									YieldType,	YieldChange)
-select
-	'BUILDING_MARACANA_DUMMY_' || DistrictType,		YieldType,	4
-from HD_Maracana_DistrictBonus;
-insert or replace into BuildingModifiers
-	(BuildingType,						ModifierId)
-select
-	'BUILDING_ESTADIO_DO_MARACANA',		'MARACANA_' || DistrictType || '_EXPERT_ATTACH'
-from HD_Maracana_DistrictBonus;
-insert or replace into Modifiers
-	(ModifierId,										ModifierType,										SubjectRequirementSetId)
-select
-	'MARACANA_' || DistrictType || '_EXPERT_ATTACH', 	'MODIFIER_PLAYER_DISTRICTS_ATTACH_MODIFIER',		NULL
-from HD_Maracana_DistrictBonus;
-insert or replace into ModifierArguments
-	(ModifierId,										Name,				Value)
-select
-	'MARACANA_' || DistrictType || '_EXPERT_ATTACH', 	'ModifierId',		'MARACANA_' || DistrictType || '_EXPERT_YIELD'
-from HD_Maracana_DistrictBonus;
-insert or replace into Modifiers
-	(ModifierId,										ModifierType,												OwnerRequirementSetId)
-select
-	'MARACANA_' || DistrictType || '_EXPERT_YIELD', 	'MODIFIER_SINGLE_CITY_GRANT_BUILDING_IN_CITY_IGNORE',		'DISTRICT_IS_' || DistrictType || '_REQUIREMENTS'
-from HD_Maracana_DistrictBonus;
-insert or replace into ModifierArguments
-	(ModifierId,										Name,				Value)
-select
-	'MARACANA_' || DistrictType || '_EXPERT_YIELD', 	'BuildingType',		'BUILDING_MARACANA_DUMMY_' || DistrictType
-from HD_Maracana_DistrictBonus;
+insert or ignore into Buildings_XP2 (BuildingType, RequiredPower, EntertainmentBonusWithPower) values
+	('BUILDING_ESTADIO_DO_MARACANA', 6, 2);
+
+insert or replace into BuildingModifiers (BuildingType, ModifierId) values
+	('BUILDING_ESTADIO_DO_MARACANA', 'MARACANA_SPECIALIST_YIELDS_BONUS'),
+	('BUILDING_ESTADIO_DO_MARACANA', 'MARACANA_SPECIALIST_GPP_BONUS');
+
+insert or replace into Modifiers (ModifierId, ModifierType) values
+	('MARACANA_SPECIALIST_YIELDS_BONUS',	'MODIFIER_PLAYER_ADJUST_PROPERTY'),
+	('MARACANA_SPECIALIST_GPP_BONUS',			'MODIFIER_PLAYER_ADJUST_PROPERTY');
+
+insert or replace into ModifierArguments (ModifierId, Name, Value) values
+	('MARACANA_SPECIALIST_YIELDS_BONUS',	'Key',		'HD_PLAYER_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR'),
+	('MARACANA_SPECIALIST_YIELDS_BONUS',	'Amount',	100),
+	('MARACANA_SPECIALIST_GPP_BONUS',			'Key',		'HD_PLAYER_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR'),
+	('MARACANA_SPECIALIST_GPP_BONUS',			'Amount',	100);
 
 -- 牛津大学/莫斯科大剧院
 update Modifiers set OwnerRequirementSetId = 'PLAYER_IS_AI' where ModifierId in ('OXFORD_UNIVERSITY_FREE_TECHS', 'BOLSHOI_THEATRE_FREE_CIVICS', 'ARECIBO_FREE_TECHS');

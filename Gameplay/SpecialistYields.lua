@@ -2,6 +2,7 @@ Utils = ExposedMembers.DLHD.Utils;
 
 -- 专家产出 固定值 (只支持正值)
 local SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG = 'HD_SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_'; -- 单城某个区域某项产出
+local CITY_ALL_SPECIALIST_YIELD_BONUS_TAG = 'HD_CITY_ALL_SPECIALIST_YIELD_BONUS_'; -- 单城所有区域某项产出
 local PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG = 'HD_PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_'; -- 境内某个区域某项产出
 local PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG = 'HD_PLAYER_ALL_SPECIALIST_YIELD_BONUS_'; -- 境内所有区域某项产出
 -- 专家产出 百分比
@@ -45,10 +46,14 @@ local Cache_District_GPPMap = {};
 -- 获取区域专家信息
 function GetDistrictSpecialistData(district)
   if not district then return; end
+  if not district:IsComplete() or district:IsPillaged() then return; end
+
   local plot = Map.GetPlot(district:GetX(), district:GetY());
   if not plot then return; end
   local city = district:GetCity();
   if not city then return; end
+  local player = Players[city:GetOwner()];
+  if not player then return; end
 
   local districtType = district:GetType();
   local districtInfo = GameInfo.Districts[districtType];
@@ -79,7 +84,7 @@ function GetDistrictSpecialistData(district)
   };
   
   -- 获取区域信息
-  data.DistrictType = districtType;
+  data.DistrictType = districtInfo.DistrictType;
   data.DistrictIndex = district:GetID();
 
   dprint("=======================================");
@@ -90,20 +95,21 @@ function GetDistrictSpecialistData(district)
     yieldData.BaseAmount = Utils.GetPlotYield(plot:GetX(), plot:GetY(), row.Index);
     -- 获取额外产出/每人
     local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local extra2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local extra3 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
-    yieldData.ExtraAmount = math.max(0, extra1 + extra2 + extra3);
+    local extra2 = city:GetProperty(CITY_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
+    local extra3 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
+    local extra4 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
+    yieldData.ExtraAmount = math.max(0, extra1 + extra2 + extra3 + extra4);
     -- 获取百分比
     local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
     local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
     local scalingFactor3 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. row.YieldType) or 0;
     local scalingFactor4 = city:GetProperty(CITY_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG) or 0;
     local scalingFactor5 = player:GetProperty(PLAYER_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG) or 0;
-    yieldData.ScalingFactor = math.max(0, 1 + scalingFactor1 + scalingFactor2 + scalingFactor3 + scalingFactor4 + scalingFactor5);
+    yieldData.ScalingFactor = math.max(0, 1 + scalingFactor1/100 + scalingFactor2/100 + scalingFactor3/100 + scalingFactor4/100 + scalingFactor5/100);
 
     data.YieldMap[row.YieldType] = yieldData;
 
-    if yieldData.BaseAmount + yieldData.ExtraAmount > 0 then 
+    if yieldData.BaseAmount + yieldData.ExtraAmount ~= 0 then 
       dprint(Locale.Lookup(row.Name) .. ":");
       dprint("BaseAmount: " .. yieldData.BaseAmount);
       dprint("ExtraAmount: " .. yieldData.ExtraAmount);
@@ -139,7 +145,7 @@ function GetDistrictSpecialistData(district)
     local scalingFactor3 = player:GetProperty(PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_TAG .. row.GreatPersonClassType) or 0;
     local scalingFactor4 = city:GetProperty(CITY_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG) or 0;
     local scalingFactor5 = player:GetProperty(PLAYER_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG) or 0;
-    GPPData.ScalingFactor = math.max(0, 1 + scalingFactor1 + scalingFactor2 + scalingFactor3 + scalingFactor4 + scalingFactor5);
+    GPPData.ScalingFactor = math.max(0, 1 + scalingFactor1/100 + scalingFactor2/100 + scalingFactor3/100 + scalingFactor4/100 + scalingFactor5/100);
 
     data.GPPMap[row.GreatPersonClassType] = GPPData;
 
@@ -212,18 +218,28 @@ function RefreshCitySpecialistData(playerId, cityId)
   dprint("=======================================");
   dprint(Locale.Lookup(city:GetName()) .. " 专家额外产出：");
   for YieldType, Amount in pairs(totalData.Yields) do
-    Utils.BinaryCompress(math.ceil(Amount), plot, PLOT_BINARY_COMPRESS_YIELD_TAG .. YieldType);
-    if Amount > 0 then
-      dprint('+' .. math.ceil(Amount) .. ' ' .. Locale.Lookup('LOC_' .. YieldType .. '_NAME'));
+    if YieldType == 'YIELD_GOLD' then
+      -- 目前只有金币支持负值
+      if Amount < 0 then
+        Utils.BinaryCompress(0, plot, PLOT_BINARY_COMPRESS_YIELD_TAG .. 'YIELD_GOLD');
+        Utils.BinaryCompress(-math.ceil(Amount), plot, PLOT_BINARY_COMPRESS_YIELD_TAG .. 'NEGA_YIELD_GOLD');
+      else
+        Utils.BinaryCompress(math.ceil(Amount), plot, PLOT_BINARY_COMPRESS_YIELD_TAG .. 'YIELD_GOLD');
+        Utils.BinaryCompress(0, plot, PLOT_BINARY_COMPRESS_YIELD_TAG .. 'NEGA_YIELD_GOLD');
+      end
+    else
+      local adj_amount = math.max(0, Amount);
+      Utils.BinaryCompress(math.ceil(adj_amount), plot, PLOT_BINARY_COMPRESS_YIELD_TAG .. YieldType);
     end
+
+    dprint(math.ceil(Amount) .. ' ' .. Locale.Lookup('LOC_' .. YieldType .. '_NAME'));
   end
   dprint("=======================================");
   dprint(Locale.Lookup(city:GetName()) .. " 专家额外伟人点：");
   for GreatPersonClassType, Amount in pairs(totalData.GPPs) do
-    Utils.BinaryCompress(math.ceil(Amount), plot, PLOT_BINARY_COMPRESS_GPP_TAG .. GreatPersonClassType);
-    if Amount > 0 then
-      dprint('+' .. math.ceil(Amount) .. ' ' .. Locale.Lookup('LOC_' .. GreatPersonClassType .. '_NAME'));
-    end
+    local adj_amount = math.max(0, Amount);
+    Utils.BinaryCompress(math.ceil(adj_amount), plot, PLOT_BINARY_COMPRESS_GPP_TAG .. GreatPersonClassType);
+    dprint(math.ceil(Amount) .. ' ' .. Locale.Lookup('LOC_' .. GreatPersonClassType .. '_NAME'));
   end
 end
 
@@ -232,6 +248,7 @@ function RefreshSpecialistDataIfPending(playerId)
 	if (pendingRefresh[playerId] == nil) or (pendingRefresh[playerId] == 1) then
     local player = Players[playerId];
     if not player then return; end
+    if not player:IsMajor() then return; end
 
     for _, city in player:GetCities():Members() do
       RefreshCitySpecialistData(playerId, city:GetID());
@@ -240,32 +257,54 @@ function RefreshSpecialistDataIfPending(playerId)
 	end
 end
 
+-- 城市界面按钮点击
+function CityButtonRefreshSpecialistData(playerId, param)
+  local cityId = param.CityId;
+  if cityId then
+    RefreshCitySpecialistData(playerId, cityId);
+  end
+end
+
 -- 刷新数据事件
 function Initialize ()
   -- 切换城市
-  Events.CitySelectionChanged.Add(RefreshCitySpecialistData);
+  -- Events.CitySelectionChanged.Add(RefreshSpecialistDataIfPending);
+  -- 区域完成建造
+  -- GameEvents.OnDistrictConstructed.Add(function (playerId, districtId, x, y)
+  --   local district = CityManager.GetDistrictAt(x, y);
+  --   if not district then return; end
+	--   local city = district:GetCity();
+  --   if not city then return; end
+
+	-- 	RefreshCitySpecialistData(playerId, city:GetID());
+	-- end);
+  
+  -- 城市界面按钮点击
+  GameEvents.HD_RefreshSpecialistYieldsProperty.Add(CityButtonRefreshSpecialistData);
 
   -- 过回合
 	GameEvents.PlayerTurnStarted.Add(RefreshSpecialistDataIfPending);
   GameEvents.OnPlayerTurnEnded.Add(RefreshSpecialistDataIfPending);
 
-  -- 手动点击
-	GameEvents.HD_RefreshSpecialistDataIfPending.Add(RefreshSpecialistDataIfPending);
-
   -- 区域/建筑/城市
-	Events.BuildingAddedToMap.Add(function (x, y, buildingId, playerId, misc2, misc3)
+	GameEvents.BuildingConstructed.Add(function (playerId, cityId, buildingId, plotId, bOriginalConstruction)
 		pendingRefresh[playerId] = 1;
 	end);
 	GameEvents.BuildingPillageStateChanged.Add(function (playerId, cityId, buildingId, pillageState)
 		pendingRefresh[playerId] = 1;
 	end);
-	Events.DistrictAddedToMap.Add(function (playerId, districtId, cityId, x, y, districtType, percentComplete)
+	GameEvents.OnDistrictConstructed.Add(function (playerId, districtId, x, y)
 		pendingRefresh[playerId] = 1;
 	end);
 	Events.DistrictRemovedFromMap.Add(function (playerId, districtId, cityId, x, y, districtType)
 		pendingRefresh[playerId] = 1;
 	end);
-	Events.CityAddedToMap.Add(function (playerId, cityId, x, y)
+	-- Events.CityAddedToMap.Add(function (playerId, cityId, x, y)
+	-- 	pendingRefresh[playerId] = 1;
+	-- end);
+
+  -- 工作人口改变
+  Events.CityWorkerChanged.Add(function (playerId, cityId, x, y)
 		pendingRefresh[playerId] = 1;
 	end);
 
@@ -310,4 +349,4 @@ function Initialize ()
 	-- end);
 end
 
--- Events.LoadGameViewStateDone.Add(Initialize);
+Events.LoadGameViewStateDone.Add(Initialize);

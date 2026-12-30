@@ -59,6 +59,12 @@ insert or replace into EnglishText (Tag, Text) values
 
 	("LOC_TOOLTIP_RESOURCE_IMPROVED_BY",							    "Improved by: "),
   
+	("LOC_TOOLTIP_CITY_TOTAL_APPEAL",							        "Total Appeal of all plots within the city: {1_Amount}."),
+  
+	("LOC_TOOLTIP_CITY_SPECIALIST_YIELDS",				        "City total Specialist yields:"),
+	("LOC_TOOLTIP_CITY_SPECIALIST_YIELDS_NONE",				    "City total Specialist yields: None"),
+	("LOC_TOOLTIP_CITY_DISTRICT_SPECIALIST_YIELDS",				"{1_DistrictIcon} {2_DistrictName}: Already assigned {3_WorkerAmount} [ICON_CITIZEN] {3_WorkerAmount : plural 1?Specialist; other?Specialists;}"),
+  
   ("LOC_TOOLTIP_REGIONAL_EFFECT_RANGE",							    "{1_num}-tile Regional Effect: The basic yields of this Wonder are extend to other cities within {1_num} tiles."),
 	("LOC_TOOLTIP_REGIONAL_EFFECT_RANGE_MODIFIER",		    "{1_num}-tile Regional Effect: Cities with City Center or Neighborhood within {1_num} tiles of this building receive the following bonuses, except those cities that have already received this bonus from the same building:"),
 	("LOC_TOOLTIP_REGIONAL_EFFECT_REQ",								    "(requires {1_TechOrCivicName})"),
@@ -139,6 +145,12 @@ insert or replace into LocalizedText (Language, Tag, Text) values
 	("zh_Hans_CN", "LOC_TOOLTIP_DISTRICT_CITIZEN_YIELDS_HEADER",		    "专家收益："),
 
 	("zh_Hans_CN", "LOC_TOOLTIP_RESOURCE_IMPROVED_BY",							    "改良设施："),
+
+	("zh_Hans_CN", "LOC_TOOLTIP_CITY_TOTAL_APPEAL",							        "城市境内总魅力值：{1_Amount}。"),
+  
+	("zh_Hans_CN", "LOC_TOOLTIP_CITY_SPECIALIST_YIELDS",				        "城市总专家产出："),
+	("zh_Hans_CN", "LOC_TOOLTIP_CITY_SPECIALIST_YIELDS_NONE",				    "城市总专家产出：无"),
+	("zh_Hans_CN", "LOC_TOOLTIP_CITY_DISTRICT_SPECIALIST_YIELDS",				"{1_DistrictIcon} {2_DistrictName}：已派遣{3_WorkerAmount}名 [ICON_CITIZEN] 专家"),
 
 	("zh_Hans_CN", "LOC_TOOLTIP_REGIONAL_EFFECT_RANGE",						      "{1_num}环辐射：此奇观的基础产出延伸到{1_num}个单元格内的其它城市。"),
 	("zh_Hans_CN", "LOC_TOOLTIP_REGIONAL_EFFECT_RANGE_MODIFIER",		    "{1_num}环辐射：拥有在此建筑{1_num}个单元格内的市中心或社区的城市获得以下加成，但不包括已经从相同建筑获得过此加成的城市："),

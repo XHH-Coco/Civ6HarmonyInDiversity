@@ -1124,3 +1124,7 @@ from BuildingCorrespondingYieldType_HD, HD_Binary_Compress where Exp < 11 and Un
 insert or ignore into ModifierArguments (ModifierId, Name, Value) select
 	'HD_GEORGIA_' || BuildingType || '_' || YieldType || '_' || Exp, 'BuildingType', BuildingType
 from BuildingCorrespondingYieldType_HD, HD_Binary_Compress where Exp < 11 and UniqueReplication = 0 and PrereqDistrict = 'DISTRICT_CITY_CENTER';
+
+-------------------------------------------------------------------
+-- 记录有巨作槽的虚拟建筑
+update HD_DUMMY_BUILDINGS set HasGreatWorkSlot = 1 where BuildingType in (select BuildingType from Building_GreatWorks);

@@ -875,7 +875,7 @@
       <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_256.dds</File>
       <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_FOW_256.dds</File>
       <!-- 文明资源 End -->
-      <File>Assets/CityButtons/CityButtons_32.dds</File>
+      <File>Assets/CityButtons/CityButtons_44.dds</File>
       <File>Assets/Commemorations/HD_Commemorations_86.dds</File>
       <File>Assets/Commemorations/HD_Commemorations_256.dds</File>
       <File>Assets/CustomEvents/HD_SCOTLAND_SELECTIONS_256.dds</File>
@@ -1006,10 +1006,12 @@
       <File>UI/Custom/Potala_Panel.xml</File>
       <File>UI/Custom/China_NotificationManager.xml</File>
       <File>UI/Custom/China_Panel.xml</File>
+      <File>UI/Custom/CityButton_America.xml</File>
       <File>UI/Custom/CityButton_ResourceClassification.xml</File>
       <File>UI/Custom/CityButton_RegionalYields.xml</File>
       <File>UI/Custom/CityButton_Magnanimous.xml</File>
       <File>UI/Custom/CityButton_Misc.xml</File>
+      <File>UI/Custom/CityButton_SpecialistYields.xml</File>
       <File>UI/Custom/ResourceSelection.xml</File>
       <File>UI/Custom/CityStateSelection.xml</File>
     </AddUserInterfaces>
@@ -1809,6 +1811,7 @@
       <File>UpdateDataBase/DL_WonderTheming.sql</File>
       <File>UpdateDataBase/DL_ModifierString.sql</File>
       <File>UpdateDataBase/HD_Governors.sql</File>
+      <File>UpdateDataBase/HD_Specialist_Yields.sql</File>
     </UpdateDatabase>
     <UpdateDatabase id="DL_Late_Temp" criteria="Expansion2">
       <Properties><LoadOrder>16012</LoadOrder></Properties>
@@ -2230,16 +2233,6 @@
       <File>UI/Replacement/HD_PKSpyUnitPromotionPopup.lua</File>
       <File>UI/Replacement/HD_PKSpyUnitPromotionPopup.xml</File>
     </ImportFiles>
-    <AddUserInterfaces id="HD_AMERICA_AddUI">
-      <Properties>
-        <Context>InGame</Context>
-      </Properties>
-      <File>UI/Replacement/America_UI.xml</File>
-    </AddUserInterfaces>
-    <ImportFiles id="HD_AMERICA_ImportFiles">
-      <File>UI/Replacement/America_UI.lua</File>
-      <File>UI/Replacement/America_UI.xml</File>
-    </ImportFiles>
 
     <!-- 自定义事件框架 -->
     <UpdateDatabase id="HD_CustomEvents_Database" criteria="Expansion2">
@@ -2460,6 +2453,8 @@
     <File>UI/Custom/NotificationPanel_China.lua</File>
     <File>UI/Custom/China_Panel.lua</File>
     <File>UI/Custom/China_Panel.xml</File>
+    <File>UI/Custom/CityButton_America.lua</File>
+    <File>UI/Custom/CityButton_America.xml</File>
     <File>UI/Custom/CityButton_ResourceClassification.lua</File>
     <File>UI/Custom/CityButton_ResourceClassification.xml</File>
     <File>UI/Custom/CityButton_RegionalYields.lua</File>
@@ -2468,6 +2463,8 @@
     <File>UI/Custom/CityButton_Magnanimous.xml</File>
     <File>UI/Custom/CityButton_Misc.lua</File>
     <File>UI/Custom/CityButton_Misc.xml</File>
+    <File>UI/Custom/CityButton_SpecialistYields.lua</File>
+    <File>UI/Custom/CityButton_SpecialistYields.xml</File>
     <File>UI/Custom/ResourceSelection.xml</File>
     <File>UI/Custom/ResourceSelection.lua</File>
     <File>UI/Custom/CityStateSelection.xml</File>
@@ -2506,8 +2503,6 @@
     <File>UI/Replacement/HD_PKSpyUnitPromotionPopup.lua</File>
     <File>UI/Replacement/HD_PKSpyUnitPromotionPopup.xml</File>
     <File>UI/Replacement/EspionageSupport.lua</File>
-    <File>UI/Replacement/America_UI.lua</File>
-    <File>UI/Replacement/America_UI.xml</File>
     <File>UI/Replacement/HD_DedicationPopup.lua</File>
     <File>UI/Replacement/HD_PlotInfo.lua</File>
     <File>UI/Replacement/HD_ActionPanel.lua</File>
@@ -2824,6 +2819,7 @@
     <File>UpdateDataBase/HD_Governors.sql</File>
     <File>UpdateDataBase/HD_GovernorDefinitions.sql</File>
     <File>UpdateDataBase/HD_Governors_Late.sql</File>
+    <File>UpdateDataBase/HD_Specialist_Yields.sql</File>
     <File>UpdateDataBase/Classifications/HD_Classification_Tables.sql</File>
     <File>UpdateDataBase/Classifications/HD_Building_Classification.sql</File>
     <File>UpdateDataBase/Classifications/HD_District_Classification.sql</File>
@@ -3093,7 +3089,7 @@
     <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_256.dds</File>
     <File>Assets/Resources/Netherlands/RESOURCES_CIVILIZATION_NETHERLANDS_FOW_256.dds</File>
     <!-- 文明资源 End -->
-    <File>Assets/CityButtons/CityButtons_32.dds</File>
+    <File>Assets/CityButtons/CityButtons_44.dds</File>
     <File>Assets/Commemorations/HD_Commemorations_86.dds</File>
     <File>Assets/Commemorations/HD_Commemorations_256.dds</File>
     <File>Assets/CustomEvents/HD_SCOTLAND_SELECTIONS_256.dds</File>

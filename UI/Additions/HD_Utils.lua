@@ -1080,6 +1080,28 @@ end
 InitDistrictSortList();
 Utils.DistrictSortMap = DistrictSortMap;
 
+-- 产出类型有序列表
+local YieldSortedList = {};
+function InitYieldSortedList()
+  for row in GameInfo.Yields() do
+    table.insert(YieldSortedList, {row.YieldType, row.Name, row.IconString});
+  end
+end
+InitYieldSortedList();
+Utils.YieldSortedList = YieldSortedList;
+
+-- 伟人类型有序列表
+local GreatPersonSortedList = {};
+function InitGreatPersonSortedList()
+  for row in GameInfo.GreatPersonClasses() do
+    if row.AvailableInTimeline then
+      table.insert(GreatPersonSortedList, {row.GreatPersonClassType, row.Name, row.IconString});
+    end
+  end
+end
+InitGreatPersonSortedList();
+Utils.GreatPersonSortedList = GreatPersonSortedList;
+
 -- 获取城市电力
 function IsCityFullyPowered(playerId, cityId)
   local city = CityManager.GetCity(playerId, cityId)

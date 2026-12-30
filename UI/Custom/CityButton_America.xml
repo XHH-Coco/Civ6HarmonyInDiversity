@@ -6,7 +6,7 @@
 	<Stack ID="America_HD_City_Stack" Anchor="C,B" StackGrowth="Right" StackPadding="4">
 		<Button ID="America_HD_City_Button" Anchor="L,B" Size="44,53" Texture="UnitPanel_ActionButton">
 			<!-- An Image inside the Button that requires a texture -->
-			<Image ID="America_HD_City_Icon" Anchor="C,C" Offset="0,-3" Size="38,38" Icon="ICON_UNITCOMMAND_LIBERATION_LINCOLN"/>
+			<Image ID="America_HD_City_Icon" Anchor="C,C" Offset="0,-3" Size="44,44" Icon="ICON_HD_CITYBUTTONS_AMERICA"/>
 		</Button>
 	</Stack>
 </Context>

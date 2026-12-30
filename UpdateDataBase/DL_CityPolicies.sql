@@ -54,6 +54,8 @@ select
 	BuildingType,	'LOC_' || BuildingType || '_NAME',	1,		'LOC_' || BuildingType || '_DESCRIPTION'
 from CityPolicyMaster;
 
+insert or replace into HD_DUMMY_BUILDINGS (BuildingType) select BuildingType from CityPolicyMaster;
+
 insert or replace into Buildings_XP2 (BuildingType, Pillage)
 select BuildingType, 0 from CityPolicyMaster;
 
