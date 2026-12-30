@@ -724,6 +724,18 @@ function AssignStartingPlots:__SetStartMinor(plots)
             iContinentIndex = iContinentIndex + 1;
             --print("Fertility: ", sortedPlots[iContinentIndex].Fertility)
 
+            -- HD：跳过已经被占用的格子，否则退而求其次时城邦会和别人同格，开不了局
+            local bUsed = false;
+            for k, plot in ipairs(self.majorCopy) do
+                if (plot:GetIndex() == pTempPlot:GetIndex()) then bUsed = true; end
+            end
+            for k, plot in ipairs(self.minorStartPlots) do
+                if (plot:GetIndex() == pTempPlot:GetIndex()) then bUsed = true; end
+            end
+            if(bUsed == true) then
+                break
+            end
+
             -- Checks to see if the plot is impassable
             if(pTempPlot:IsImpassable() == true) then
                 break

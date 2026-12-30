@@ -52,6 +52,7 @@ function GenerateMap()
 	local biggest_area = Areas.FindBiggestArea(false);
 	print("After Adding Hills: ", biggest_area:GetPlotCount());
 	AddTerrainFromContinents(plotTypes, terrainTypes, 5, g_iW, g_iH, iContinentBoundaryPlots);
+	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = true, maxCluster = 6});
 	AreaBuilder.Recalculate();
 	
 	-- River generation is affected by plot types, originating from highlands and preferring to traverse lowlands.

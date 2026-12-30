@@ -76,6 +76,7 @@ function GenerateMap()
 	local biggest_area = Areas.FindBiggestArea(false);
 	print("After Adding Hills: ", biggest_area:GetPlotCount());
 	AddTerrainFromContinents(plotTypes, terrainTypes, world_age, g_iW, g_iH, iContinentBoundaryPlots, true); -- Remove Coastal Mountains.
+	ScatterHills(plotTypes, terrainTypes, {maxNeighbors = 2, move = true, maxCluster = 6});
 
 	AreaBuilder.Recalculate();
 	TerrainBuilder.AnalyzeChokepoints();
@@ -347,32 +348,6 @@ function GeneratePlotTypes(world_age)
 
 	plotTypes = ApplyTectonics(args, plotTypes);
 	plotTypes = AddLonelyMountains(plotTypes, mountainRatio);
-
-	--防止丘陵聚团生成，强制转换相邻4个及以上丘陵的丘陵单元格变为平原单元格
-	local plot_size = args.iW * args.iH;
-
-	for x = 0, args.iW - 1 do
-		for y = 0, args.iH - 1 do
-			local i = y * args.iW + x + 1;
-			if plotTypes[i] == g_PLOT_TYPE_HILLS then
-				local iAdjHillCount = 0;
-				for dx=-1,1 do
-					for dy=-1,1 do
-						local j = i + dy * args.iW + dx;
-						distance = Map.GetPlotDistance(i, j);
-						if(j > 0 and j < plot_size and distance == 1) then
-							if(plotTypes[j] == g_PLOT_TYPE_HILLS) then
-								iAdjHillCount = iAdjHillCount + 1;
-							end
-						end
-					end
-				end
-				if (iAdjHillCount > 3) then
-					plotTypes[i] = g_PLOT_TYPE_LAND;
-				end
-			end
-		end
-	end
 
 	return  plotTypes;
 end
