@@ -174,7 +174,7 @@ function GenerateMap()
         OilMultiply =       1.5,	--调整石油资源丰度
         AluminumMultiply =  1.2,	--调整铝资源丰度
         ExtraLuxuries = {   
-            "RESOURCE_SAFFRON",			--藏红花
+            "RESOURCE_SAFFRON",			--番红花
             "RESOURCE_ALOE",			--芦荟
             "RESOURCE_COTTON",			--棉花
             "RESOURCE_P0K_PAPYRUS"		--纸莎草

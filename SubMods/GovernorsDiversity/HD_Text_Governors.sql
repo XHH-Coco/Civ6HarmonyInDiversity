@@ -145,12 +145,12 @@ values
     -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_TAX_COLLECTOR_DESCRIPTION",                 "起始城市中的每个水域单元格为国际 [ICON_TRADEROUTE] 贸易路线提供+2 [ICON_GOLD] 金币。"),
     --     -- 左四
     -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_CONTRACTOR_NAME",                           "跨国公司"),
-    -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_CONTRACTOR_DESCRIPTION",                    "本城每有一座商业中心建筑或港口建筑，玩家的 [ICON_GREATMERCHANT] 大商人点数积累速度+25%。"),
+    -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_CONTRACTOR_DESCRIPTION",                    "本城每有一座商业中心建筑或港口建筑，玩家的 [ICON_GREATMERCHANT] 大商人点数+25%。"),
     -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_CONTRACTOR_DESCRIPTION_CORP",               "所有城市 [ICON_GreatWork_Product] 产品的产出翻倍。研究“资本主义”市政后本城 [ICON_GreatWork_Product] 产品提供的 [ICON_Tourism] 旅游业绩+100%。"),
     --     -- 右四
     -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_MULTINATIONAL_CORP_NAME",                   "金融中心"),
     -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_MULTINATIONAL_CORP_DESCRIPTION",            "本城+20% [ICON_GOLD] 金币，商业中心和港口的三级建筑为本城+10% [ICON_GOLD] 金币。"),
-    -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_MULTINATIONAL_CORP_DESCRIPTION_CORP",       "本城每有一座商业中心建筑或港口建筑，玩家的 [ICON_GREATMERCHANT] 大商人点数积累速度+25%。本城+20% [ICON_GOLD] 金币，商业中心和港口的三级建筑为本城+10% [ICON_GOLD] 金币。"),
+    -- ("zh_Hans_CN",  "LOC_GOVERNOR_PROMOTION_MERCHANT_MULTINATIONAL_CORP_DESCRIPTION_CORP",       "本城每有一座商业中心建筑或港口建筑，玩家的 [ICON_GREATMERCHANT] 大商人点数+25%。本城+20% [ICON_GOLD] 金币，商业中心和港口的三级建筑为本城+10% [ICON_GOLD] 金币。"),
     -- ("zh_Hans_CN",  "LOC_CITY_GOLD_FROM_POPULATION",                                             "{Value : number +#.#;-#.#}来自额外税收"),
 
     -- 维克多

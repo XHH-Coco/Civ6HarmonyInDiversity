@@ -84,7 +84,7 @@ values
     ("zh_Hans_CN",  "LOC_UNCLOCK_FREE_TECH",            					 "立刻完成该科技。[NEWLINE]还可以使用{1_Amount}次。"),
     ("zh_Hans_CN",  "LOC_BUILDING_KILWA_KISIWANI_DESCRIPTION",               "建成后+3 [ICON_ENVOY] 使者。对于每一类城邦，若你是其中至少1个的宗主国，本城中此类城邦对应的产出+15%；若你是其中至少2个的宗主国，本城中此类城邦对应的产出额外+15%。[NEWLINE][NEWLINE]必须建造在与沿海的平坦地形上。"),
     ("zh_Hans_CN",  "LOC_BUILDING_TERRACOTTA_ARMY_DESCRIPTION",              "目前所有单位获得1次强化等级。+1 军事政策槽位。[NEWLINE][NEWLINE]必须建在平坦的草原或平原上，且靠近建议一级建筑的军营区域。"),
-    ("zh_Hans_CN",  "LOC_BUILDING_RUHR_VALLEY_DESCRIPTION",                  "每回合提供6点 [ICON_RESOURCE_COAL] 煤。该城市+15% [ICON_Production] 生产力。每个拥有工业区二级建筑的城市+5% [ICON_Production] 生产力并使玩家的 [ICON_GREATENGINEER] 大工程师点数积累速度+10%。[NEWLINE][NEWLINE]通往此城的国际 [ICON_TradeRoute] 贸易路线为双方+3 [ICON_PRODUCTION] 生产力。通往此城的国内 [ICON_TradeRoute] 贸易路线+6 [ICON_PRODUCTION] 生产力。[NEWLINE][NEWLINE]必须沿河而建，且与拥有二级建筑的工业区相邻。"),
+    ("zh_Hans_CN",  "LOC_BUILDING_RUHR_VALLEY_DESCRIPTION",                  "每回合提供6点 [ICON_RESOURCE_COAL] 煤。该城市+15% [ICON_Production] 生产力。每个拥有工业区二级建筑的城市+5% [ICON_Production] 生产力并使玩家的 [ICON_GREATENGINEER] 大工程师点数+10%。[NEWLINE][NEWLINE]通往此城的国际 [ICON_TradeRoute] 贸易路线为双方+3 [ICON_PRODUCTION] 生产力。通往此城的国内 [ICON_TradeRoute] 贸易路线+6 [ICON_PRODUCTION] 生产力。[NEWLINE][NEWLINE]必须沿河而建，且与拥有二级建筑的工业区相邻。"),
     ("zh_Hans_CN",  "LOC_BUILDING_SYDNEY_OPERA_HOUSE_DESCRIPTION",           "建成时，获得一位 [ICON_GreatMusician] 大音乐家。所有由玩家创立且有总督就职的城市中，来自奇观和巨作的 [Icon_Tourism] 旅游业绩+100%，其中来自 [ICON_GREATWORK_MUSIC] 音乐巨作的 [Icon_Tourism] 旅游业绩额外+100%。每回合额外获得等于 [Icon_Tourism] 境内旅游业绩50%的 [ICON_GOLD] 金币。[NEWLINE][NEWLINE]必须建在靠近陆地且相邻港口的浅海上。"),
     ("zh_Hans_CN",  "LOC_BUILDING_HERMITAGE_DESCRIPTION",                    "来自本城的艺术巨作的 [Icon_Tourism] 旅游业绩+200%。每招募1个大艺术家，获得等同于下一位 [ICON_GreatArtist] 大艺术家所需点数15%的所有类型的 [ICON_GreatPerson] 伟人点数。[NEWLINE][NEWLINE]必须相邻河流建造。"),
     ("zh_Hans_CN",  "LOC_NOTIFIER_HERMITAGE_GPP",                            "{1_Amount}伟人点数从艾尔米塔什博物馆效果中获得!"),
@@ -132,7 +132,7 @@ values
     ("zh_Hans_CN",  "LOC_BUILDING_STATUE_LIBERTY_EXPANSION2_DESCRIPTION",                  "你建造在每一片海域上的首座港口为你提供+1 [ICON_TRADEROUTE] 贸易路线容量。起始城市中的每个水域单元格为国际 [ICON_TRADEROUTE] 贸易路线提供+1 [ICON_GOLD] 金币。[NEWLINE][NEWLINE]+4外交胜利点数。开放所有城邦的边境。为所有海军回复生命值并升级为舰队。每回合获得等同于在城邦境内驻军总军力5%的影响力。[NEWLINE][NEWLINE]必须建造在与港口相邻的浅海单元格上，且城市必须拥有港口三级建筑。"),
     ("zh_Hans_CN",  "LOC_BUILDING_BOLSHOI_THEATRE_DESCRIPTION",              			   "完成时，奖励2项当前可以研究的市政（点击市政树上的市政图标来选择被奖励的市政）。[NEWLINE][NEWLINE]必须建在邻近剧院广场的平坦地形上。"),
     ("zh_Hans_CN",  "LOC_UNCLOCK_FREE_CIVIC",              								   "立刻完成该市政。[NEWLINE]还可以使用{1_Amount}次。"),
-    ("zh_Hans_CN",  "LOC_BUILDING_EIFFEL_TOWER_DESCRIPTION",                               "所有城市单元格+2魅力。境内建造在魅力不低于8的单元格上的区域相邻加成+50%，相邻加成也提供相等的 [ICON_TOURISM] 旅游业绩，并为玩家+15%该区域所对应伟人的点数积累速度。[NEWLINE][NEWLINE]必须建在邻近市中心的平坦地形上。"),
+    ("zh_Hans_CN",  "LOC_BUILDING_EIFFEL_TOWER_DESCRIPTION",                               "所有城市单元格+2魅力。境内建造在魅力不低于8的单元格上的区域相邻加成+50%，相邻加成也提供相等的 [ICON_TOURISM] 旅游业绩，并为玩家+15%该区域所对应伟人的点数。[NEWLINE][NEWLINE]必须建在邻近市中心的平坦地形上。"),
     ("zh_Hans_CN",  "LOC_BUILDING_GOLDEN_GATE_BRIDGE_DESCRIPTION",                         "城市中的所有单元格+4魅力。城市中的改良设施与国家公园+100% [ICON_TOURISM] 旅游业绩。本城的每个奇观为以本城为目的地的国内 [ICON_TRADEROUTE] 贸易路线和从本城出发的国际 [ICON_TRADEROUTE] 贸易路线+5 [ICON_GOLD] 金币。[NEWLINE]陆地单位无需上船便可从桥上跨越。大桥的效果与现代道路相同，并会在桥头两端的陆地单元格中建造现代道路（若未修建）。如 [ICON_TRADEROUTE] 贸易路线途径此处，其因目的地修建的区域获得的 [ICON_GOLD] 金币将加倍。[NEWLINE][NEWLINE]必须修建在浅海单元格中。大桥必须修建在相隔一个单元格并关于大桥对称的两个陆地单元格中。大桥左右两侧必须各有至少1个水域单元格。"),
     ("zh_Hans_CN",  "LOC_BUILDING_MONT_ST_MICHEL_DESCRIPTION",                             "宗教单位无视上下船和河流带来的 [ICON_MOVEMENT] 移动力的减益。在回合开始时处于水域的宗教单位获得+2 [ICON_MOVEMENT] 移动力。您的所有使徒自动获得朝圣者和殉道者晋升。若你为该奇观的建造者，首次使每座城市皈依你的宗教时，该城市每拥有1点 [ICON_CITIZEN] 人口，随机获得25点 [ICON_GREATPERSON] 伟人点。提供与堡垒等同的防御加成。[NEWLINE][NEWLINE]必须建在靠近陆地的浅海与湖泊单元格上。必须已经创立宗教。"),
     ("zh_Hans_CN",  "LOC_ABILITY_HD_MONT_ST_MICHEL_IGNORE_RIVER_DESCRIPTION",              "朝圣古迹：无视上下船和河流带来的 [ICON_MOVEMENT] 移动力的减益。若在回合开始时处于水域，则+2 [ICON_MOVEMENT] 移动力。");
@@ -181,8 +181,8 @@ values
     ("zh_Hans_CN",  "LOC_CL_NAT_WONDER_INTERNAL_NAME",                       "满足对应条件才能建造此"),
 
     ("zh_Hans_CN",  "LOC_NAT_WONDER_CL_COLLEGE_NAME",                        "国立学院"),
-    ("zh_Hans_CN",  "LOC_NAT_WONDER_CL_COLLEGE_DESCRIPTION",                 "国家境内只能建造一座。必须与建有一级建筑的学院相邻。[NEWLINE][NEWLINE]获得1个 [ICON_GOVERNOR] 总督头衔。本城+100%学院相邻加成。玩家的 [ICON_GREATSCIENTIST] 大科学家点数积累速度+20%。[ICON_Governor] 总督在本城就职后，每次升级（包括首次升级）都将提供+5% [ICON_Science] 科技值。"),
-    ("zh_Hans_CN",  "LOC_NAT_WONDER_CL_COLLEGE_DESCRIPTION_INTERNAL",        "国家境内只能建造一座。必须与建有一级建筑的学院相邻。[NEWLINE][NEWLINE]获得1个 [ICON_GOVERNOR] 总督头衔。本城+100%学院相邻加成。玩家的 [ICON_GREATSCIENTIST] 大科学家点数积累速度+20%。[ICON_Governor] 总督在本城就职后，每次升级（包括首次升级）都将提供+5% [ICON_Science] 科技值。"),
+    ("zh_Hans_CN",  "LOC_NAT_WONDER_CL_COLLEGE_DESCRIPTION",                 "国家境内只能建造一座。必须与建有一级建筑的学院相邻。[NEWLINE][NEWLINE]获得1个 [ICON_GOVERNOR] 总督头衔。本城+100%学院相邻加成。玩家的 [ICON_GREATSCIENTIST] 大科学家点数+20%。[ICON_Governor] 总督在本城就职后，每次升级（包括首次升级）都将提供+5% [ICON_Science] 科技值。"),
+    ("zh_Hans_CN",  "LOC_NAT_WONDER_CL_COLLEGE_DESCRIPTION_INTERNAL",        "国家境内只能建造一座。必须与建有一级建筑的学院相邻。[NEWLINE][NEWLINE]获得1个 [ICON_GOVERNOR] 总督头衔。本城+100%学院相邻加成。玩家的 [ICON_GREATSCIENTIST] 大科学家点数+20%。[ICON_Governor] 总督在本城就职后，每次升级（包括首次升级）都将提供+5% [ICON_Science] 科技值。"),
     ("zh_Hans_CN",  "LOC_NAT_WONDER_CL_COLLEGE_QUOTE",                       "教育并非为人生做准备，教育就是人生。[NEWLINE]——约翰·杜威"),
     ("zh_Hans_CN",  "LOC_PEDIA_NAT_WONDER_CL_COLLEGE_1",                     "国立高等院校通常是由政府创建或管理的高等教育中枢，其虽具官方属性，却可依据特定教育景观保持独立运作，不受国家直接管控。"),
     ("zh_Hans_CN",  "LOC_PEDIA_NAT_WONDER_CL_COLLEGE_2",                     "部分国立学府承载着民族文化或政治愿景，如爱尔兰国立大学；另一些则专为推进高等教育与学术研究而创立，如中国旨在建设世界一流大学的战略性联盟——九校联盟（C9联盟）。"),

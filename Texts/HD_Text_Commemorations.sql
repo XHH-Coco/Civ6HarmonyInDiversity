@@ -280,7 +280,7 @@ values
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ENLIGHTENED_DESPOTISM_BONUS_DARK_AGE",                     "每建造1座社区、市政广场{LOC_AND_DIPLOMATIC_QUARTER}中的建筑+2 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 原始积累
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ECONOMIC",                                                 "原始积累"),
-  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ECONOMIC_BONUS_GOLDEN_AGE",                                "[ICON_GREATENGINEER] 大工程师和 [ICON_GREATMERCHANT] 大商人点数积累速度+50%。所有 [ICON_TRADEROUTE] 贸易路线+2 [ICON_PRODUCTION] 生产力和+6 [ICON_GOLD] 金币。购买区域、建筑或单位时费用-10%。"),
+  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ECONOMIC_BONUS_GOLDEN_AGE",                                "[ICON_GREATENGINEER] 大工程师和 [ICON_GREATMERCHANT] 大商人点数+50%。所有 [ICON_TRADEROUTE] 贸易路线+2 [ICON_PRODUCTION] 生产力和+6 [ICON_GOLD] 金币。购买区域、建筑或单位时费用-10%。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ECONOMIC_BONUS_NORMAL_AGE",                                "每招募1位 [ICON_GREATENGINEER] 大工程师和 [ICON_GREATMERCHANT] 大商人+2 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ECONOMIC_BONUS_DARK_AGE",                                  "每招募1位 [ICON_GREATENGINEER] 大工程师和 [ICON_GREATMERCHANT] 大商人+2 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 宗教改革
@@ -307,12 +307,12 @@ values
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_INTERNATIONAL_SYSTEM_BONUS_DARK_AGE",                      "每次建立通往盟友城市或宗主城邦的 [ICON_TRADEROUTE] 贸易路线时+3 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 浪漫主义
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ROMANTICISM",                                              "浪漫主义"),
-  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ROMANTICISM_BONUS_GOLDEN_AGE",                             "[ICON_GREATWRITER] 大作家、[ICON_GREATARTIST] 大艺术家和 [ICON_GREATMUSICIAN] 大音乐家点数积累速度+50%。来自巨作的 [ICON_TOURISM] 旅游业绩+300%。"),
+  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ROMANTICISM_BONUS_GOLDEN_AGE",                             "[ICON_GREATWRITER] 大作家、[ICON_GREATARTIST] 大艺术家和 [ICON_GREATMUSICIAN] 大音乐家点数+50%。来自巨作的 [ICON_TOURISM] 旅游业绩+300%。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ROMANTICISM_BONUS_NORMAL_AGE",                             "每次在城市中创作 [ICON_GREATWORK_WRITING] 著作、[ICON_GREATWORK_LANDSCAPE] 艺术或 [ICON_GREATWORK_MUSIC] 音乐巨作+1 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_ROMANTICISM_BONUS_DARK_AGE",                               "每次在城市中创作 [ICON_GREATWORK_WRITING] 著作、[ICON_GREATWORK_LANDSCAPE] 艺术或 [ICON_GREATWORK_MUSIC] 音乐巨作+1 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 科学革命
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_SCIENTIFIC_REVOLUTION",                                    "科学革命"),
-  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_SCIENTIFIC_REVOLUTION_BONUS_GOLDEN_AGE",                   "[ICON_GREATSCIENTIST] 大科学家点数积累速度+30%。为 [ICON_TechBoosted] 尤里卡提供的 [ICON_SCIENCE] 科技值+5%。"),
+  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_SCIENTIFIC_REVOLUTION_BONUS_GOLDEN_AGE",                   "[ICON_GREATSCIENTIST] 大科学家点数+30%。为 [ICON_TechBoosted] 尤里卡提供的 [ICON_SCIENCE] 科技值+5%。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_SCIENTIFIC_REVOLUTION_BONUS_NORMAL_AGE",                   "每研究1项工业时代或以后科技+1 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_SCIENTIFIC_REVOLUTION_BONUS_DARK_AGE",                     "每研究1项工业时代或以后科技+1 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   ------------------------------------------------
@@ -328,7 +328,7 @@ values
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_CAPITAL_EXPORT_BONUS_DARK_AGE",                            "每次在不同大陆的城市间建立国际 [ICON_TRADEROUTE] 贸易路线时+3 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 世界大战
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_WORLD_WAR",                                                "世界大战"),
-  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_WORLD_WAR_BONUS_GOLDEN_AGE",                               "获得一个 [ICON_GREATGENERAL] 大将军。玩家的 [ICON_GREATGENERAL] 大将军点数积累速度+100%。军团和军队+7 [ICON_STRENGTH] 战斗力。拥有军营的城市+10% [ICON_PRODUCTION] 生产力。"),
+  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_WORLD_WAR_BONUS_GOLDEN_AGE",                               "获得一个 [ICON_GREATGENERAL] 大将军。玩家的 [ICON_GREATGENERAL] 大将军点数+100%。军团和军队+7 [ICON_STRENGTH] 战斗力。拥有军营的城市+10% [ICON_PRODUCTION] 生产力。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_WORLD_WAR_BONUS_NORMAL_AGE",                               "军团和军队每击杀一个单位+1 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_WORLD_WAR_BONUS_DARK_AGE",                                 "军团和军队每击杀一个单位+1 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 兵不厌诈
@@ -339,7 +339,7 @@ values
   ------------------------------------------------
   -- 星球大战
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_STAR_WAR",                                                 "星球大战"),
-  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_STAR_WAR_BONUS_GOLDEN_AGE",                                "建造宇航中心和太空竞赛项目时+30%建造速度。每座宇航中心使玩家的 [ICON_GREATSCIENTIST] 大科学家和 [ICON_GREATENGINEER] 大工程师点数积累速度+10%。"),
+  ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_STAR_WAR_BONUS_GOLDEN_AGE",                                "建造宇航中心和太空竞赛项目时+30%建造速度。每座宇航中心使玩家的 [ICON_GREATSCIENTIST] 大科学家和 [ICON_GREATENGINEER] 大工程师点数+10%。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_STAR_WAR_BONUS_NORMAL_AGE",                                "每建造1座宇航中心+3 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   ("zh_Hans_CN",  "LOC_MOMENT_CATEGORY_STAR_WAR_BONUS_DARK_AGE",                                  "每建造1座宇航中心+3 [ICON_GLORY_NORMAL_AGE] 时代得分。"),
   -- 思想风暴

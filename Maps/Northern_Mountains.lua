@@ -108,7 +108,7 @@ function GenerateMap()
 						"RESOURCE_DLV_BISON",		--野牛
 						"RESOURCE_DLV_BISON",		--额外野牛
 						"RESOURCE_SHEEP",			--羊
-						"RESOURCE_LEAD",			--铅锌矿
+						"RESOURCE_LEAD",			--方铅矿
 						"RESOURCE_PINE",			--松木
 						"RESOURCE_PINE",			--额外松木
 						"RESOURCE_BARLEY",			--青稞

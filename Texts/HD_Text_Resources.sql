@@ -1,5 +1,8 @@
 insert or replace into EnglishText (Tag, Text) values
 	("LOC_RESOURCE_STONE_NAME",                                   "Andesite"),
+  ("LOC_RESOURCE_SUGAR_NAME",                                   "Sugarcane"),
+  ("LOC_RESOURCE_INCENSE_NAME",                                 "Radix Angelicae"),
+  ("LOC_RESOURCE_DYES_NAME",                                    "Gromwell"),
 	("LOC_RESOURCE_FISH_NAME",                                    "Threadfin"),
 	("LOC_RESOURCE_SPICES_NAME",                                  "Cardamom"),
 	("LOC_RESOURCE_WINE_NAME",                                    "Grape"),
@@ -62,6 +65,9 @@ insert or replace into EnglishText (Tag, Text) values
 
 insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_RESOURCE_STONE_NAME",                                   "安山岩"),
+  ("zh_Hans_CN", "LOC_RESOURCE_SUGAR_NAME",                                   "甘蔗"),
+  ("zh_Hans_CN", "LOC_RESOURCE_DYES_NAME",                                    "紫草"),
+  ("zh_Hans_CN", "LOC_RESOURCE_INCENSE_NAME",                                 "白芷"),
 	("zh_Hans_CN", "LOC_RESOURCE_FISH_NAME",                                    "鲅鱼"),
 	("zh_Hans_CN", "LOC_RESOURCE_COPPER_NAME",                                  "铜矿"),
 	("zh_Hans_CN", "LOC_RESOURCE_CATTLE_NAME",                                  "奶牛"),
@@ -124,6 +130,36 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_RESOURCE_HD_NETHERLANDS_FREESIA_NAME",                  "小苍兰"),
 
   ("zh_Hans_CN", "LOC_PEDIA_RESOURCES_PAGE_RESOURCE_GOLD_CHAPTER_HISTORY_PARA_1",	 "黄金是一种柔软、有光泽和延展性的金属，在历史上一直受到人们的珍视。这是一种稀有金属，它的稀有性大大增加了它的价值。尽管黄金有一些工业和医疗用途，但它主要用作铸币或装饰用途，装饰珠宝、杯子、器皿以及超级富豪和权贵的马桶。");
+
+-- 染料改名紫草
+update  LocalizedText set Text = REPLACE(Text, '染料', '紫草')
+where Language = 'zh_Hans_CN' and (Tag in (
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_DYES_DESCRIPTION',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_DYES_SHORT_NAME',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_DYES_NAME'
+));
+
+update  LocalizedText set Text = REPLACE(Text, 'Dyes', 'Gromwell')
+where Tag in (
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_DYES_DESCRIPTION',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_DYES_SHORT_NAME',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_DYES_NAME'
+);
+
+-- 熏香改名白芷
+update  LocalizedText set Text = REPLACE(Text, '熏香', '白芷')
+where Language = 'zh_Hans_CN' and (Tag in (
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_INCENSE_DESCRIPTION',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_INCENSE_SHORT_NAME',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_INCENSE_NAME'
+));
+
+update  LocalizedText set Text = REPLACE(Text, 'Incense', 'Radix Angelicae')
+where Tag in (
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_INCENSE_DESCRIPTION',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_INCENSE_SHORT_NAME',
+  'LOC_PROJECT_CREATE_CORPORATION_PRODUCT_INCENSE_NAME'
+);
 
 -- 糖改名甘蔗
 update  LocalizedText set Text = REPLACE(Text, '糖', '甘蔗')

@@ -7,7 +7,6 @@ insert or replace into EnglishText
     (Tag,                                                         Text)
 values
     ("LOC_RESOURCE_POPPIES_NAME",                                 "Corn Poppies"),
-    ("LOC_RESOURCE_SUGAR_NAME",                                   "Sugarcane"),
     ("LOC_RESOURCE_SEASHELLS_NAME",                               "Money Cowrie"),
     ("LOC_RESOURCE_WHALES_NAME",                                  "Sperm Whale"),
     ("LOC_RESOURCE_TOXINS_NAME",                                  "Poison Dart Frog"),
@@ -36,7 +35,6 @@ insert or replace into LocalizedText
     (Language,      Tag,                                                         Text)
 values
     ("zh_Hans_CN",  "LOC_RESOURCE_SORGHUM_NAME",                                 "高粱"),
-    ("zh_Hans_CN",  "LOC_RESOURCE_SUGAR_NAME",                                   "甘蔗"),
     ("zh_Hans_CN",  "LOC_RESOURCE_POPPIES_NAME",                                 "虞美人"),
     ("zh_Hans_CN",  "LOC_RESOURCE_SEASHELLS_NAME",                               "货贝"),
     ("zh_Hans_CN",  "LOC_RESOURCE_SAKURA_NAME",                                  "樱桃木"),
@@ -45,7 +43,7 @@ values
     ("zh_Hans_CN",  "LOC_RESOURCE_TOXINS_NAME",                                  "箭毒蛙"),
     ("zh_Hans_CN",  "LOC_RESOURCE_ORCA_NAME",                                    "虎鲸"),
     ("zh_Hans_CN",  "LOC_RESOURCE_MEDIHERBS_NAME",                               "铁皮石斛"),
-    ("zh_Hans_CN",  "LOC_RESOURCE_LEAD_NAME",                                    "铅锌矿"),
+    ("zh_Hans_CN",  "LOC_RESOURCE_LEAD_NAME",                                    "方铅矿"),
     ("zh_Hans_CN",  "LOC_RESOURCE_BERRIES_NAME",                                 "浆果"),
     ("zh_Hans_CN",  "LOC_RESOURCE_BARLEY_NAME",                                  "青稞"),
     ("zh_Hans_CN",  "LOC_RESOURCE_LIMESTONE_NAME",                               "白云石"),
@@ -59,6 +57,7 @@ values
     ("zh_Hans_CN",  "LOC_RESOURCE_CORAL_NAME",                                   "红珊瑚"),
     ("zh_Hans_CN",  "LOC_RESOURCE_POTATO_NAME",                                  "番薯"),
     ("zh_Hans_CN",  "LOC_RESOURCE_MUSHROOMS_NAME",                               "口蘑"),
+    ("zh_Hans_CN",  "LOC_RESOURCE_SAFFRON_NAME",                                 "番红花"),
 	("zh_Hans_CN",	"LOC_IMPROVEMENT_LUMBER_MILL_HD_DESCRIPTION",				 "解锁“轮子”科技后，若沿河，额外+1 [ICON_Production] 生产力；解锁“机械”科技后失效。[NEWLINE][NEWLINE]只能在森林或有效资源上建造。解锁“公会”市政后也能建造在雨林上。"), 
     ("zh_Hans_CN",  "LOC_BELIEF_PAN_NAME",                                       "潘神"),
     ("zh_Hans_CN",  "LOC_BELIEF_PAN_DL_DESCRIPTION",                             "所有改良资源的伐木场+1 [ICON_CULTURE] 文化值和+1 [ICON_FAITH] 信仰值。如城市拥有改良资源的伐木场，则每回合+2 [ICON_GREATPROPHET] 大预言家点数。"),

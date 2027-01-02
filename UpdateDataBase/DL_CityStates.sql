@@ -1,3 +1,13 @@
+-- insert or ignore into HD_CityState_Traits (TraitType, ModifierId) values
+-- 	-- 布鲁塞尔
+-- 	('MINOR_CIV_BRUSSELS_TRAIT', 'HD_BRUSSELS_WONDER_BOOST'),
+
+-- insert or ignore into Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) values
+-- 	('HD_BRUSSELS_WONDER_BOOST', 'MODIFIER_PLAYER_CITIES_ADJUST_WONDER_PRODUCTION', NULL)
+
+-- insert or ignore into ModifierArguments (ModifierId, Name, Value) values
+-- 	('HD_BRUSSELS_WONDER_BOOST',	'Amount', 10),
+
 -- Modifiers in this table are attached to suzerain
 create temporary table if not exists TraitAttachedModifiers (
     TraitType text not null,

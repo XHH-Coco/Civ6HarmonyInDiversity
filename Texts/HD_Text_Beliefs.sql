@@ -165,13 +165,13 @@ values
     ("zh_Hans_CN",  "LOC_BELIEF_MISSIONARY_ZEAL_DESCRIPTION",                "强化后从信仰此宗教的城市中新获得的宗教单位忽略地形和地貌的 [ICON_Movement] 移动力消耗。"),
     ("zh_Hans_CN",  "LOC_BELIEF_MOSQUE_DL_DESCRIPTION",                      "允许建造清真寺（此处创建的传教士和使徒+1传教次数。所有从本城创建的宗教单位在宗教战争中+3力）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_PAGODA_DL_NAME",                             "藏经阁"),
-    ("zh_Hans_CN",  "LOC_BELIEF_PAGODA_DL_DESCRIPTION",                      "允许建造藏经阁（可放置2个 [ICON_GreatWork_Writing] 著作巨作。玩家的 [ICON_GREATWRITER] 大作家点数积累速度+20%。本城的 [ICON_GreatWork_Writing] 著作巨作+4 [ICON_FAITH] 信仰值，产出1.25倍的 [ICON_CULTURE] 文化值和+50% [ICON_TOURISM] 旅游业绩）。"),
+    ("zh_Hans_CN",  "LOC_BELIEF_PAGODA_DL_DESCRIPTION",                      "允许建造藏经阁（可放置2个 [ICON_GreatWork_Writing] 著作巨作。玩家的 [ICON_GREATWRITER] 大作家点数+20%。本城的 [ICON_GreatWork_Writing] 著作巨作+4 [ICON_FAITH] 信仰值，产出1.25倍的 [ICON_CULTURE] 文化值和+50% [ICON_TOURISM] 旅游业绩）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_WAT_DL_DESCRIPTION",                         "允许建造佛寺（本城+10% [ICON_SCIENCE] 科技值）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_SYNAGOGUE_DL_DESCRIPTION",                   "允许建造犹太教堂（本城+10% [ICON_FAITH] 信仰值）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_GURDWARA_DL_DESCRIPTION",                    "允许建造谒师所（+2 [ICON_Housing] 住房。本城+10% [ICON_Food] 食物）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_MEETING_HOUSE_DL_DESCRIPTION",               "允许建造礼拜堂（本城+10% [ICON_PRODUCTION] 生产力）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_STUPA_DL_DESCRIPTION",                       "允许建造窣堵波（+2 [ICON_Amenities] 宜居度。本城每种已开发的奢侈品 +1 [ICON_AMENITIES] 宜居度）。"),
-    ("zh_Hans_CN",  "LOC_BELIEF_CATHEDRAL_DL_DESCRIPTION",                   "允许建造大教堂（可放置2个 [ICON_GreatWork_Landscape] 艺术巨作和1个 [ICON_GreatWork_Music] 音乐巨作。玩家的 [ICON_GREATARTIST] 大艺术家和 [ICON_GREATMUSICIAN] 大音乐家点数积累速度+10%。本城的 [ICON_GreatWork_Landscape] 艺术和 [ICON_GreatWork_Music] 音乐巨作产出1.25倍的 [ICON_CULTURE] 文化值和+100% [ICON_TOURISM] 旅游业绩）。"),
+    ("zh_Hans_CN",  "LOC_BELIEF_CATHEDRAL_DL_DESCRIPTION",                   "允许建造大教堂（可放置2个 [ICON_GreatWork_Landscape] 艺术巨作和1个 [ICON_GreatWork_Music] 音乐巨作。玩家的 [ICON_GREATARTIST] 大艺术家和 [ICON_GREATMUSICIAN] 大音乐家点数+10%。本城的 [ICON_GreatWork_Landscape] 艺术和 [ICON_GreatWork_Music] 音乐巨作产出1.25倍的 [ICON_CULTURE] 文化值和+100% [ICON_TOURISM] 旅游业绩）。"),
     ("zh_Hans_CN",  "LOC_BELIEF_DAR_E_MEHR_DL_DESCRIPTION",                  "允许建造拜火神庙（建造或上次修复后的每个时代均额外+2 [ICON_FAITH] 信仰值。本城+10% [ICON_CULTURE] 文化值）。 ");
 
 update LocalizedText set Text = replace(Text, '传道信仰', '追加信条') where Language = "zh_Hans_CN";

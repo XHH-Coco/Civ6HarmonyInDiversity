@@ -59,7 +59,7 @@ VALUES
         (
             "LOC_RESOURCE_SUK_CORAL_NAME",
             "zh_Hans_CN",
-            "珊瑚"
+            "石珊瑚"
         ),
         (
             "LOC_PEDIA_RESOURCES_PAGE_RESOURCE_SUK_CORAL_CHAPTER_HISTORY_PARA_1",
@@ -95,7 +95,7 @@ VALUES
         (
             "LOC_RESOURCE_SUK_CAVIAR_NAME",
             "zh_Hans_CN",
-            "鱼子酱"
+            "鲟鱼"
         ),
         (
             "LOC_PEDIA_RESOURCES_PAGE_RESOURCE_SUK_CAVIAR_CHAPTER_HISTORY_PARA_1",
@@ -163,12 +163,12 @@ insert or replace into EnglishText
     (Tag,                                                                                   Text)
 values
     ("LOC_RESOURCE_SUK_CORAL_NAME",                                                         "Stony Coral"),
+    ("LOC_RESOURCE_SUK_CAVIAR_NAME",                                                        "Sturgeon"),
     ("LOC_TECH_SAILING_HD_DESCRIPTION",                                                     "Allows harvesting of Kelp Forest and resources improved by Fishing Boats. [NEWLINE]Allows Builders, Settlers and Traders to embark."),
     ("LOC_BELIEF_HD_SONG_OF_SIREN_DL_DESCRIPTION",                                          "+2 [ICON_Production] Production, +1 [ICON_GOLD] Gold from Reefs and Kelps.");
 
 insert or replace into LocalizedText
     (Language,      Tag,                                                                    Text)
 values
-    ("zh_Hans_CN",  "LOC_RESOURCE_SUK_CORAL_NAME",                                          "石珊瑚"),
     ("zh_Hans_CN",  "LOC_TECH_SAILING_HD_DESCRIPTION",                                      "允许收获海藻森林和由渔船改良的资源。[NEWLINE]允许建造者、开拓者和商人上船。"),
     ("zh_Hans_CN",  "LOC_BELIEF_HD_SONG_OF_SIREN_DL_DESCRIPTION",                           "礁石和海藻森林单元格+2 [ICON_Production] 生产力和+1 [ICON_GOLD] 金币。");

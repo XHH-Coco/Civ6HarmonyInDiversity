@@ -92,3 +92,10 @@ create table if not exists HD_Trait_Unique_Dummy_Buildings(
 	FOREIGN KEY(TraitType) REFERENCES Traits(TraitType) ON DELETE CASCADE ON UPDATE CASCADE,
 	FOREIGN KEY(BuildingType) REFERENCES Buildings(BuildingType) ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+------------------- 城邦宗主效果 -------------------
+create table if not exists HD_CityState_Traits (
+	TraitType text not NULL,
+	ModifierId text not NULL,
+	primary key (TraitType, ModifierId)
+);

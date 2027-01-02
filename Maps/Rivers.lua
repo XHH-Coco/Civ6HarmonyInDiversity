@@ -113,7 +113,7 @@ function GenerateMap()
 		ExtraBonusGroupOneMultiply = 1.25,							--增加的倍率
 		ExtraBonusGroupOne = {	
 		"RESOURCE_CATTLE",			--牛
-		"RESOURCE_LEAD",			--铅锌矿
+		"RESOURCE_LEAD",			--方铅矿
 		"RESOURCE_DATES",			--椰枣
 		"RESOURCE_TIN"				--锡矿
 		},--增加的陆地加成资源,水资无效，奢侈战略无效
@@ -145,7 +145,7 @@ function GenerateMap()
 			"RESOURCE_SORGHUM",				--高粱
 			"RESOURCE_P0K_PAPYRUS",			--纸莎草
 			"RESOURCE_C_ZEBU",				--瘤牛
-			"RESOURCE_SAFFRON",				--藏红花
+			"RESOURCE_SAFFRON",				--番红花
 			"RESOURCE_COTTON"				--棉花
 			--"RESOURCE_LEU_P0K_QUINOA"		--藜麦			
 		}--增加陆地奢，奢侈按大陆加无倍率，不用在这里加企鹅，企鹅用别的方法加了

@@ -1175,9 +1175,17 @@
       <File>ModSupport/JNR/dojo.sql</File>
     </UpdateDatabase>
     <!-- Suk Oceans -->
+    <UpdateDatabase id="SukOceans_mod_support_early" criteria="Suk_Oceans_Rework_Expansion2">
+      <Properties><LoadOrder>12005</LoadOrder></Properties>
+      <File>ModSupport/SukOceans/HD_Adaptation_Early.sql</File>
+    </UpdateDatabase>
     <UpdateDatabase id="SukOceans_mod_support" criteria="Suk_Oceans_Rework_Expansion2">
       <Properties><LoadOrder>15005</LoadOrder></Properties>
-      <File>ModSupport/SukOceans/DL_Adaptation.sql</File>
+      <File>ModSupport/SukOceans/HD_Adaptation.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SukOceans_mod_support_late" criteria="Suk_Oceans_Rework_Expansion2">
+      <Properties><LoadOrder>17005</LoadOrder></Properties>
+      <File>ModSupport/SukOceans/HD_Adaptation_Late.sql</File>
     </UpdateDatabase>
     <UpdateText id="SukOceans_mod_support_text" criteria="Suk_Oceans_Rework_Expansion2">
       <Properties><LoadOrder>15005</LoadOrder></Properties>
@@ -1187,6 +1195,10 @@
       <Properties><LoadOrder>17000</LoadOrder></Properties>
       <File>ModSupport/SukOceans/HD_Texts.sql</File>
     </UpdateText>
+    <UpdateIcons id="SukOceans_mod_support_icons" criteria="Suk_Oceans_Rework_Expansion2">
+      <Properties><LoadOrder>20000</LoadOrder></Properties>
+      <File>ModSupport/SukOceans/HD_Icons.sql</File>
+    </UpdateIcons>
     <!-- 海藻森林和海洋资源由 HD 的地图生成负责，停用 Suk 自己的脚本。
          它的 AddGameplayScripts 没写 LoadOrder（按 0 算），这里必须更小才能先执行。 -->
     <AddGameplayScripts id="SukOceans_skip_map_scripts" criteria="Suk_Oceans_Rework_Expansion2">
@@ -1775,7 +1787,7 @@
       <File>UpdateDataBase/DL_Buildings.sql</File>
       <File>UpdateDataBase/DL_City_Yield.sql</File>
       <File>UpdateDataBase/DL_CityPolicies.sql</File>
-      <File>UpdateDataBase/DL_CityStates.sql</File>
+      <File>UpdateDataBase/HD_CityStates.sql</File>
       <File>UpdateDataBase/DL_Civics.sql</File>
       <File>UpdateDataBase/DL_Civilizations.sql</File>
       <File>UpdateDataBase/DL_Civilopedia.xml</File>
@@ -2569,10 +2581,13 @@
     <File>ModSupport/WetLands/HD_Texts.sql</File>
     <File>ModSupport/WetLands/HD_Icons.sql</File>
     <File>ModSupport/JNR/dojo.sql</File>
-    <File>ModSupport/SukOceans/DL_Adaptation.sql</File>
+    <File>ModSupport/SukOceans/HD_Adaptation_Early.sql</File>
+    <File>ModSupport/SukOceans/HD_Adaptation.sql</File>
+    <File>ModSupport/SukOceans/HD_Adaptation_Late.sql</File>
     <File>ModSupport/SukOceans/HD_Monopoly_Texts.sql</File>
     <File>ModSupport/SukOceans/HD_SkipSukMapGen.lua</File>
     <File>ModSupport/SukOceans/HD_Texts.sql</File>
+    <File>ModSupport/SukOceans/HD_Icons.sql</File>
     <File>ModSupport/Savannah/DL_Adaptation.sql</File>
     <File>ModSupport/Savannah/vietnam.sql</File>
     <File>ModSupport/Savannah/HD_Texts.sql</File>
@@ -2771,7 +2786,7 @@
     <File>UpdateDataBase/HD_ResourceDefinitions.sql</File>
     <File>UpdateDataBase/DL_City_Yield.sql</File>
 	  <File>UpdateDataBase/DL_CityPolicies.sql</File>
-    <File>UpdateDataBase/DL_CityStates.sql</File>
+    <File>UpdateDataBase/HD_CityStates.sql</File>
     <File>UpdateDataBase/DL_Civics.sql</File>
     <File>UpdateDataBase/DL_Civilizations.sql</File>
     <File>UpdateDataBase/DL_Civilopedia.xml</File>

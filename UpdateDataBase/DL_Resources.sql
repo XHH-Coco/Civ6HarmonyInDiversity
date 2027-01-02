@@ -92,12 +92,20 @@ values ('HD_TECH_INCREASE_HARVEST_YIELD',   'MODIFIER_PLAYER_CITIES_ADJUST_RESOU
 insert or replace into ModifierArguments    (ModifierId,    Name,   Value)
 values ('HD_TECH_INCREASE_HARVEST_YIELD',   'Amount',   50);
 
-delete from Resource_ValidTerrains where ResourceType = 'RESOURCE_STONE';
-
+delete from Resource_ValidTerrains where ResourceType in ('RESOURCE_STONE', 'RESOURCE_INCENSE');
+delete from Resource_ValidFeatures where ResourceType in ('RESOURCE_INCENSE');
+delete from Resource_ValidTerrains where ResourceType = 'RESOURCE_DYES' and TerrainType != 'TERRAIN_COAST';
+delete from Resource_ValidFeatures where ResourceType = 'RESOURCE_DYES' and FeatureType != 'FEATURE_SUK_KELP';
 
 insert or replace into Resource_ValidFeatures
 	(ResourceType,				FeatureType)
 values
+	('RESOURCE_DYES',			'FEATURE_FOREST'),
+	('RESOURCE_DYES',			'FEATURE_OASIS'),
+	('RESOURCE_INCENSE',			'FEATURE_FLOODPLAINS'),
+	('RESOURCE_INCENSE',			'FEATURE_FLOODPLAINS_GRASSLAND'),
+	('RESOURCE_INCENSE',			'FEATURE_FLOODPLAINS_PLAINS'),
+	('RESOURCE_INCENSE',			'FEATURE_FOREST'),
 	('RESOURCE_STONE',			'FEATURE_GEOTHERMAL_FISSURE'),
 	('RESOURCE_COPPER',			'FEATURE_GEOTHERMAL_FISSURE'),
 	('RESOURCE_IRON',			'FEATURE_GEOTHERMAL_FISSURE'),
@@ -122,6 +130,12 @@ where exists (select FeatureType from Features where FeatureType = 'FEATURE_SUK_
 insert or replace into Resource_ValidTerrains
 	(ResourceType,				TerrainType)
 values
+	('RESOURCE_DYES',			'TERRAIN_GRASS_HILLS'),
+	('RESOURCE_DYES',			'TERRAIN_PLAINS_HILLS'),
+	('RESOURCE_DYES',			'TERRAIN_TUNDRA_HILLS'),
+	('RESOURCE_DYES',			'TERRAIN_DESERT_HILLS'),
+	('RESOURCE_INCENSE',			'TERRAIN_GRASS'),
+	('RESOURCE_INCENSE',			'TERRAIN_PLAINS'),
 	('RESOURCE_STONE',			'TERRAIN_PLAINS'),
 	('RESOURCE_STONE',			'TERRAIN_PLAINS_HILLS'),
 	('RESOURCE_OLIVES',			'TERRAIN_GRASS_HILLS');
@@ -170,7 +184,7 @@ insert or replace into Resource_ValidFeatures
 select
     ResourceType,                   'FEATURE_VOLCANIC_SOIL'
 from Resources where ResourceType in
-    ('RESOURCE_LEAD',--铅锌矿
+    ('RESOURCE_LEAD',--方铅矿
 	'RESOURCE_LIMESTONE',--白云石
 	'RESOURCE_TIN',--锡矿
     'RESOURCE_GOLD',--黄金

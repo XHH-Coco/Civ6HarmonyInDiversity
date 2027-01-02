@@ -285,7 +285,7 @@ values
   ("zh_Hans_CN",  "LOC_GREAT_PERSON_INDIVIDUAL_LIU_KUN_HD_NAME",  "赵耶利"),
   ("zh_Hans_CN",  "LOC_GREATWORK_LIU_KUN_HD_1_NAME",  "《胡笳五弄》"),
   ("zh_Hans_CN",  "LOC_GREAT_PERSON_INDIVIDUAL_SU_ZHI_PO_HD_NAME",  "苏祗婆"),
-  ("zh_Hans_CN",  "LOC_SU_ZHI_PO_EXTRA_GREAT_MUSICIAN_POINTS_DESCRIPTION",  "玩家的 [ICON_GREATMUSICIAN] 大音乐家点数积累速度+25%。[NEWLINE]本城的每个提供 [ICON_GreatWork_Music] 音乐巨作槽位的建筑或奇观+2 [ICON_CULTURE] 文化值。"),
+  ("zh_Hans_CN",  "LOC_SU_ZHI_PO_EXTRA_GREAT_MUSICIAN_POINTS_DESCRIPTION",  "玩家的 [ICON_GREATMUSICIAN] 大音乐家点数+25%。[NEWLINE]本城的每个提供 [ICON_GreatWork_Music] 音乐巨作槽位的建筑或奇观+2 [ICON_CULTURE] 文化值。"),
   ("zh_Hans_CN",  "LOC_GREAT_PERSON_INDIVIDUAL_WANG_BAO_CHANG_HD_NAME",  "万宝常"),
   ("zh_Hans_CN",  "LOC_WANG_BAO_CHANG_MUSIC_CULTURE_BONUS_DESCRIPTION",  "本城的 [ICON_GreatWork_Music] 音乐巨作产出1.25倍 [ICON_CULTURE] 文化值，且 [ICON_Tourism] 旅游业绩+50%。"),
   ("zh_Hans_CN",  "LOC_GREAT_PERSON_INDIVIDUAL_LI_LONG_JI_HD_NAME",  "李隆基"),

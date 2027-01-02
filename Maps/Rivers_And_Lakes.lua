@@ -171,7 +171,7 @@ function GenerateMap()
 		ExtraBonusGroupOneMultiply = 1.25,							--增加的倍率
 		ExtraBonusGroupOne = {	
 		"RESOURCE_CATTLE",			--牛
-		"RESOURCE_LEAD",			--铅锌矿
+		"RESOURCE_LEAD",			--方铅矿
 		"RESOURCE_DATES",			--椰枣
 		"RESOURCE_TIN"				--锡矿
 		},--增加的陆地加成资源,水资无效，奢侈战略无效

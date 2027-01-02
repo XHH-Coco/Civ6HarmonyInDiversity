@@ -64,6 +64,7 @@ update Buildings_XP2 set EntertainmentBonusWithPower = 0 where BuildingType in (
   -- 温泉浴场
   -- 桑弘羊给铸币厂+1辐射文化 需要文化的 YieldChange = 0
   -- 服装公司
+  -- 熏香行业
   -- 爱达·勒芙蕾丝 工业区建筑+3辐射科技
   -- 沙龙
 insert or ignore into HD_BuildingRegionalYields (BuildingType, YieldType, YieldChange) values
@@ -84,6 +85,14 @@ from HD_BuildingRegionalRange where BuildingType in (select BuildingType from Bu
 insert or ignore into HD_BuildingRegionalYields (BuildingType, YieldType, YieldChange) select
   BuildingType, 'YIELD_CULTURE', 0
 from HD_BuildingRegionalRange where BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_NEIGHBORHOOD');
+
+insert or ignore into HD_BuildingRegionalYields (BuildingType, YieldType, YieldChange) select
+  BuildingType, 'YIELD_FAITH', 0
+from HD_BuildingRegionalRange where BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_THEATER');
+
+insert or ignore into HD_BuildingRegionalYields (BuildingType, YieldType, YieldChange) select
+  BuildingType, 'YIELD_CULTURE', 0
+from HD_BuildingRegionalRange where BuildingType in (select BuildingType from Buildings where PrereqDistrict = 'DISTRICT_HOLY_SITE');
 
 insert or ignore into HD_BuildingRegionalYields (BuildingType, YieldType, YieldChange) select
   BuildingType, 'YIELD_GOLD', 0

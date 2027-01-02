@@ -155,7 +155,7 @@ function GenerateMap()
         OilMultiply =       1.0,    --调整石油资源丰度
         AluminumMultiply =  1.0,    --调整铝资源丰度
         ExtraLuxuries = {   
-            --"RESOURCE_SAFFRON",               --藏红花
+            --"RESOURCE_SAFFRON",               --番红花
             --"RESOURCE_LEU_P0K_QUINOA"     --藜麦            
         }--增加陆地奢，奢侈按大陆加无倍率，不用在这里加企鹅，企鹅用别的方法加了
     };

@@ -1,13 +1,13 @@
 insert or ignore into IconTextureAtlases (Name, IconSize, IconsPerRow, IconsPerColumn, Filename) values
-	('ICON_ATLAS_RESOURCES_HD',		  32,   8,  3,  'HD_Resources_32.dds'),
-	('ICON_ATLAS_RESOURCES_HD',		  38,   8,  3,  'HD_Resources_38.dds'),
-	('ICON_ATLAS_RESOURCES_HD',		  50,   8,  3,  'HD_Resources_50.dds'),
-	('ICON_ATLAS_RESOURCES_HD',		  64,   8,  3,  'HD_Resources_64.dds'),
-	('ICON_ATLAS_RESOURCES_HD',		  256,  8,  3,  'HD_Resources_256.dds'),
-	('ICON_ATLAS_RESOURCES_HD_FOW',	256,  8,  3,  'HD_Resources_FOW_256.dds');
+	('ICON_ATLAS_RESOURCES_HD',		  32,   8,  4,  'HD_Resources_32.dds'),
+	('ICON_ATLAS_RESOURCES_HD',		  38,   8,  4,  'HD_Resources_38.dds'),
+	('ICON_ATLAS_RESOURCES_HD',		  50,   8,  4,  'HD_Resources_50.dds'),
+	('ICON_ATLAS_RESOURCES_HD',		  64,   8,  4,  'HD_Resources_64.dds'),
+	('ICON_ATLAS_RESOURCES_HD',		  256,  8,  4,  'HD_Resources_256.dds'),
+	('ICON_ATLAS_RESOURCES_HD_FOW',	256,  8,  4,  'HD_Resources_FOW_256.dds');
 
 insert or ignore into IconTextureAtlases (Name, Baseline, IconSize, IconsPerRow, IconsPerColumn, Filename) values
-	('ICON_ATLAS_RESOURCES_HD',  6,  22,   8,  3,  'HD_Resources_22.dds');
+	('ICON_ATLAS_RESOURCES_HD',  6,  22,   8,  4,  'HD_Resources_22.dds');
 
 insert or replace into IconDefinitions (Name, Atlas, "Index") values
 	('ICON_RESOURCE_ALOE',				'ICON_ATLAS_RESOURCES_HD',		0),
@@ -90,14 +90,6 @@ insert or replace into IconDefinitions (Name, Atlas, "Index") values
 	('ICON_RESOURCE_SUK_CORAL_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	20),
 	('RESOURCE_SUK_CORAL',				'ICON_ATLAS_RESOURCES_HD',		20),
 
-	-- ('ICON_RESOURCE_C_HEAVENLY_HORSE',			'ICON_ATLAS_RESOURCES_HD',		21),
-	-- ('ICON_RESOURCE_C_HEAVENLY_HORSE_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	21),
-	-- ('RESOURCE_C_HEAVENLY_HORSE',				'ICON_ATLAS_RESOURCES_HD',		21),
-
-	-- ('ICON_RESOURCE_C_ZEBU',			'ICON_ATLAS_RESOURCES_HD',		22),
-	-- ('ICON_RESOURCE_C_ZEBU_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	22),
-	-- ('RESOURCE_C_ZEBU',				'ICON_ATLAS_RESOURCES_HD',		22),
-
 	('ICON_RESOURCE_JNR_PEAT',			'ICON_ATLAS_RESOURCES_HD',		21),
 	('ICON_RESOURCE_JNR_PEAT_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	21),
 	('RESOURCE_JNR_PEAT',				'ICON_ATLAS_RESOURCES_HD',		21),
@@ -108,4 +100,12 @@ insert or replace into IconDefinitions (Name, Atlas, "Index") values
 	
 	('ICON_RESOURCE_HONEY',			'ICON_ATLAS_RESOURCES_HD',		23),
 	('ICON_RESOURCE_HONEY_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	23),
-	('RESOURCE_HONEY',				'ICON_ATLAS_RESOURCES_HD',		23);
+	('RESOURCE_HONEY',				'ICON_ATLAS_RESOURCES_HD',		23),
+	
+	('ICON_RESOURCE_DYES',			'ICON_ATLAS_RESOURCES_HD',		24),
+	('ICON_RESOURCE_DYES_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	24),
+	('RESOURCE_DYES',				'ICON_ATLAS_RESOURCES_HD',		24),
+	
+	('ICON_RESOURCE_INCENSE',			'ICON_ATLAS_RESOURCES_HD',		25),
+	('ICON_RESOURCE_INCENSE_FOW',		'ICON_ATLAS_RESOURCES_HD_FOW',	25),
+	('RESOURCE_INCENSE',				'ICON_ATLAS_RESOURCES_HD',		25);

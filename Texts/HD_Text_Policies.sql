@@ -162,8 +162,8 @@ values
   ("LOC_POLICY_COLONIAL_OFFICES_DESCRIPTION",                                     "+5 [ICON_Food] Food, +10% Growth rate and +5 Loyalty per turn for cities not on your original [ICON_Capital] Capital's continent."),
   ("LOC_POLICY_CITY_CENTRALIZATION_NAME",                                         "City Centralization"),
   ("LOC_POLICY_CITY_CENTRALIZATION_DESCRIPTION",                                  "+2 all yields in all cities."),
-  ("LOC_POLICY_CONSTRUCTION_CROPS_NAME",                                          "Production and Construction Crops"),
-  ("LOC_POLICY_CONSTRUCTION_CROPS_DESCRIPTION",                                   "+4 [ICON_Food] Food, +4 [ICON_PRODUCTION] Production and +2 [ICON_Housing] Housing to Encampment districts. Tier 3 buildings in Industrial Zone, Encampment and Harbor districts and Renaissance Walls provide +6 [ICON_Production] Production and +6 [ICON_SCIENCE] Science."),
+  ("LOC_POLICY_CONSTRUCTION_CORPS_NAME",                                          "Production and Construction Corps"),
+  ("LOC_POLICY_CONSTRUCTION_CORPS_DESCRIPTION",                                   "+4 [ICON_Food] Food, +4 [ICON_PRODUCTION] Production and +2 [ICON_Housing] Housing to Encampment districts. Tier 3 buildings in Industrial Zone, Encampment and Harbor districts and Renaissance Walls provide +6 [ICON_Production] Production and +6 [ICON_SCIENCE] Science."),
   ("LOC_POLICY_DRILL_NAME",                                                       "Drill"),
   ("LOC_POLICY_DRILL_DESCRIPTION",                                                "All units gain +50% combat experience."),
   ("LOC_POLICY_TRIBUTE_TRADE_NAME",                                               "Tributary Trade"),
@@ -670,8 +670,8 @@ values
   ("zh_Hans_CN", "LOC_POLICY_COLONIAL_OFFICES_DESCRIPTION",                                      "异大陆的城市+5 [ICON_Food] 食物、+10%余粮、+5点忠诚度。"),
   ("zh_Hans_CN", "LOC_POLICY_CITY_CENTRALIZATION_NAME",                                          "城市中心化"),
   ("zh_Hans_CN", "LOC_POLICY_CITY_CENTRALIZATION_DESCRIPTION",                                   "所有城市+2所有产出。"),
-  ("zh_Hans_CN", "LOC_POLICY_CONSTRUCTION_CROPS_NAME",                                           "生产建设兵团"),
-  ("zh_Hans_CN", "LOC_POLICY_CONSTRUCTION_CROPS_DESCRIPTION",                                    "军营+4 [ICON_Food] 食物、+4 [ICON_PRODUCTION] 生产力和+2 [ICON_Housing] 住房。工业区、军营和港口的三级建筑和文艺复兴城墙+6 [ICON_PRODUCTION] 生产力和 [ICON_SCIENCE] 科技值。"),
+  ("zh_Hans_CN", "LOC_POLICY_CONSTRUCTION_CORPS_NAME",                                           "生产建设兵团"),
+  ("zh_Hans_CN", "LOC_POLICY_CONSTRUCTION_CORPS_DESCRIPTION",                                    "军营+4 [ICON_Food] 食物、+4 [ICON_PRODUCTION] 生产力和+2 [ICON_Housing] 住房。工业区、军营和港口的三级建筑和文艺复兴城墙+6 [ICON_PRODUCTION] 生产力和 [ICON_SCIENCE] 科技值。"),
   ("zh_Hans_CN", "LOC_POLICY_DRILL_NAME",                                                        "演练"),
   ("zh_Hans_CN", "LOC_POLICY_DRILL_DESCRIPTION",                                                 "所有单位的战斗经验值+50%。"),
   ("zh_Hans_CN", "LOC_POLICY_TRIBUTE_TRADE_NAME",                                                "朝贡贸易"),
@@ -835,9 +835,9 @@ values
   ("zh_Hans_CN", "LOC_POLICY_HD_MODERNIZATION_LAW_NAME",                                         "法治现代化"),
   ("zh_Hans_CN", "LOC_POLICY_HD_MODERNIZATION_LAW_DESCRIPTION",                                  "最高级的社区、市政广场{LOC_AND_DIPLOMATIC_QUARTER}建筑为所有城市提供+1 [ICON_Science] 科技值和 [ICON_Culture] 文化值。"),
   ("zh_Hans_CN", "LOC_POLICY_HD_CLONE_RESEARCH_NAME",                                            "克隆研究"),
-  ("zh_Hans_CN", "LOC_POLICY_HD_CLONE_RESEARCH_DESCRIPTION",                                     "每座拥有改良的营地或牧场资源的城市使玩家的 [ICON_GREATSCIENTIST] 大科学家点数积累速度+7%。"),
+  ("zh_Hans_CN", "LOC_POLICY_HD_CLONE_RESEARCH_DESCRIPTION",                                     "每座拥有改良的营地或牧场资源的城市使玩家的 [ICON_GREATSCIENTIST] 大科学家点数+7%。"),
   ("zh_Hans_CN", "LOC_POLICY_HD_HIGH_TECH_INDUSTRY_NAME",                                        "高新技术产业"),
-  ("zh_Hans_CN", "LOC_POLICY_HD_HIGH_TECH_INDUSTRY_DESCRIPTION",                                 "拥有基础相邻加成至少+9的学院和工业区，且拥有工业区三级建筑的城市使玩家的 [ICON_GREATSCIENTIST] 大科学家和 [ICON_GreatEngineer] 大工程师点数积累速度+15%。"),
+  ("zh_Hans_CN", "LOC_POLICY_HD_HIGH_TECH_INDUSTRY_DESCRIPTION",                                 "拥有基础相邻加成至少+9的学院和工业区，且拥有工业区三级建筑的城市使玩家的 [ICON_GREATSCIENTIST] 大科学家和 [ICON_GreatEngineer] 大工程师点数+15%。"),
   ("zh_Hans_CN", "LOC_POLICY_HD_FREEDOM_OF_SPEECH_NAME",                                         "言论自由"),
   ("zh_Hans_CN", "LOC_POLICY_HD_FREEDOM_OF_SPEECH_DESCRIPTION",                                  "社区+2 [ICON_Culture] 文化值。有社区的城市来自 [ICON_GREATWORK_MUSIC] 音乐巨作的 [ICON_TOURISM] 旅游业绩+50%。"),
   ("zh_Hans_CN", "LOC_POLICY_HD_ROMANTICISM_NAME",                                               "浪漫主义文学"),
@@ -1014,7 +1014,7 @@ values
   ("zh_Hans_CN", "LOC_POLICY_HD_FASHIONABLE_DISTRICT_NAME",                                      "时尚街区"),
   ("zh_Hans_CN", "LOC_POLICY_HD_FASHIONABLE_DISTRICT_DESCRIPTION",                               "建有奇观的城市中的剧院广场和社区提供+4 [ICON_GreatWriter] 大作家、[ICON_GreatArtist] 大艺术家和 [ICON_GreatMusician] 大音乐家点数；若位于惊艳单元格，则其中每一级建筑额外提供+4点数。"),
   ("zh_Hans_CN", "LOC_POLICY_HD_ART_PATRON_NAME",                                                "文艺赞助人"),
-  ("zh_Hans_CN", "LOC_POLICY_HD_ART_PATRON_DESCRIPTION",                                         "玩家的 [ICON_GreatWriter] 大作家、[ICON_GreatArtist] 大艺术家和 [ICON_GreatMusician] 大音乐家点数积累速度+25%。");
+  ("zh_Hans_CN", "LOC_POLICY_HD_ART_PATRON_DESCRIPTION",                                         "玩家的 [ICON_GreatWriter] 大作家、[ICON_GreatArtist] 大艺术家和 [ICON_GreatMusician] 大音乐家点数+25%。");
 
 insert or replace into LocalizedText
   (Language, Tag, Text)

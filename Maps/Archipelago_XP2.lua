@@ -149,7 +149,7 @@ function GenerateMap()
 
         NiterMultiply = 3,          --硝石倍率，海战需求
         ExtraLuxuries = {   
-            --"RESOURCE_SAFFRON",               --藏红花
+            --"RESOURCE_SAFFRON",               --番红花
             --"RESOURCE_LEU_P0K_QUINOA"     --藜麦            
         }--增加陆地奢，奢侈按大陆加无倍率，不用在这里加企鹅，企鹅用别的方法加了
     };

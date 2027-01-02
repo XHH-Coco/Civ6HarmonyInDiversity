@@ -119,7 +119,7 @@ function GenerateMap()
 		ExtraBonusGroupTwoMultiply = 1.5,							--增加的倍率
 		ExtraBonusGroupTwo = {
 			"RESOURCE_STONE",			--安山岩
-			"RESOURCE_LEAD",			--铅锌矿
+			"RESOURCE_LEAD",			--方铅矿
 			"RESOURCE_TIN"				--锡矿
 		},--增加的陆地加成资源,水资无效，奢侈战略无效
 

@@ -1341,10 +1341,10 @@ HD_BONUS_POOL = {
 	-- 参考份额：不开扩展资源包时各行业类别的 Frequency 质量（每种资源的 Frequency 平分给它的两个类别）。
 	-- 蔬菜按不开时是 1，这里给到 4，免得装了蔬菜包却几乎见不到蔬菜
 	CategoryRef = {
-		CROPS = 15, BREWING = 13, LEATHER = 9, METALLURGY = 8.5, STATIONERY = 8, FUEL = 7.5,
-		CONSTRUCTION = 6.5, FRUIT = 5, AGRICULTURE = 4.5, CUISINE = 4, HOUSEHOLD = 4, CHEMISTRY = 3.5,
+		STAPLE = 15, BREWING = 13, LEATHER = 9, METALLURGY = 8.5, STATIONERY = 8, FUEL = 7.5,
+		CONSTRUCTION = 6.5, FRUIT = 5, AGRICULTURE = 4.5, DELICACY = 4, HOUSEHOLD = 4, CHEMISTRY = 3.5,
 		CLOTH = 3, TRANSIT = 3, MINTING = 3, BEAST = 2.5, BEVERAGE = 2.5, MEDICINE = 2.5, ART = 2,
-		SEASONING = 2, SEAFOOD = 2, VEGETABLE = 4,
+		SEASONING = 2, AQUACULTURE = 2, VEGETABLE = 4,
 	},
 	-- 参考表里没有的类别（扩展包新增的类别）的参考值
 	CategoryRefDefault = 2,

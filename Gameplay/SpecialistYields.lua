@@ -87,6 +87,13 @@ function GetDistrictSpecialistData(district)
   data.DistrictType = districtInfo.DistrictType;
   data.DistrictIndex = district:GetID();
 
+  -- 检查是否是特色区域
+  local rawDistrictType = districtInfo.DistrictType;
+  local districtReplacesInfo = GameInfo.DistrictReplaces[districtInfo.DistrictType];
+  if districtReplacesInfo then
+    rawDistrictType = districtReplacesInfo.ReplacesDistrictType;
+  end
+
   dprint("=======================================");
   dprint("【专家产出】");
   for row in GameInfo.Yields() do
@@ -94,14 +101,14 @@ function GetDistrictSpecialistData(district)
     -- 获取基础产出/每人
     yieldData.BaseAmount = Utils.GetPlotYield(plot:GetX(), plot:GetY(), row.Index);
     -- 获取额外产出/每人
-    local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
+    local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_BONUS_TAG .. rawDistrictType .. '_' .. row.YieldType) or 0;
     local extra2 = city:GetProperty(CITY_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
-    local extra3 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
+    local extra3 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_BONUS_TAG .. rawDistrictType .. '_' .. row.YieldType) or 0;
     local extra4 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_BONUS_TAG .. row.YieldType) or 0;
     yieldData.ExtraAmount = math.max(0, extra1 + extra2 + extra3 + extra4);
     -- 获取百分比
-    local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
-    local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.YieldType) or 0;
+    local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. rawDistrictType .. '_' .. row.YieldType) or 0;
+    local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. rawDistrictType .. '_' .. row.YieldType) or 0;
     local scalingFactor3 = player:GetProperty(PLAYER_ALL_SPECIALIST_YIELD_SCALING_FACTOR_TAG .. row.YieldType) or 0;
     local scalingFactor4 = city:GetProperty(CITY_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG) or 0;
     local scalingFactor5 = player:GetProperty(PLAYER_ALL_SPECIALIST_ALL_YIELD_SCALING_FACTOR_TAG) or 0;
@@ -135,13 +142,13 @@ function GetDistrictSpecialistData(district)
   for row in GameInfo.GreatPersonClasses() do
     local GPPData = data.GPPMap[row.GreatPersonClassType] or {BaseAmount = 0};
     -- 获取额外伟人点/每人
-    local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
-    local extra2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
+    local extra1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_GPP_BONUS_TAG .. rawDistrictType .. '_' .. row.GreatPersonClassType) or 0;
+    local extra2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_BONUS_TAG .. rawDistrictType .. '_' .. row.GreatPersonClassType) or 0;
     local extra3 = player:GetProperty(PLAYER_ALL_SPECIALIST_GPP_BONUS_TAG .. row.GreatPersonClassType) or 0;
     GPPData.ExtraAmount = math.max(0, extra1 + extra2 + extra3);
     -- 获取百分比
-    local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
-    local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_TAG .. districtInfo.DistrictType .. '_' .. row.GreatPersonClassType) or 0;
+    local scalingFactor1 = city:GetProperty(SINGLE_DISTRICT_SPECIALIST_GPP_SCALING_FACTOR_TAG .. rawDistrictType .. '_' .. row.GreatPersonClassType) or 0;
+    local scalingFactor2 = player:GetProperty(PLAYER_DISTRICTS_SPECIALIST_GPP_SCALING_FACTOR_TAG .. rawDistrictType .. '_' .. row.GreatPersonClassType) or 0;
     local scalingFactor3 = player:GetProperty(PLAYER_ALL_SPECIALIST_GPP_SCALING_FACTOR_TAG .. row.GreatPersonClassType) or 0;
     local scalingFactor4 = city:GetProperty(CITY_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG) or 0;
     local scalingFactor5 = player:GetProperty(PLAYER_ALL_SPECIALIST_ALL_GPP_SCALING_FACTOR_TAG) or 0;

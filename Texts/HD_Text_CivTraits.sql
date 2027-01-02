@@ -1165,7 +1165,7 @@ values
 	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_TREASURE_FLEET_NAME",                    "黄金七城"),
 	("zh_Hans_CN",  "LOC_TRAIT_CIVILIZATION_TREASURE_FLEET_EXPANSION2_DESCRIPTION",  "每次发现自然奇观时奖励1个 [ICON_GOVERNOR] 总督头衔。每个有 [ICON_GOVERNOR] 总督就职的城市为所有 [ICON_TRADEROUTE] 贸易路线+1 [ICON_PRODUCTION] 生产力、+2 [ICON_GOLD] 金币；如 [ICON_TRADEROUTE] 贸易路线横跨多个大陆则该收益翻倍。在每个异大陆上建立首座城市时+1 [ICON_TRADEROUTE] 贸易路线容量。"),
 	("zh_Hans_CN",  "LOC_TRAIT_LEADER_EL_ESCORIAL_NAME",                             "宝藏舰队"),
-	("zh_Hans_CN",  "LOC_TRAIT_LEADER_EL_ESCORIAL_EXPANSION2_DESCRIPTION",           "解锁“海军传统”市政后即可组建舰队，解锁“探索”市政后即可组建无敌舰队；如已解锁相关市政，用海军单位占领城市则可将其升级为舰队或无敌舰队。[ICON_GREATADMIRAL] 海军统帅点数积累速度+50%。可在市政广场中建造埃斯科里亚尔王宫。"),
+	("zh_Hans_CN",  "LOC_TRAIT_LEADER_EL_ESCORIAL_EXPANSION2_DESCRIPTION",           "解锁“海军传统”市政后即可组建舰队，解锁“探索”市政后即可组建无敌舰队；如已解锁相关市政，用海军单位占领城市则可将其升级为舰队或无敌舰队。[ICON_GREATADMIRAL] 海军统帅点数+50%。可在市政广场中建造埃斯科里亚尔王宫。"),
 -- =====================================================================================================================================
 -- 努比亚
 -- =====================================================================================================================================

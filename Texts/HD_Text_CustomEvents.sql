@@ -256,7 +256,7 @@ insert or replace into LocalizedText (Language, Tag, Text) values
   ("zh_Hans_CN", "LOC_HD_SELECTION_BARBARIAN_GOLD_TEXT",                    "获得补给"),
   ("zh_Hans_CN", "LOC_HD_SELECTION_BARBARIAN_GOLD_TOOLTIP",                 "获得{1_Amount} [ICON_GOLD] 金币"),
   
-  ("zh_Hans_CN", "LOC_HD_SELECTION_BARBARIAN_LUXURY_DESCRIPTION",           "在蛮族首领的穹帐深处，我们掀开了蒙尘的羊毛毡毯，堆积如山的异域珍宝骤然刺痛了眼睛——那并非草原应有的产物：压成砖形的干燥茶叶、锡罐中的藏红花、被随意串起的南洋珍珠、还未加工的雪豹皮草以及半枚断裂的景泰蓝胸针……它们沉默地证明着掠夺者的铁蹄曾踏碎多少远方市镇的晨钟，又曾怎样粗暴地将整座文明的精华，压缩成毡房里炫耀武力的黯淡陈列。"),
+  ("zh_Hans_CN", "LOC_HD_SELECTION_BARBARIAN_LUXURY_DESCRIPTION",           "在蛮族首领的穹帐深处，我们掀开了蒙尘的羊毛毡毯，堆积如山的异域珍宝骤然刺痛了眼睛——那并非草原应有的产物：压成砖形的干燥茶叶、锡罐中的番红花、被随意串起的南洋珍珠、还未加工的雪豹皮草以及半枚断裂的景泰蓝胸针……它们沉默地证明着掠夺者的铁蹄曾踏碎多少远方市镇的晨钟，又曾怎样粗暴地将整座文明的精华，压缩成毡房里炫耀武力的黯淡陈列。"),
   ("zh_Hans_CN", "LOC_HD_SELECTION_BARBARIAN_LUXURY_TEXT",                  "获得补给"),
   ("zh_Hans_CN", "LOC_HD_SELECTION_BARBARIAN_LUXURY_TOOLTIP",               "获得一份 {1_Resource}"),
   
